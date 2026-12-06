@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leyendas del Fútbol · 15 Inmortales de la Historia</title>
+    <style>
+        :root {
+            --bg: #0a0e12;
+            --bg-soft: #11171e;
+            --card: #161e28;
+            --card-hover: #1a2430;
+            --line: #1f2a36;
+            --text: #eef1f5;
+            --muted: #8b97a5;
+            --accent: #ffd700;
+            --accent-2: #ffaa00;
+            --green: #00ffaa;
+            --radius: 16px;
+            --max: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* NAV */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(10, 14, 18, .94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 22px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: -.3px
+        }
+
+        .brand span {
+            color: var(--accent)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            font-size: .85rem;
+            flex-wrap: wrap
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            transition: color .2s
+        }
+
+        .nav-links a:hover {
+            color: var(--accent)
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            padding: 88px 22px 58px;
+            text-align: center;
+            scroll-margin-top: 76px;
+            background:
+                radial-gradient(800px 400px at 50% 0%, rgba(255, 215, 0, .11), transparent 60%),
+                radial-gradient(600px 300px at 80% 30%, rgba(255, 170, 0, .06), transparent 50%),
+                linear-gradient(180deg, #0a0e12 0%, #0e1319 100%);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .7rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            border: 1px solid rgba(255, 215, 0, .35);
+            border-radius: 999px;
+            padding: 6px 16px;
+            margin-bottom: 20px;
+            background: rgba(255, 215, 0, .06);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -.6px;
+            max-width: 900px;
+            margin: 0 auto 16px;
+        }
+
+        .hero h1 em {
+            color: var(--accent);
+            font-style: normal;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p.sub {
+            color: var(--muted);
+            max-width: 720px;
+            margin: 0 auto 36px;
+            font-size: 1.05rem;
+        }
+
+        /* RESUMEN */
+        .stats-grid {
+            max-width: 860px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .stat-card {
+            background: rgba(22, 30, 40, .85);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px 14px;
+            transition: transform .2s, border-color .2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 215, 0, .35);
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--accent);
+            line-height: 1.15;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: .74rem;
+            color: var(--muted);
+            margin-top: 4px;
+            letter-spacing: .03em;
+        }
+
+        /* CONTROLES */
+        .controls {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 38px 22px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            scroll-margin-top: 76px;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1 1 240px;
+            max-width: 320px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--text);
+            font: inherit;
+            font-size: .88rem;
+            transition: border-color .2s;
+        }
+
+        .search-box input::placeholder {
+            color: var(--muted)
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .controls-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            cursor: pointer;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--bg-soft);
+            color: var(--muted);
+            font: inherit;
+            font-size: .78rem;
+            font-weight: 600;
+            transition: all .2s;
+        }
+
+        .filter-btn:hover {
+            border-color: rgba(255, 215, 0, .45);
+            color: var(--text);
+        }
+
+        .filter-btn.active {
+            background: rgba(255, 215, 0, .12);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .sort-select {
+            padding: 7px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--text);
+            font: inherit;
+            font-size: .8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .sort-select:focus {
+            outline: none;
+            border-color: var(--accent)
+        }
+
+        .results-count {
+            font-size: .8rem;
+            color: var(--muted);
+            margin-left: auto;
+        }
+
+        /* TABLA */
+        .table-wrap {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 18px 22px 36px;
+            overflow-x: auto;
+            scroll-margin-top: 76px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: var(--card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--line);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+            min-width: 980px;
+        }
+
+        thead {
+            background: linear-gradient(90deg, rgba(255, 215, 0, .12), rgba(255, 170, 0, .06));
+        }
+
+        th {
+            text-align: left;
+            padding: 16px 18px;
+            font-size: .7rem;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: var(--accent);
+            font-weight: 700;
+            border-bottom: 1px solid var(--line);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 18px;
+            font-size: .9rem;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+            transition: background .15s ease;
+        }
+
+        tbody tr:last-child td,
+        tbody tr.last-visible td,
+        tfoot tr:last-child td {
+            border-bottom: none
+        }
+
+        tbody tr:hover td {
+            background: var(--card-hover)
+        }
+
+        tbody tr[hidden] {
+            display: none
+        }
+
+        .player-cell {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .rank-pill {
+            flex-shrink: 0;
+            font-size: .72rem;
+            font-weight: 800;
+            color: var(--accent);
+            background: rgba(255, 215, 0, .08);
+            border: 1px solid rgba(255, 215, 0, .22);
+            border-radius: 7px;
+            padding: 2px 7px;
+            margin-top: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .player-name {
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--text);
+            display: block;
+        }
+
+        .player-country {
+            font-size: .75rem;
+            color: var(--muted);
+            margin-top: 2px;
+            display: block;
+        }
+
+        .team-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .team-tags span {
+            font-size: .68rem;
+            padding: 2px 8px;
+            border-radius: 5px;
+            background: var(--bg-soft);
+            border: 1px solid var(--line);
+            color: var(--muted);
+            white-space: nowrap;
+            transition: border-color .15s, color .15s;
+        }
+
+        tbody tr:hover .team-tags span {
+            border-color: #2a3848;
+            color: #b5c0cc;
+        }
+
+        .goals-badge {
+            display: inline-block;
+            font-weight: 800;
+            font-size: .9rem;
+            color: var(--accent);
+            background: rgba(255, 215, 0, .08);
+            border: 1px solid rgba(255, 215, 0, .22);
+            border-radius: 8px;
+            padding: 3px 12px;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .recognition-text {
+            font-size: .82rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .retire-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            font-size: .8rem;
+            padding: 4px 12px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        .retired {
+            background: rgba(139, 151, 165, .1);
+            color: var(--muted);
+            border: 1px solid rgba(139, 151, 165, .25);
+        }
+
+        .active {
+            background: rgba(0, 255, 170, .08);
+            color: var(--green);
+            border: 1px solid rgba(0, 255, 170, .24);
+        }
+
+        .partial {
+            background: rgba(255, 170, 0, .08);
+            color: var(--accent-2);
+            border: 1px solid rgba(255, 170, 0, .24);
+        }
+
+        .retire-note {
+            font-size: .7rem;
+            color: var(--muted);
+            margin-top: 4px;
+            display: block;
+        }
+
+        .empty-row td {
+            text-align: center;
+            padding: 34px 18px;
+            color: var(--muted);
+        }
+
+        .reset-btn {
+            margin-left: 10px;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 215, 0, .35);
+            background: rgba(255, 215, 0, .08);
+            color: var(--accent);
+            font: inherit;
+            font-size: .8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 215, 0, .16)
+        }
+
+        /* LEYENDA */
+        .legend {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 22px 50px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            scroll-margin-top: 76px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .78rem;
+            color: var(--muted);
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .dot-retired {
+            background: var(--muted)
+        }
+
+        .dot-partial {
+            background: var(--accent-2)
+        }
+
+        .dot-active {
+            background: var(--green)
+        }
+
+        .legend-footnote {
+            font-size: .72rem;
+            color: var(--muted)
+        }
+
+        /* BOTÓN SUBIR */
+        .to-top {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 40;
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 215, 0, .35);
+            background: rgba(22, 30, 40, .92);
+            color: var(--accent);
+            font-size: 1.1rem;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity .2s, transform .2s, background .2s;
+            backdrop-filter: blur(8px);
+        }
+
+        .to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0)
+        }
+
+        .to-top:hover {
+            background: rgba(255, 215, 0, .15)
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 36px 22px;
+            text-align: center;
+            color: var(--muted);
+            font-size: .8rem;
+            border-top: 1px solid var(--line);
+        }
+
+        footer .upd {
+            color: var(--accent)
+        }
+
+        /* RESPONSIVE: MODO TARJETAS EN MÓVIL */
+        @media(max-width:860px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:740px) {
+            .hero {
+                padding: 64px 18px 46px
+            }
+
+            .controls {
+                padding: 28px 18px 0
+            }
+
+            .table-wrap {
+                padding: 16px 18px 28px;
+                overflow-x: visible
+            }
+
+            table {
+                min-width: 0;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            thead {
+                display: none
+            }
+
+            tbody {
+                display: grid;
+                gap: 14px;
+            }
+
+            tbody tr {
+                display: block;
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: var(--radius);
+                padding: 16px;
+            }
+
+            tbody tr td {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                padding: 8px 0;
+                border-bottom: 1px solid rgba(31, 42, 54, .7);
+            }
+
+            tbody tr td:first-child {
+                padding-top: 0
+            }
+
+            tbody tr td:last-child {
+                padding-bottom: 0;
+                border-bottom: none
+            }
+
+            tbody tr td::before {
+                content: attr(data-label);
+                font-size: .66rem;
+                text-transform: uppercase;
+                letter-spacing: .1em;
+                color: var(--accent);
+                font-weight: 700;
+            }
+
+            tbody tr td:first-child::before {
+                display: none
+            }
+
+            tfoot,
+            tfoot tr,
+            tfoot td {
+                display: block;
+                width: 100%
+            }
+
+            tfoot tr {
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: var(--radius);
+            }
+
+            .legend {
+                padding: 0 18px 40px
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            * {
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="#inicio" class="brand">Leyendas<span>Fútbol</span></a>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="#tabla">15 Inmortales</a>
+                <a href="#leyenda">Leyenda</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <span class="hero-tag">Historia viva · Rankings 2026</span>
+            <h1>15 leyendas del fútbol:<br><em>equipos, goles y reconocimientos</em></h1>
+            <p class="sub">
+                Los nombres que definieron generaciones. Datos verificados de sus carreras,
+                clubes emblemáticos, récords goleadores y el momento en que colgaron las botas.
+            </p>
+
+            <div class="stats-grid" aria-label="Resumen de la selección">
+                <div class="stat-card">
+                    <span class="stat-value">15</span>
+                    <span class="stat-label">Leyendas históricas</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">29</span>
+                    <span class="stat-label">Balones de Oro oficiales</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">9</span>
+                    <span class="stat-label">Campeones del Mundo</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">3 / 12</span>
+                    <span class="stat-label">En clubes / Retirados</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="controls" aria-label="Filtros y orden de la tabla">
+            <div class="search-box">
+                <label for="buscador" class="sr-only">Buscar por jugador, país, equipo o logro</label>
+                <input type="search" id="buscador" placeholder="Buscar jugador, país, club o logro...">
+            </div>
+            <div class="controls-right">
+                <div class="filter-group" role="group" aria-label="Filtrar por estado de actividad">
+                    <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+                    <button type="button" class="filter-btn" data-filter="partial">Activos en clubes</button>
+                    <button type="button" class="filter-btn" data-filter="retired">Retirados</button>
+                </div>
+                <label for="ordenar" class="sr-only">Ordenar leyendas</label>
+                <select id="ordenar" class="sort-select">
+                    <option value="default">Orden original (1–15)</option>
+                    <option value="goals-desc">Más goles oficiales</option>
+                    <option value="name-asc">Nombre (A–Z)</option>
+                    <option value="retire-desc">Retiro más reciente</option>
+                </select>
+            </div>
+            <span class="results-count" id="contador" aria-live="polite">15 de 15 leyendas</span>
+        </section>
+
+        <div class="table-wrap" id="tabla">
+            <table>
+                <caption class="sr-only">15 leyendas del fútbol con equipos principales, goles oficiales,
+                    reconocimientos y estado de retiro</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Leyenda</th>
+                        <th scope="col">Equipos principales</th>
+                        <th scope="col">Goles oficiales</th>
+                        <th scope="col">Reconocimiento</th>
+                        <th scope="col">Año de retiro</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-leyendas">
+
+                    <!-- 1. CRISTIANO RONALDO -->
+                    <tr data-rank="1" data-status="partial" data-goals="988" data-retire="2026"
+                        data-name="Cristiano Ronaldo">
+                        <td>
+                            <div class="player-cell">
+                                <span class="rank-pill">#01</span>
+                                <div>
+                                    <span class="player-name">Cristiano Ronaldo</span>
+                                    <span class="player-country">Portugal · 1985</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Equipos principales">
+                            <div class="team-tags"><span>Sporting CP</span><span>Man United</span><span>Real
+                                    Madrid</span><span>Juventus</span><span>Al-Nassr</span></div>
+                        </td>
+                        <td data-label="Goles oficiales"><span class="goals-badge">988</span></td>
+                        <td data-label="Reconocimiento"><span class="recognition-text">5 Balones de Oro · 5 Champions
+                                League · Máximo goleador histórico del fútbol profesional</span></td>
+                        <td data-label="Año de retiro"><span class="retire-badge partial">Activo en clubes</span><span
+                                class="retire-note">Retirado de Portugal: 2026 · Sigue en Al-Nassr</span></td>
+                    </tr>
+
+                    <!-- 2. MESSI -->
+                    <tr data-rank="2" data-status="partial" data-goals="937" data-retire="2026"
+                        data-name="Lionel Messi">
+                        <td>
+                            <div class="player-cell">
+                                <span class="rank-pill">#02</span>
+                                <div>
+                                    <span class="player-name">Lionel Messi</span>
+                                    <span class="player-country">Argentina · 1987</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Equipos principales">
+                            <div class="team-tags"><span>Barcelona</span><span>PSG</span><span>Inter Miami</span></div>
+                        </td>
+                        <td data-label="Goles oficiales"><span class="goals-badge">937</span></td>
+                        <td data-label="Reconocimiento"><span class="recognition-text">8 Balones de Oro · 4 Champions
+                                League · Campeón del Mundo 2022 · 937 goles oficiales</span></td>
+                        <td data-label="Año de retiro"><span class="retire-badge partial">Activo en clubes</span><span
+                                class="retire-note">Retirado de Argentina: 2026 · Sigue en Inter Miami</span></td>
+                    </tr>
+
+                    <!-- 3. MARADONA -->
+                    <tr data-rank="3" data-status="retired" data-goals="345" data-retire="1997"
+                        data-name="Diego Maradona">
+                        <td>
+                            <div class="player-cell">
+                                <span class="rank-pill">#03</span>
+                                <div>
+                                    <span class="player-name">Diego Maradona</span>
+                                    <span class="player-country">Argentina · 1960–2020</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Equipos principales">
+                            <div class="team-tags"><span>Argentinos
+                                    Juniors</span><span>Boca</span><span>Barcelona</span><span>Napoli</span><span>Sevilla</span>
+                            </div>
+                        </td>
+                        <td data-label="Goles oficiales"><span class="goals-badge">345</span></td>
+                        <td data-label="Reconocimiento"><span class="recognition-text">Campeón del Mundo 1986 · Balón de
+                                Oro honorífico · Considerado top 3 histórico</span></td>
+                        <td data-label="Año de retiro"><span class="retire-badge retired">1997</span><span
+                                class="retire-note">Boca Juniors</span></td>
+                    </tr>
+
+                    <!-- 4. PELÉ -->
+                    <tr data-rank="4" data-status="retired" data-goals="767" data-retire="1977" data-name="Pelé">
+                        <td>
+                            <div class="player-cell">
+                                <span class="rank-pill">#04</span>
+                                <div>
+                                    <span class="player-name">Pelé</span>
+                                    <span class="player-country">Brasil · 1940–2022</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Equipos principales">
+                            <div class="team-tags"><span>Santos</span><span>Cosmos NY</span></div>
+                        </td>
+                        <td data-label="Goles oficiales"><span class="goals-badge">767</span></td>
+                        <td data-label="Reconocimiento"><span class="recognition-text">3 Copas del Mundo · Rey del
+                                Fútbol · Leyenda histórica de Santos y Brasil</span></td>
+                        <td data-label="Año de retiro"><span class="retire-badge retired">1977</span><span
+                                class="retire-note">Cosmos NY (último partido: 1 oct 1977)</span></td>
+                    </tr>
+
+                    <!-- 5. ZIDANE -->
+                    <tr data-rank="5" data-status="retired" data-goals="156" data-retire="2006"
+                        data-name="Zinedine Zidane">
+                        <td>
+                            <div class="player-cell">
+                                <span class="rank-pill">#05</span>
+                                <div>
+                                    <span class="player-name">Zinedine Zidane</span>
+                                    <span class="player-country">Francia · 1972</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Equipos principales">
+                            <div class="team-tags"><span>Bordeaux</span><span>Juventus</span><span>Real Madrid</span>
+                            </div>
+                        </td>
+                        <td data-label="Goles oficiales"><span class="goals-badge">156</span></td>
+                        <td data-label="Reconocimiento"><span class="recognition-text">Balón de Oro 1998 · Campeón del
+                                Mundo 1998 · Eurocopa 2000 · Leyenda del Real Madrid</span></td>
+                        <td data-label="Año de retiro"><span class="retire-badge retired">2006</span><span
+                                class="retire-note">Tras el Mundial de Alemania</span></td>
+                    </tr>
+
+                    <!-- 6. RONALDO NAZARIO -->
+                    <tr data-rank="6" data-status="retired" data-goals="414" data-retire="2011"
+                        data-name="Ronaldo Nazario">
+                        <td>
+                            <div class="player-cell">
+                                <span class="rank-pill">#06</span>
+                                <div>
+                                    <span class="player-name">Ronaldo Nazario</span>
+                                    <span class="player-country">Brasil · 1976</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Equipos principales">
+                            <div class="team-tags"><span>PSV</span><span>Barcelona</span><span>Inter</span><span>Real
+                                    Madrid</span><span>Milan</span><span>Corinthians</span></div>
+                        </td>
+                        <td data-label="Goles oficiales"><span class="goals-badge">414</span></td>
+                        <td data-label="Reconocimiento"><span class="recognition-text">2 Balones de Oro · 2 Copas del
+                                Mundo · Máximo goleador de Brasil en los Mundiales (15)</span></td>
+                        <td data-label="Año de retiro"><span class="retire-badge retired">2011</span><span
+                                class="retire-note">Corinthians</span></td>
+                    </tr>
+
+                    <!-- 7. KAKÁ -->
+                    <tr data-rank="7" data-status="retired" data-goals="238" data-retire="2017" data-name="Kaká">
+                        <td>
+                            <div class="player-cell">
+                                <span class="rank-pill">#07</span>
+                                <div>
+                                    <span class="player-name">Kaká</span>
+                                    <span class="player-country">Brasil · 1982</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Equipos principales">
+                            <div class="team-tags"><span>São Paulo</span><span>Milan</span><span>Real
+                                    Madrid</span><span>Orlando City</span></div>
+                        </td>
+                        <td data-label="Goles oficiales"><span class="goals-badge">238</span></td>
+                        <td data-label="Reconocimiento"><span class="recognition-text">Balón de Oro 2007 · Último
+                                jugador en ganarlo antes de la era Messi-CR7 · Campeón del Mundo 2002</span></td>
+                        <td data-label="Año de retiro"><span class="retire-badge retired">2017</span><span
+                                class="retire-note">Orlando City</span></td>
+                    </tr>
+
+                    <!-- 8. NEYMAR -->
+                    <tr data-rank="8" data-status="partial" data-goals="500" data-retire="2026" data-name="Neymar Jr.">
+                        <td>
+                            <div class="player-cell">
+                                <span class="rank-pill">#08</span>
+                                <div>
+                                    <span class="player-name">Neymar Jr.</span>
+                                    <span class="player-country">Brasil · 1992</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Equipos principales">
+                            <div class="team-tags">
+                                <span>Santos</span><span>Barcelona</span><span>PSG</span><span>Al-Hilal</span></div>
+                        </td>
+                        <td data-label="Goles oficiales"><span class="goals-badge">500</span></td>
+                        <td data-label="Reconocimiento"><span class="recognition-text">Máximo goleador histórico de
+                                Brasil (80) · 500 goles oficiales · Referente de su generación</span></td>
+                        <td data-label="Año de retiro"><span class="retire-badge partial">Activo en clubes</span><span
+                                class="retire-note">Retirado de Brasil: 2026 · Sigue en Santos</span></td>
+                    </tr>
+
+                    <!-- 9. DI STÉFANO -->
+                    <tr data-rank="9" data-status="retired" data-goals="514" data-retire="1966"
+                        data-name="Alfredo Di Stéfano">
+                        <td>
+                            <div class="player-cell">
+                                <span class="rank-pill">#09</span>
+                                <div>
+                                    <span class="player-name">Alfredo Di Stéfano</span>
+                                    <span class="player-country">Argentina/España · 1926–2014</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Equipos principales">
+                            <div class="team-tags"><span>River Plate</span><span>Millonarios</span><span>Real
+                                    Madrid</span><span>Espanyol</span></div>
+                        </td>
+                        <td data-label="Goles oficiales"><span class="goals-badge">514</span></td>
+                        <td data-label="Reconocimiento"><span class="recognition-text">2 Balones de Oro · 5 Copas de
+                                Europa · Leyenda absoluta del Real Madrid</span></td>
+                        <td data-label="Año de retiro"><span class="retire-badge retired">1966</span><span
+                                class="retire-note">Espanyol de Barcelona</span></td>
+                    </tr>
+
+                    <!-- 10. CRUYFF -->
+                    <tr data-rank="10" data-status="retired" data-goals="433" data-retire="1984"
+                        data-name="Johan Cruyff">
+                        <td>
+                            <div class="player-cell">
+                                <span class="rank-pill">#10</span>
+                                <div>
+                                    <span class="player-name">Johan Cruyff</span>
+                                    <span class="player-country">Países Bajos · 1947–2016</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Equipos principales">
+                            <div class="team-tags"><span>Ajax</span><span>Barcelona</span><span>Feyenoord</span></div>
+                        </td>
+                        <td data-label="Goles oficiales"><span class="goals-badge">433</span></td>
+                        <td data-label="Reconocimiento"><span class="recognition-text">3 Balones de Oro · Creador del
+                                «Fútbol Total» · Revolucionó el Barcelona como jugador y entrenador</span></td>
+                        <td data-label="Año de retiro"><span class="retire-badge retired">1984</span><span
+                                class="retire-note">Feyenoord</span></td>
+                    </tr>
+
+                    <!-- 11. BECKENBAUER -->
+                    <tr data-rank="11" data-status="retired" data-goals="111" data-retire="1983"
+                        data-name="Franz Beckenbauer">
+                        <td>
+                            <div class="player-cell">
+                                <span class="rank-pill">#11</span>
+                                <div>
+                                    <span class="player-name">Franz Beckenbauer</span>
+                                    <span class="player-country">Alemania · 1945–2024</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Equipos principales">
+                            <div class="team-tags"><span>Bayern Múnich</span><span>Cosmos NY</span><span>Hamburgo</span>
+                            </div>
+                        </td>
+                        <td data-label="Goles oficiales"><span class="goals-badge">111</span></td>
+                        <td data-label="Reconocimiento"><span class="recognition-text">2 Balones de Oro · Campeón del
+                                Mundo como jugador (1974) y entrenador (1990) · «El Kaiser»</span></td>
+                        <td data-label="Año de retiro"><span class="retire-badge retired">1983</span><span
+                                class="retire-note">Cosmos NY</span></td>
+                    </tr>
+
+                    <!-- 12. PLATINI -->
+                    <tr data-rank="12" data-status="retired" data-goals="353" data-retire="1987"
+                        data-name="Michel Platini">
+                        <td>
+                            <div class="player-cell">
+                                <span class="rank-pill">#12</span>
+                                <div>
+                                    <span class="player-name">Michel Platini</span>
+                                    <span class="player-country">Francia · 1955</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Equipos principales">
+                            <div class="team-tags"><span>Nancy</span><span>Saint-Étienne</span><span>Juventus</span>
+                            </div>
+                        </td>
+                        <td data-label="Goles oficiales"><span class="goals-badge">353</span></td>
+                        <td data-label="Reconocimiento"><span class="recognition-text">3 Balones de Oro consecutivos
+                                (1983-85) · Eurocopa 1984 · Leyenda de la Juventus</span></td>
+                        <td data-label="Año de retiro"><span class="retire-badge retired">1987</span><span
+                                class="retire-note">Juventus</span></td>
+                    </tr>
+
+                    <!-- 13. BAGGIO -->
+                    <tr data-rank="13" data-status="retired" data-goals="318" data-retire="2004"
+                        data-name="Roberto Baggio">
+                        <td>
+                            <div class="player-cell">
+                                <span class="rank-pill">#13</span>
+                                <div>
+                                    <span class="player-name">Roberto Baggio</span>
+                                    <span class="player-country">Italia · 1967</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Equipos principales">
+                            <div class="team-tags">
+                                <span>Fiorentina</span><span>Juventus</span><span>Milan</span><span>Inter</span><span>Brescia</span>
+                            </div>
+                        </td>
+                        <td data-label="Goles oficiales"><span class="goals-badge">318</span></td>
+                        <td data-label="Reconocimiento"><span class="recognition-text">Balón de Oro 1993 · «Il Divin
+                                Codino» · Uno de los mayores talentos italianos de la historia</span></td>
+                        <td data-label="Año de retiro"><span class="retire-badge retired">2004</span><span
+                                class="retire-note">Brescia</span></td>
+                    </tr>
+
+                    <!-- 14. ROMÁRIO -->
+                    <tr data-rank="14" data-status="retired" data-goals="785" data-retire="2009" data-name="Romário">
+                        <td>
+                            <div class="player-cell">
+                                <span class="rank-pill">#14</span>
+                                <div>
+                                    <span class="player-name">Romário</span>
+                                    <span class="player-country">Brasil · 1966</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Equipos principales">
+                            <div class="team-tags">
+                                <span>Vasco</span><span>PSV</span><span>Barcelona</span><span>Flamengo</span><span>America-RJ</span>
+                            </div>
+                        </td>
+                        <td data-label="Goles oficiales"><span class="goals-badge">785</span></td>
+                        <td data-label="Reconocimiento"><span class="recognition-text">Mejor Jugador FIFA 1994 · Campeón
+                                del Mundo 1994 · Uno de los mayores goleadores de la historia</span></td>
+                        <td data-label="Año de retiro"><span class="retire-badge retired">2009</span><span
+                                class="retire-note">America-RJ (tras anunciar retiro en 2008 con Vasco)</span></td>
+                    </tr>
+
+                    <!-- 15. RONALDINHO -->
+                    <tr data-rank="15" data-status="retired" data-goals="298" data-retire="2015" data-name="Ronaldinho"
+                        class="last-visible">
+                        <td>
+                            <div class="player-cell">
+                                <span class="rank-pill">#15</span>
+                                <div>
+                                    <span class="player-name">Ronaldinho</span>
+                                    <span class="player-country">Brasil · 1980</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Equipos principales">
+                            <div class="team-tags">
+                                <span>Grêmio</span><span>PSG</span><span>Barcelona</span><span>Milan</span><span>Flamengo</span>
+                            </div>
+                        </td>
+                        <td data-label="Goles oficiales"><span class="goals-badge">298</span></td>
+                        <td data-label="Reconocimiento"><span class="recognition-text">Balón de Oro 2005 · Campeón del
+                                Mundo 2002 · El jugador más mágico y sonriente de su era</span></td>
+                        <td data-label="Año de retiro"><span class="retire-badge retired">2015</span><span
+                                class="retire-note">Fluminense (anuncio oficial en 2018)</span></td>
+                    </tr>
+
+                </tbody>
+                <tfoot id="sin-resultados" hidden>
+                    <tr class="empty-row">
+                        <td colspan="5">
+                            No se encontraron leyendas que coincidan con tu búsqueda.
+                            <button type="button" class="reset-btn" id="limpiar-filtros">Limpiar filtros</button>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="legend" id="leyenda">
+            <div class="legend-item"><span class="legend-dot dot-retired"></span><span>Retirado del fútbol</span></div>
+            <div class="legend-item"><span class="legend-dot dot-partial"></span><span>Retirado de su selección (activo
+                    en clubes)</span></div>
+            <div class="legend-item"><span class="legend-dot dot-active"></span><span>Activo (club y selección)</span>
+            </div>
+            <div class="legend-item"><span class="legend-footnote">Cifras de goles correspondientes únicamente a partidos
+                    oficiales (clubes y selección absoluta)</span></div>
+        </div>
+    </main>
+
+    <button type="button" class="to-top" id="btn-subir" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+    <footer>
+        <p>Datos verificados a diciembre de 2026 · Fuentes: FIFA, Wikipedia, RSSSF y archivos oficiales</p>
+        <p style="margin-top:8px">15 leyendas que definieron el fútbol. <span class="upd">Inmortales</span></p>
+    </footer>
+
+    <script>
+        (function () {
+            const tbody = document.getElementById('tabla-leyendas');
+            const searchInput = document.getElementById('buscador');
+            const sortSelect = document.getElementById('ordenar');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const rows = Array.from(tbody.querySelectorAll('tr[data-status]'));
+            const emptyRow = document.getElementById('sin-resultados');
+            const resetBtn = document.getElementById('limpiar-filtros');
+            const counter = document.getElementById('contador');
+            const toTopBtn = document.getElementById('btn-subir');
+            let activeFilter = 'all';
+
+            function sortRows() {
+                const mode = sortSelect.value;
+                const sorted = [...rows].sort((a, b) => {
+                    if (mode === 'goals-desc') {
+                        return Number(b.dataset.goals) - Number(a.dataset.goals);
+                    }
+                    if (mode === 'name-asc') {
+                        return a.dataset.name.localeCompare(b.dataset.name, 'es');
+                    }
+                    if (mode === 'retire-desc') {
+                        return Number(b.dataset.retire) - Number(a.dataset.retire);
+                    }
+                    return Number(a.dataset.rank) - Number(b.dataset.rank);
+                });
+                sorted.forEach((row) => tbody.appendChild(row));
+            }
+
+            function updateTable() {
+                const query = searchInput.value.trim().toLowerCase();
+                const orderedRows = Array.from(tbody.querySelectorAll('tr[data-status]'));
+                let visible = 0;
+                let lastVisibleRow = null;
+
+                orderedRows.forEach((row) => {
+                    row.classList.remove('last-visible');
+                    const matchesStatus = activeFilter === 'all' || row.dataset.status === activeFilter;
+                    const text = row.textContent.toLowerCase();
+                    const matchesQuery = !query || text.includes(query);
+                    const show = matchesStatus && matchesQuery;
+
+                    row.hidden = !show;
+                    if (show) {
+                        visible += 1;
+                        lastVisibleRow = row;
+                    }
+                });
+
+                if (lastVisibleRow) {
+                    lastVisibleRow.classList.add('last-visible');
+                }
+
+                emptyRow.hidden = visible > 0;
+                counter.textContent = `${visible} de ${rows.length} leyendas`;
+            }
+
+            searchInput.addEventListener('input', updateTable);
+
+            sortSelect.addEventListener('change', () => {
+                sortRows();
+                updateTable();
+            });
+
+            filterButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeFilter = btn.dataset.filter;
+                    updateTable();
+                });
+            });
+
+            resetBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                activeFilter = 'all';
+                sortSelect.value = 'default';
+                filterButtons.forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
+                sortRows();
+                updateTable();
+                searchInput.focus();
+            });
+
+            window.addEventListener('scroll', () => {
+                toTopBtn.classList.toggle('visible', window.scrollY > 360);
+            }, { passive: true });
+
+            toTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
+    </script>
+
+</body>
+
+</html>

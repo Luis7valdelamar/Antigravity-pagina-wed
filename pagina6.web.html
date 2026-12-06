@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simón Bolívar · El Libertador de América</title>
+    <style>
+        :root {
+            --bg: #0a0e12;
+            --bg-soft: #11171e;
+            --card: #161e28;
+            --card-hover: #1a2430;
+            --line: #1f2a36;
+            --text: #eef1f5;
+            --muted: #8b97a5;
+            --accent: #ffd700;
+            --accent-2: #ffaa00;
+            --red: #c41e3a;
+            --blue: #003893;
+            --radius: 16px;
+            --max: 1100px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        /* NAV */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(10, 14, 18, .95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 22px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: -.3px
+        }
+
+        .brand span {
+            color: var(--accent)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            font-size: .85rem;
+            flex-wrap: wrap
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            transition: color .2s
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent)
+        }
+
+        /* HERO CON IMAGEN Y RESPALDO DEGRADADO */
+        .hero {
+            position: relative;
+            padding: 110px 22px 84px;
+            text-align: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--line);
+            scroll-margin-top: 76px;
+            background:
+                radial-gradient(700px 360px at 20% 20%, rgba(255, 215, 0, .12), transparent 60%),
+                radial-gradient(600px 340px at 80% 35%, rgba(0, 56, 147, .22), transparent 60%),
+                radial-gradient(500px 300px at 50% 85%, rgba(196, 30, 58, .14), transparent 65%),
+                #0a0e12;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background-image: url("bolivar.jpg");
+            background-size: cover;
+            background-position: center 20%;
+            opacity: .3;
+            filter: grayscale(30%) contrast(1.05);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(180deg, rgba(10, 14, 18, .62) 0%, rgba(10, 14, 18, .86) 58%, rgba(10, 14, 18, .98) 100%),
+                radial-gradient(700px 400px at 50% 30%, rgba(255, 215, 0, .07), transparent 70%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .7rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            border: 1px solid rgba(255, 215, 0, .35);
+            border-radius: 999px;
+            padding: 6px 16px;
+            margin-bottom: 20px;
+            background: rgba(255, 215, 0, .06);
+            backdrop-filter: blur(4px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.6rem);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -.6px;
+            margin: 0 auto 16px;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, .5);
+        }
+
+        .hero h1 em {
+            color: var(--accent);
+            font-style: normal;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p.sub {
+            color: #c8d0d9;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.08rem;
+            text-shadow: 0 2px 18px rgba(0, 0, 0, .6);
+        }
+
+        /* SECCIONES */
+        section {
+            padding: 70px 22px;
+            scroll-margin-top: 76px;
+        }
+
+        .section-soft {
+            background: var(--bg-soft);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .wrap {
+            max-width: var(--max);
+            margin: 0 auto
+        }
+
+        .sec-title {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 800;
+            letter-spacing: -.4px;
+            margin-bottom: 8px;
+        }
+
+        .sec-title span {
+            color: var(--accent)
+        }
+
+        .sec-sub {
+            color: var(--muted);
+            max-width: 750px;
+            margin-bottom: 36px;
+            font-size: 1rem
+        }
+
+        /* FICHA RÁPIDA */
+        .ficha {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .ficha-item {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 22px;
+            position: relative;
+            overflow: hidden;
+            transition: transform .2s, border-color .2s, background .2s;
+        }
+
+        .ficha-item:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 215, 0, .3);
+            background: var(--card-hover);
+        }
+
+        .ficha-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--red), var(--blue));
+        }
+
+        .ficha-item .label {
+            font-size: .7rem;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .ficha-item .value {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.4;
+        }
+
+        .ficha-item .value small {
+            display: block;
+            font-size: .78rem;
+            font-weight: 400;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* PAÍSES LIBERADOS */
+        .paises {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .pais {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 20px 16px;
+            text-align: center;
+            transition: transform .2s, border-color .2s, background .2s;
+        }
+
+        .pais:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 215, 0, .35);
+            background: var(--card-hover);
+        }
+
+        .pais .flag {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .pais .name {
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .pais .year-pill {
+            display: inline-block;
+            font-size: .7rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(255, 215, 0, .08);
+            border: 1px solid rgba(255, 215, 0, .22);
+            border-radius: 999px;
+            padding: 2px 9px;
+            margin-bottom: 8px;
+        }
+
+        .pais .detail {
+            font-size: .78rem;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+
+        /* GRAN COLOMBIA */
+        .gc-grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 30px;
+            margin-top: 10px;
+            align-items: stretch;
+        }
+
+        .gc-text p {
+            color: var(--muted);
+            margin-bottom: 16px;
+            font-size: .95rem;
+        }
+
+        .gc-text p:last-child {
+            margin-bottom: 0
+        }
+
+        .gc-text p strong {
+            color: var(--text)
+        }
+
+        .gc-map {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gc-map::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--blue), var(--red));
+        }
+
+        .gc-map h3 {
+            font-size: .75rem;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .gc-map .miembros {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .gc-map .miembros span {
+            font-size: .8rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 6px;
+            background: rgba(255, 215, 0, .08);
+            border: 1px solid rgba(255, 215, 0, .2);
+            color: var(--accent-2);
+        }
+
+        .gc-map .fechas {
+            font-size: .84rem;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .gc-map .fechas b {
+            color: var(--text)
+        }
+
+        /* LÍNEA DE TIEMPO */
+        .timeline {
+            position: relative;
+            margin-top: 30px;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 8px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent), var(--red), var(--blue), transparent);
+        }
+
+        .tl-item {
+            position: relative;
+            margin-bottom: 24px;
+            padding: 14px 18px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            transition: border-color .2s, background .2s;
+        }
+
+        .tl-item:last-child {
+            margin-bottom: 0
+        }
+
+        .tl-item:hover {
+            border-color: rgba(255, 215, 0, .3);
+            background: var(--card-hover);
+        }
+
+        .tl-item::before {
+            content: "";
+            position: absolute;
+            left: -28px;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--bg-soft);
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .tl-year {
+            font-weight: 800;
+            font-size: .85rem;
+            color: var(--accent);
+            letter-spacing: .5px;
+            margin-bottom: 2px;
+        }
+
+        .tl-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .tl-desc {
+            font-size: .88rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* CITA HISTÓRICA */
+        .quote-box {
+            margin-top: 42px;
+            padding: 26px 28px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, .06), rgba(0, 56, 147, .08));
+            border: 1px solid rgba(255, 215, 0, .25);
+            border-left: 4px solid var(--accent);
+            border-radius: var(--radius);
+        }
+
+        .quote-box blockquote {
+            font-size: 1.02rem;
+            font-style: italic;
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        .quote-box cite {
+            display: block;
+            margin-top: 10px;
+            font-style: normal;
+            font-size: .8rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* BOTÓN SUBIR */
+        .to-top {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 40;
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 215, 0, .35);
+            background: rgba(22, 30, 40, .92);
+            color: var(--accent);
+            font-size: 1.1rem;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity .2s, transform .2s, background .2s;
+            backdrop-filter: blur(8px);
+        }
+
+        .to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0)
+        }
+
+        .to-top:hover {
+            background: rgba(255, 215, 0, .15)
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 36px 22px;
+            text-align: center;
+            color: var(--muted);
+            font-size: .8rem;
+            border-top: 1px solid var(--line);
+        }
+
+        footer .upd {
+            color: var(--accent)
+        }
+
+        @media(max-width:760px) {
+            .hero {
+                padding: 80px 18px 60px
+            }
+
+            .gc-grid {
+                grid-template-columns: 1fr
+            }
+
+            section {
+                padding: 50px 18px
+            }
+
+            .quote-box {
+                padding: 20px
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            * {
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="#inicio" class="brand">Simón<span>Bolívar</span></a>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="#historia">Historia</a>
+                <a href="#paises">Países liberados</a>
+                <a href="#grancolombia">Gran Colombia</a>
+                <a href="#cronologia">Cronología</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="inicio">
+            <div class="hero-bg" role="img" aria-label="Retrato de Simón Bolívar, El Libertador"></div>
+            <div class="hero-overlay" aria-hidden="true"></div>
+            <div class="hero-content">
+                <span class="hero-tag">El Libertador · 1783–1830</span>
+                <h1>Simón Bolívar:<br><em>el hombre que liberó un continente</em></h1>
+                <p class="sub">
+                    Militar, estratega y político venezolano. Lideró las campañas que dieron la independencia
+                    a seis naciones sudamericanas y soñó con una América unida.
+                </p>
+            </div>
+        </section>
+
+        <!-- FICHA RÁPIDA -->
+        <section id="historia">
+            <div class="wrap">
+                <h2 class="sec-title">Ficha <span>rápida</span></h2>
+                <p class="sec-sub">Los datos esenciales de su vida y su obra.</p>
+
+                <div class="ficha">
+                    <div class="ficha-item">
+                        <div class="label">Nacimiento</div>
+                        <div class="value">24 de julio de 1783<small>Caracas, Capitanía General de Venezuela</small>
+                        </div>
+                    </div>
+                    <div class="ficha-item">
+                        <div class="label">Fallecimiento</div>
+                        <div class="value">17 de diciembre de 1830<small>Santa Marta, Gran Colombia (hoy
+                                Colombia)</small></div>
+                    </div>
+                    <div class="ficha-item">
+                        <div class="label">Apodo</div>
+                        <div class="value">El Libertador<small>Otorgado tras la Campaña Admirable (1813)</small></div>
+                    </div>
+                    <div class="ficha-item">
+                        <div class="label">Países liberados</div>
+                        <div class="value">6 naciones<small>Venezuela, Colombia, Ecuador, Perú, Bolivia y Panamá</small>
+                        </div>
+                    </div>
+                    <div class="ficha-item">
+                        <div class="label">Obra política</div>
+                        <div class="value">Gran Colombia<small>República que unió Venezuela, Colombia, Ecuador y Panamá
+                                (1819–1830)</small></div>
+                    </div>
+                    <div class="ficha-item">
+                        <div class="label">Causa de muerte</div>
+                        <div class="value">Tuberculosis<small>Falleció a los 47 años, en la pobreza y el
+                                desencanto</small></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAÍSES LIBERADOS -->
+        <section id="paises" class="section-soft">
+            <div class="wrap">
+                <h2 class="sec-title">Los países que <span>liberó</span></h2>
+                <p class="sec-sub">
+                    Bolívar lideró las campañas militares que llevaron a la independencia de estos territorios
+                    del Imperio español. No fue un acto individual: contó con comandantes como Antonio José de Sucre,
+                    Francisco de Paula Santander y José Antonio Páez.
+                </p>
+
+                <div class="paises">
+                    <div class="pais">
+                        <span class="flag" aria-hidden="true">🇻🇪</span>
+                        <div class="name">Venezuela</div>
+                        <span class="year-pill">1821</span>
+                        <div class="detail">Independencia consolidada en la Batalla de Carabobo</div>
+                    </div>
+                    <div class="pais">
+                        <span class="flag" aria-hidden="true">🇨🇴</span>
+                        <div class="name">Colombia</div>
+                        <span class="year-pill">1819</span>
+                        <div class="detail">Independencia asegurada en la Batalla de Boyacá</div>
+                    </div>
+                    <div class="pais">
+                        <span class="flag" aria-hidden="true">🇪🇨</span>
+                        <div class="name">Ecuador</div>
+                        <span class="year-pill">1822</span>
+                        <div class="detail">Independencia en la Batalla de Pichincha, junto a Sucre</div>
+                    </div>
+                    <div class="pais">
+                        <span class="flag" aria-hidden="true">🇵🇪</span>
+                        <div class="name">Perú</div>
+                        <span class="year-pill">1824</span>
+                        <div class="detail">Campañas decisivas de Junín y Ayacucho</div>
+                    </div>
+                    <div class="pais">
+                        <span class="flag" aria-hidden="true">🇧🇴</span>
+                        <div class="name">Bolivia</div>
+                        <span class="year-pill">1825</span>
+                        <div class="detail">Alto Perú, fundado como república con su nombre</div>
+                    </div>
+                    <div class="pais">
+                        <span class="flag" aria-hidden="true">🇵🇦</span>
+                        <div class="name">Panamá</div>
+                        <span class="year-pill">1821</span>
+                        <div class="detail">Se independizó de España y se unió a la Gran Colombia</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GRAN COLOMBIA -->
+        <section id="grancolombia">
+            <div class="wrap">
+                <h2 class="sec-title">La <span>Gran Colombia</span></h2>
+                <p class="sec-sub">El sueño de Bolívar: una sola nación para toda la América del Sur liberada.</p>
+
+                <div class="gc-grid">
+                    <div class="gc-text">
+                        <p>
+                            <strong>La Gran Colombia</strong> fue el proyecto político más ambicioso de Bolívar.
+                            Nació en 1819, cuando el Congreso de Angostura aprobó la Ley Fundamental que unía
+                            la Capitanía General de Venezuela y el Virreinato de Nueva Granada (actuales Colombia,
+                            Ecuador y Panamá) en una sola república.
+                        </p>
+                        <p>
+                            En 1821, la Constitución de Cúcuta ratificó la unión y estableció a Bolívar como
+                            presidente y a Francisco de Paula Santander como vicepresidente. Ese mismo año se
+                            sumó Panamá y, en 1822, Ecuador tras la Batalla de Pichincha.
+                        </p>
+                        <p>
+                            Sin embargo, el proyecto <strong>fracasó</strong>. Las diferencias regionales, los
+                            conflictos entre centralistas y federalistas, y las tensiones políticas internas
+                            llevaron a su disolución. En 1830, Venezuela y Ecuador se separaron y la Gran Colombia
+                            dejó de existir; Bolívar falleció ese mismo año.
+                        </p>
+                    </div>
+                    <div class="gc-map">
+                        <h3>Composición de la Gran Colombia</h3>
+                        <div class="miembros">
+                            <span>Venezuela</span>
+                            <span>Colombia</span>
+                            <span>Ecuador</span>
+                            <span>Panamá</span>
+                        </div>
+                        <div class="fechas">
+                            <b>Creación:</b> 1819 (Congreso de Angostura)<br>
+                            <b>Ratificación:</b> 1821 (Constitución de Cúcuta)<br>
+                            <b>Disolución:</b> 1830<br>
+                            <b>Capital:</b> Bogotá
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CRONOLOGÍA -->
+        <section id="cronologia" class="section-soft">
+            <div class="wrap">
+                <h2 class="sec-title">Cronología <span>esencial</span></h2>
+                <p class="sec-sub">Los momentos que marcaron la vida del Libertador.</p>
+
+                <div class="timeline">
+                    <div class="tl-item">
+                        <div class="tl-year">1783</div>
+                        <div class="tl-title">Nace en Caracas</div>
+                        <div class="tl-desc">24 de julio. Hijo de una familia aristocrática (mantuanos). Queda huérfano
+                            de padre a los 3 años y de madre a los 9.</div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-year">1805</div>
+                        <div class="tl-title">Juramento del Monte Sacro</div>
+                        <div class="tl-desc">En Roma, junto a su maestro Simón Rodríguez, jura luchar por la
+                            independencia de Hispanoamérica.</div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-year">1811</div>
+                        <div class="tl-title">Independencia de Venezuela</div>
+                        <div class="tl-desc">Participa activamente en la declaración del 5 de julio. La Primera
+                            República cae poco después.</div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-year">1813</div>
+                        <div class="tl-title">Campaña Admirable</div>
+                        <div class="tl-desc">Recibe el título de «Libertador» tras una fulgurante campaña militar que
+                            recupera Caracas.</div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-year">1819</div>
+                        <div class="tl-title">Batalla de Boyacá y Gran Colombia</div>
+                        <div class="tl-desc">La victoria en Boyacá asegura la independencia de Nueva Granada. Se crea la
+                            Gran Colombia en Angostura.</div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-year">1821</div>
+                        <div class="tl-title">Batalla de Carabobo</div>
+                        <div class="tl-desc">Consolida definitivamente la independencia de Venezuela.</div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-year">1824</div>
+                        <div class="tl-title">Junín y Ayacucho</div>
+                        <div class="tl-desc">Las victorias en Perú (con Sucre al mando en Ayacucho) sellan la
+                            independencia del continente.</div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-year">1825</div>
+                        <div class="tl-title">Nace Bolivia</div>
+                        <div class="tl-desc">El Alto Perú se constituye como República de Bolívar, luego Bolivia, en
+                            honor al Libertador.</div>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-year">1830</div>
+                        <div class="tl-title">Disolución y muerte</div>
+                        <div class="tl-desc">La Gran Colombia se disuelve. Bolívar renuncia a la presidencia y muere el
+                            17 de diciembre en Santa Marta, Colombia.</div>
+                    </div>
+                </div>
+
+                <div class="quote-box">
+                    <blockquote>
+                        «Si mi muerte contribuye para que cesen los partidos y se consolide la Unión, yo bajaré
+                        tranquilo al sepulcro.»
+                    </blockquote>
+                    <cite>— Simón Bolívar, Última Proclama (Santa Marta, 10 de diciembre de 1830)</cite>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <button type="button" class="to-top" id="btn-subir" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Datos históricos contrastados con fuentes documentales: Archivo del Libertador, PARES (Archivos Españoles) y
+            Wikipedia.</p>
+        <p style="margin-top:8px">Simón Bolívar · El Libertador de América. <span class="upd">1783–1830</span></p>
+    </footer>
+
+    <script>
+        (function () {
+            const toTopBtn = document.getElementById('btn-subir');
+            const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+            const sections = navLinks
+                .map((link) => document.querySelector(link.getAttribute('href')))
+                .filter(Boolean);
+
+            function onScroll() {
+                toTopBtn.classList.toggle('visible', window.scrollY > 360);
+
+                const scrollPos = window.scrollY + 130;
+                let currentId = '';
+                sections.forEach((sec) => {
+                    if (sec.offsetTop <= scrollPos) {
+                        currentId = sec.id;
+                    }
+                });
+
+                navLinks.forEach((link) => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+                });
+            }
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            toTopBtn.addEventListener('click', () => {
+                const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
