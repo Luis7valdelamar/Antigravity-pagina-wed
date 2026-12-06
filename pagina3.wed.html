@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dragon Ball · Personajes, Habilidades y Transformaciones</title>
+<style>
+  :root{
+    --bg:#0a0e12;
+    --bg-soft:#11171e;
+    --card:#161e28;
+    --line:#1f2a36;
+    --text:#eef1f5;
+    --muted:#8b97a5;
+    --accent:#ff6b00;
+    --accent-2:#ffaa00;
+    --goku:#ff8c00;
+    --vegeta:#4a6cf7;
+    --radius:16px;
+    --max:1160px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* NAV */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,14,18,.94);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--max);margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 22px;gap:16px;flex-wrap:wrap;
+  }
+  .brand{font-weight:800;font-size:1.1rem;letter-spacing:-.3px}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:20px;font-size:.88rem;flex-wrap:wrap}
+  .nav-links a{color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--accent-2)}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:110px 22px 80px;
+    scroll-margin-top:68px;
+    text-align:center;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(800px 400px at 50% 0%,rgba(255,107,0,.12),transparent 60%),
+      radial-gradient(600px 300px at 80% 30%,rgba(74,108,247,.08),transparent 50%),
+      linear-gradient(180deg,#0a0e12 0%,#0e1319 100%);
+  }
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent-2);
+    border:1px solid rgba(255,170,0,.35);
+    border-radius:999px;padding:6px 16px;margin-bottom:20px;
+    background:rgba(255,170,0,.06);
+  }
+  .hero h1{
+    font-size:clamp(2rem,5vw,3.6rem);
+    font-weight:900;line-height:1.08;letter-spacing:-.6px;
+    max-width:900px;margin:0 auto 16px;
+  }
+  .hero h1 em{color:var(--accent);font-style:normal}
+  .hero p.sub{
+    color:var(--muted);max-width:680px;margin:0 auto;
+    font-size:1.08rem;
+  }
+
+  /* LOGO GOKU + VEGETA */
+  .hero-logo{
+    width:148px;height:148px;
+    margin:0 auto 24px;
+    border-radius:50%;
+    border:2px solid rgba(255,170,0,.45);
+    background:linear-gradient(135deg,var(--goku),var(--vegeta));
+    display:flex;align-items:center;justify-content:center;
+    font-size:2.4rem;font-weight:900;
+    color:#fff;
+    box-shadow:0 0 50px rgba(255,107,0,.3);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-logo img{
+    width:100%;height:100%;object-fit:cover;object-position:center 22%;
+  }
+  .hero-logo .fallback{
+    display:flex;align-items:center;justify-content:center;
+    gap:6px;font-size:1.6rem;
+  }
+
+  /* GRID PERSONAJES */
+  .grid{
+    max-width:var(--max);margin:0 auto;
+    padding:60px 22px 48px;
+    scroll-margin-top:68px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+    gap:22px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    transition:transform .3s,border-color .3s;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(255,107,0,.35);
+  }
+
+  /* CABECERA DE TARJETA */
+  .card-head{
+    position:relative;
+    height:140px;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .card-head.goku{background:linear-gradient(135deg,#2a1a0a,#1a1208)}
+  .card-head.vegeta{background:linear-gradient(135deg,#0a0f2a,#080c1a)}
+  .card-head.gohan{background:linear-gradient(135deg,#1a1a0a,#121208)}
+  .card-head.piccolo{background:linear-gradient(135deg,#0a1a0a,#081208)}
+  .card-head.krillin{background:linear-gradient(135deg,#1a1208,#120c06)}
+  .card-head.bulma{background:linear-gradient(135deg,#1a0a1a,#120812)}
+  .card-head.trunks{background:linear-gradient(135deg,#0a0a2a,#080818)}
+  .card-head.frieza{background:linear-gradient(135deg,#1a0a0a,#120606)}
+
+  .card-head img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .5s ease;
+  }
+  .card:hover .card-head img{transform:scale(1.06)}
+  .card-head .avatar{
+    width:70px;height:70px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:1.8rem;color:#fff;
+  }
+  .goku .avatar{background:linear-gradient(135deg,#ff8c00,#ffaa00);box-shadow:0 0 25px rgba(255,140,0,.4)}
+  .vegeta .avatar{background:linear-gradient(135deg,#4a6cf7,#6b8cff);box-shadow:0 0 25px rgba(74,108,247,.4)}
+  .gohan .avatar{background:linear-gradient(135deg,#ffaa00,#ffcc00);box-shadow:0 0 25px rgba(255,170,0,.4)}
+  .piccolo .avatar{background:linear-gradient(135deg,#2e8b57,#3cb371);box-shadow:0 0 25px rgba(46,139,87,.4)}
+  .krillin .avatar{background:linear-gradient(135deg,#ff6b00,#ff8c00);box-shadow:0 0 25px rgba(255,107,0,.4)}
+  .bulma .avatar{background:linear-gradient(135deg,#a855f7,#c084fc);box-shadow:0 0 25px rgba(168,85,247,.4)}
+  .trunks .avatar{background:linear-gradient(135deg,#4a6cf7,#7b9cff);box-shadow:0 0 25px rgba(74,108,247,.4)}
+  .frieza .avatar{background:linear-gradient(135deg,#a855f7,#7c3aed);box-shadow:0 0 25px rgba(168,85,247,.4)}
+
+  .card-head .badge{
+    position:absolute;top:10px;left:10px;
+    font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;
+    background:rgba(0,0,0,.75);color:var(--accent-2);
+    border:1px solid rgba(255,170,0,.4);
+    border-radius:999px;padding:3px 10px;
+    backdrop-filter:blur(4px);
+  }
+
+  /* CUERPO */
+  .card-body{padding:20px 22px 24px}
+  .card-body h2{
+    font-size:1.3rem;font-weight:800;letter-spacing:-.3px;
+    margin-bottom:2px;
+  }
+  .card-body .race{
+    font-size:.78rem;color:var(--muted);margin-bottom:14px;
+    font-family:monospace;
+  }
+
+  /* HABILIDADES */
+  .skills{
+    display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;
+  }
+  .skills .skill{
+    font-size:.72rem;font-weight:600;
+    padding:4px 10px;border-radius:6px;
+    background:rgba(255,107,0,.1);
+    color:var(--accent-2);
+    border:1px solid rgba(255,107,0,.2);
+  }
+
+  /* TRANSFORMACIONES */
+  .transforms h4{
+    font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;
+    color:var(--muted);margin-bottom:8px;
+  }
+  .transforms .tags{
+    display:flex;flex-wrap:wrap;gap:6px;
+  }
+  .transforms .tag{
+    font-size:.7rem;padding:3px 9px;border-radius:999px;
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    color:var(--muted);
+  }
+
+  /* FOOTER */
+  footer{
+    padding:36px 22px;text-align:center;
+    color:var(--muted);font-size:.82rem;
+    border-top:1px solid var(--line);
+    margin-top:16px;
+  }
+  footer .upd{color:var(--accent-2)}
+
+  @media(max-width:600px){
+    .hero{padding:80px 18px 60px}
+    .grid{grid-template-columns:1fr;padding:40px 18px 36px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#inicio" class="brand">Dragon<span>Ball</span></a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#personajes">Personajes</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-logo">
+      <img src="goku-vegeta.jpg" alt="Goku y Vegeta">
+    </div>
+    <span class="hero-tag">Anime · Personajes legendarios</span>
+    <h1>Dragon Ball:<br><em>Guerreros, habilidades y transformaciones</em></h1>
+    <p class="sub">
+      Los personajes principales, algunos secundarios clave, sus técnicas más icónicas
+      y las transformaciones que marcaron la historia.
+    </p>
+  </section>
+
+  <!-- GRID PERSONAJES -->
+  <section class="grid" id="personajes" aria-label="Personajes de Dragon Ball">
+
+    <!-- GOKU -->
+    <article class="card">
+      <div class="card-head goku">
+        <span class="badge">Protagonista</span>
+        <!-- <img src="goku.jpg" alt="Goku"> -->
+        <div class="avatar" aria-hidden="true">G</div>
+      </div>
+      <div class="card-body">
+        <h2>Son Goku</h2>
+        <div class="race">Saiyajin · Tierra</div>
+        <div class="skills">
+          <span class="skill">Kame Hame Ha</span>
+          <span class="skill">Kaio-Ken</span>
+          <span class="skill">Genkidama</span>
+          <span class="skill">Teletransportación</span>
+          <span class="skill">Ultra Instinto</span>
+        </div>
+        <div class="transforms">
+          <h4>Transformaciones</h4>
+          <div class="tags">
+            <span class="tag">Ozaru</span>
+            <span class="tag">Super Saiyajin</span>
+            <span class="tag">SSJ 2</span>
+            <span class="tag">SSJ 3</span>
+            <span class="tag">SSJ Dios</span>
+            <span class="tag">SSJ Blue</span>
+            <span class="tag">Ultra Instinto</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- VEGETA -->
+    <article class="card">
+      <div class="card-head vegeta">
+        <span class="badge">Príncipe Saiyajin</span>
+        <div class="avatar" aria-hidden="true">V</div>
+      </div>
+      <div class="card-body">
+        <h2>Vegeta</h2>
+        <div class="race">Saiyajin · Planeta Vegeta</div>
+        <div class="skills">
+          <span class="skill">Final Flash</span>
+          <span class="skill">Galick Gun</span>
+          <span class="skill">Big Bang Attack</span>
+          <span class="skill">Zenkai Boost</span>
+        </div>
+        <div class="transforms">
+          <h4>Transformaciones</h4>
+          <div class="tags">
+            <span class="tag">Ozaru</span>
+            <span class="tag">Super Saiyajin</span>
+            <span class="tag">Super Vegeta</span>
+            <span class="tag">SSJ 2</span>
+            <span class="tag">SSJ Dios</span>
+            <span class="tag">SSJ Blue</span>
+            <span class="tag">Ultra Ego</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- GOHAN -->
+    <article class="card">
+      <div class="card-head gohan">
+        <span class="badge">Hijo de Goku</span>
+        <div class="avatar" aria-hidden="true">H</div>
+      </div>
+      <div class="card-body">
+        <h2>Son Gohan</h2>
+        <div class="race">Saiyajin-humano · Tierra</div>
+        <div class="skills">
+          <span class="skill">Masenko</span>
+          <span class="skill">Kame Hame Ha</span>
+          <span class="skill">Poder Oculto</span>
+        </div>
+        <div class="transforms">
+          <h4>Transformaciones</h4>
+          <div class="tags">
+            <span class="tag">Super Saiyajin</span>
+            <span class="tag">SSJ 2</span>
+            <span class="tag">Ultimate Gohan</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PICCOLO -->
+    <article class="card">
+      <div class="card-head piccolo">
+        <span class="badge">Aliado clave</span>
+        <div class="avatar" aria-hidden="true">P</div>
+      </div>
+      <div class="card-body">
+        <h2>Piccolo</h2>
+        <div class="race">Namekiano · Namek</div>
+        <div class="skills">
+          <span class="skill">Makankosappo</span>
+          <span class="skill">Regeneración</span>
+          <span class="skill">Explosión Demoníaca</span>
+        </div>
+        <div class="transforms">
+          <h4>Transformaciones</h4>
+          <div class="tags">
+            <span class="tag">Fusión con Kami</span>
+            <span class="tag">Naranja (Super Hero)</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- KRILLIN -->
+    <article class="card">
+      <div class="card-head krillin">
+        <span class="badge">Mejor amigo</span>
+        <div class="avatar" aria-hidden="true">K</div>
+      </div>
+      <div class="card-body">
+        <h2>Krillin</h2>
+        <div class="race">Humano · Tierra</div>
+        <div class="skills">
+          <span class="skill">Kienzan</span>
+          <span class="skill">Kame Hame Ha</span>
+          <span class="skill">Taiyoken</span>
+        </div>
+        <div class="transforms">
+          <h4>Transformaciones</h4>
+          <div class="tags">
+            <span class="tag">Sin transformaciones</span>
+            <span class="tag">Desbloqueo potencial</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- BULMA -->
+    <article class="card">
+      <div class="card-head bulma">
+        <span class="badge">Cerebro del grupo</span>
+        <div class="avatar" aria-hidden="true">B</div>
+      </div>
+      <div class="card-body">
+        <h2>Bulma</h2>
+        <div class="race">Humana · Tierra</div>
+        <div class="skills">
+          <span class="skill">Radar del Dragón</span>
+          <span class="skill">Genio científico</span>
+          <span class="skill">Invención</span>
+        </div>
+        <div class="transforms">
+          <h4>Transformaciones</h4>
+          <div class="tags">
+            <span class="tag">Sin transformaciones</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- TRUNKS -->
+    <article class="card">
+      <div class="card-head trunks">
+        <span class="badge">Viajero del futuro</span>
+        <div class="avatar" aria-hidden="true">T</div>
+      </div>
+      <div class="card-body">
+        <h2>Trunks</h2>
+        <div class="race">Saiyajin-humano · Tierra</div>
+        <div class="skills">
+          <span class="skill">Burning Attack</span>
+          <span class="skill">Espada</span>
+          <span class="skill">Galick Gun</span>
+        </div>
+        <div class="transforms">
+          <h4>Transformaciones</h4>
+          <div class="tags">
+            <span class="tag">Super Saiyajin</span>
+            <span class="tag">SSJ 2</span>
+            <span class="tag">SSJ Rage</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- FREEZER -->
+    <article class="card">
+      <div class="card-head frieza">
+        <span class="badge">Villano icónico</span>
+        <div class="avatar" aria-hidden="true">F</div>
+      </div>
+      <div class="card-body">
+        <h2>Freezer</h2>
+        <div class="race">Emperador del mal · Universo 7</div>
+        <div class="skills">
+          <span class="skill">Death Beam</span>
+          <span class="skill">Death Ball</span>
+          <span class="skill">Supernova</span>
+        </div>
+        <div class="transforms">
+          <h4>Transformaciones</h4>
+          <div class="tags">
+            <span class="tag">Primera Forma</span>
+            <span class="tag">Segunda Forma</span>
+            <span class="tag">Tercera Forma</span>
+            <span class="tag">Forma Final</span>
+            <span class="tag">Golden Freezer</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>Datos basados en el canon de Dragon Ball, Dragon Ball Z, Dragon Ball Super y Dragon Ball GT.</p>
+  <p style="margin-top:8px">Personajes, habilidades y transformaciones. <span class="upd">Dragon Ball</span></p>
+</footer>
+
+</body>
+</html>

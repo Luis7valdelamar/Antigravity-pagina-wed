@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los Mejores Streamers · Creadores de Nuestra Historia</title>
+<style>
+  :root{
+    --bg:#0a0e12;
+    --bg-soft:#11171e;
+    --card:#161e28;
+    --line:#1f2a36;
+    --text:#eef1f5;
+    --muted:#8b97a5;
+    --accent:#ff3b5c;
+    --accent-2:#ff7a3d;
+    --purple:#a855f7;
+    --twitch:#9146FF;
+    --youtube:#FF0000;
+    --kick:#53FC18;
+    --radius:16px;
+    --max:1160px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* NAV */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,14,18,.94);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--max);margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 22px;gap:16px;flex-wrap:wrap;
+  }
+  .brand{font-weight:800;font-size:1.1rem;letter-spacing:-.3px}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:20px;font-size:.88rem;flex-wrap:wrap}
+  .nav-links a{color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--accent-2)}
+
+  /* HERO CON IMAGEN */
+  .hero{
+    position:relative;
+    padding:120px 22px 80px;
+    scroll-margin-top:68px;
+    text-align:center;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+    background:#0a0e12;
+  }
+  .hero-bg{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background-image:url("hero-streamers.jpg");
+    background-size:cover;
+    background-position:center 30%;
+    opacity:.35;
+    filter:grayscale(20%) contrast(1.05);
+  }
+  .hero-overlay{
+    position:absolute;
+    inset:0;
+    z-index:1;
+    background:
+      linear-gradient(180deg, rgba(10,14,18,.6) 0%, rgba(10,14,18,.85) 55%, rgba(10,14,18,.98) 100%),
+      radial-gradient(700px 400px at 50% 30%, rgba(255,59,92,.08), transparent 70%);
+  }
+  .hero-content{position:relative;z-index:2;max-width:920px;margin:0 auto}
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent-2);
+    border:1px solid rgba(255,122,61,.35);
+    border-radius:999px;padding:6px 16px;margin-bottom:20px;
+    background:rgba(255,122,61,.06);
+    backdrop-filter:blur(4px);
+  }
+  .hero h1{
+    font-size:clamp(2rem,5vw,3.6rem);
+    font-weight:900;line-height:1.08;letter-spacing:-.6px;
+    margin:0 auto 16px;
+    text-shadow:0 4px 30px rgba(0,0,0,.5);
+  }
+  .hero h1 em{color:var(--accent);font-style:normal}
+  .hero p.sub{
+    color:#c8d0d9;max-width:680px;margin:0 auto;
+    font-size:1.08rem;
+    text-shadow:0 2px 18px rgba(0,0,0,.6);
+  }
+
+  /* GRID DE STREAMERS */
+  .grid-streamers{
+    max-width:var(--max);margin:0 auto;
+    padding:60px 22px 64px;
+    scroll-margin-top:68px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:22px;
+  }
+  .streamer-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    transition:transform .3s,border-color .3s;
+  }
+  .streamer-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(255,59,92,.35);
+  }
+
+  /* MINIATURA / IMAGEN */
+  .thumb{
+    position:relative;
+    height:160px;
+    background:linear-gradient(135deg,#1a2230,#0f141a);
+    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .thumb img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .5s ease;
+  }
+  .streamer-card:hover .thumb img{transform:scale(1.06)}
+  .thumb .placeholder-avatar{
+    width:80px;height:80px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:2rem;color:#fff;
+    box-shadow:0 0 30px rgba(255,59,92,.3);
+  }
+  .thumb .badge{
+    position:absolute;top:10px;left:10px;
+    font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;
+    background:rgba(0,0,0,.7);color:var(--accent-2);
+    border:1px solid rgba(255,122,61,.4);
+    border-radius:999px;padding:3px 10px;
+    backdrop-filter:blur(4px);
+  }
+
+  /* CUERPO DE LA TARJETA */
+  .card-body{padding:20px 22px 24px}
+  .card-body h2{
+    font-size:1.25rem;font-weight:800;letter-spacing:-.3px;
+    margin-bottom:4px;
+  }
+  .card-body .handle{
+    font-size:.78rem;color:var(--muted);margin-bottom:12px;
+    font-family:monospace;
+  }
+
+  /* PLATAFORMAS ACTIVAS */
+  .platforms{
+    display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;
+  }
+  .platforms .plat{
+    font-size:.7rem;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:4px 10px;border-radius:6px;
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  .plat.twitch{background:rgba(145,70,255,.15);color:#b794ff;border:1px solid rgba(145,70,255,.3)}
+  .plat.youtube{background:rgba(255,0,0,.12);color:#ff6b6b;border:1px solid rgba(255,0,0,.25)}
+  .plat.kick{background:rgba(83,252,24,.1);color:#7dff5c;border:1px solid rgba(83,252,24,.25)}
+
+  .card-body .stat{
+    display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;
+  }
+  .card-body .stat span{
+    font-size:.78rem;color:var(--muted);
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    border-radius:8px;padding:3px 9px;
+  }
+  .card-body .stat strong{color:var(--accent-2);font-weight:700}
+  .card-body .desc{
+    font-size:.86rem;color:var(--muted);line-height:1.55;
+  }
+
+  /* FOOTER */
+  footer{
+    padding:36px 22px;text-align:center;
+    color:var(--muted);font-size:.82rem;
+    border-top:1px solid var(--line);
+  }
+  footer .upd{color:var(--accent-2)}
+
+  @media(max-width:600px){
+    .hero{padding:80px 18px 60px}
+    .grid-streamers{grid-template-columns:1fr;padding:40px 18px 44px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#inicio" class="brand">Mejores<span>Streamers</span></a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#creadores">Creadores</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO CON IMAGEN -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg" role="img" aria-label="Escenario de los mejores streamers hispanos"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-content">
+      <span class="hero-tag">Historia del streaming hispano · 2026</span>
+      <h1>Los mejores streamers y<br><em>creadores de nuestra historia</em></h1>
+      <p class="sub">
+        Los nombres que construyeron la escena del gaming y el entretenimiento en español.
+        Récords, legado y la huella que dejaron.
+      </p>
+    </div>
+  </section>
+
+  <!-- GRID DE STREAMERS -->
+  <section class="grid-streamers" id="creadores" aria-label="Creadores destacados">
+
+    <!-- AURONPLAY -->
+    <article class="streamer-card">
+      <div class="thumb">
+        <span class="badge">Récord histórico</span>
+        <!-- <img src="auronplay.jpg" alt="AuronPlay"> -->
+        <div class="placeholder-avatar" aria-hidden="true">A</div>
+      </div>
+      <div class="card-body">
+        <h2>AuronPlay</h2>
+        <div class="handle">Raúl Álvarez · Badalona, 1988</div>
+        <div class="platforms">
+          <span class="plat twitch">Twitch</span>
+          <span class="plat youtube">YouTube</span>
+        </div>
+        <div class="stat">
+          <span><strong>17M</strong> Twitch</span>
+          <span><strong>29.1M</strong> YouTube</span>
+          <span><strong>552</strong> streams +100K</span>
+        </div>
+        <p class="desc">
+          El streamer con más directos históricos superando los 100.000 espectadores (552 veces).
+          Su media de 76K viewers es la mejor de la historia de Twitch. Ganó el Premio Ídolo
+          al Mejor Streamer en 2026.
+        </p>
+      </div>
+    </article>
+
+    <!-- IBAI -->
+    <article class="streamer-card">
+      <div class="thumb">
+        <span class="badge">Rey de audiencia</span>
+        <div class="placeholder-avatar" aria-hidden="true">I</div>
+      </div>
+      <div class="card-body">
+        <h2>Ibai</h2>
+        <div class="handle">Ibai Llanos · Bilbao, 1995</div>
+        <div class="platforms">
+          <span class="plat twitch">Twitch</span>
+          <span class="plat youtube">YouTube</span>
+        </div>
+        <div class="stat">
+          <span><strong>60M</strong> horas (Q3 2026)</span>
+          <span><strong>9.3M</strong> pico récord</span>
+          <span><strong>19.5M</strong> seguidores</span>
+        </div>
+        <p class="desc">
+          El streamer hispano más visto de 2026 (60M horas hasta Q3). Creador de La Velada del Año,
+          que ganó el Premio Ídolo al Mejor Proyecto Audiovisual y el Premio del Jurado en 2026.
+          Llevó el streaming hispano a una escala que nadie había imaginado.
+        </p>
+      </div>
+    </article>
+
+    <!-- EL RUBIUS -->
+    <article class="streamer-card">
+      <div class="thumb">
+        <span class="badge">Pionero</span>
+        <div class="placeholder-avatar" aria-hidden="true">R</div>
+      </div>
+      <div class="card-body">
+        <h2>El Rubius</h2>
+        <div class="handle">Rubén Doblas · Málaga, 1990</div>
+        <div class="platforms">
+          <span class="plat youtube">YouTube</span>
+          <span class="plat twitch">Twitch</span>
+        </div>
+        <div class="stat">
+          <span><strong>40.6M</strong> YouTube</span>
+          <span><strong>16M</strong> Twitch</span>
+          <span><strong>7.3M</strong> horas (nov 2026)</span>
+        </div>
+        <p class="desc">
+          Primer español en alcanzar 10 millones de suscriptores en YouTube. En 2026 sigue en el
+          top 3 de streamers españoles más vistos (7.3M horas en noviembre).
+          Forbes lo incluye entre los creadores "Originals" de internet en España.
+        </p>
+      </div>
+    </article>
+
+    <!-- VEGETTA777 -->
+    <article class="streamer-card">
+      <div class="thumb">
+        <span class="badge">Constancia</span>
+        <div class="placeholder-avatar" aria-hidden="true">V</div>
+      </div>
+      <div class="card-body">
+        <h2>Vegetta777</h2>
+        <div class="handle">Samuel de Luque · Madrid, 1989</div>
+        <div class="platforms">
+          <span class="plat youtube">YouTube</span>
+          <span class="plat twitch">Twitch</span>
+        </div>
+        <div class="stat">
+          <span><strong>34.8M</strong> YouTube</span>
+          <span><strong>7.4%</strong> engagement</span>
+          <span><strong>175K</strong> pico Twitch</span>
+        </div>
+        <p class="desc">
+          Uno de los canales de habla hispana más grandes de YouTube. Su tasa de engagement
+          (7.4%) está muy por encima de la media para creadores de su tamaño. Forbes lo reconoce
+          como uno de los "Originals" de internet en España.
+        </p>
+      </div>
+    </article>
+
+    <!-- WILLYREX -->
+    <article class="streamer-card">
+      <div class="thumb">
+        <span class="badge">Dúo histórico</span>
+        <div class="placeholder-avatar" aria-hidden="true">W</div>
+      </div>
+      <div class="card-body">
+        <h2>Willyrex</h2>
+        <div class="handle">Guillermo Díaz · España, 1993</div>
+        <div class="platforms">
+          <span class="plat youtube">YouTube</span>
+          <span class="plat twitch">Twitch</span>
+        </div>
+        <div class="stat">
+          <span><strong>+35M</strong> YouTube (2 canales)</span>
+          <span><strong>1.4M</strong> Twitch</span>
+        </div>
+        <p class="desc">
+          Junto a Vegetta777 formó "Wigetta", una de las sociedades más icónicas del gaming
+          hispano. Sus dos canales de YouTube superan los 35 millones de suscriptores.
+          Forbes lo incluye entre los "Originals" de 2026.
+        </p>
+      </div>
+    </article>
+
+    <!-- THEGREFG -->
+    <article class="streamer-card">
+      <div class="thumb">
+        <span class="badge">20M en YouTube</span>
+        <div class="placeholder-avatar" aria-hidden="true">G</div>
+      </div>
+      <div class="card-body">
+        <h2>TheGrefg</h2>
+        <div class="handle">David Cánovas · Murcia, 1997</div>
+        <div class="platforms">
+          <span class="plat youtube">YouTube</span>
+          <span class="plat twitch">Twitch</span>
+        </div>
+        <div class="stat">
+          <span><strong>20M</strong> YouTube (nov 2026)</span>
+          <span><strong>+49M</strong> total redes</span>
+        </div>
+        <p class="desc">
+          Alcanzó los 20 millones de suscriptores en YouTube en noviembre de 2026.
+          Considerado uno de los creadores españoles más profesionales. Forbes lo incluye entre
+          los "Originals" de internet en España.
+        </p>
+      </div>
+    </article>
+
+    <!-- FARGAN -->
+    <article class="streamer-card">
+      <div class="thumb">
+        <span class="badge">Creatividad</span>
+        <div class="placeholder-avatar" aria-hidden="true">F</div>
+      </div>
+      <div class="card-body">
+        <h2>Fargan</h2>
+        <div class="handle">David Alonso · Toledo</div>
+        <div class="platforms">
+          <span class="plat youtube">YouTube</span>
+        </div>
+        <div class="stat">
+          <span><strong>~6M</strong> YouTube</span>
+        </div>
+        <p class="desc">
+          Su contenido random y su personalidad sin filtros lo convirtieron en un referente
+          del gaming español. Creador del legendario "Saltar muros borracho con andamios".
+          Sobrevivió a un hackeo en 2015 que le borró todo su contenido y volvió.
+        </p>
+      </div>
+    </article>
+
+    <!-- FERNANFLOO -->
+    <article class="streamer-card">
+      <div class="thumb">
+        <span class="badge">Reinvención</span>
+        <div class="placeholder-avatar" aria-hidden="true">F</div>
+      </div>
+      <div class="card-body">
+        <h2>Fernanfloo</h2>
+        <div class="handle">Luis Fernando Flores · San Salvador, 1993</div>
+        <div class="platforms">
+          <span class="plat youtube">YouTube</span>
+          <span class="plat twitch">Twitch</span>
+        </div>
+        <div class="stat">
+          <span><strong>48.1M</strong> YouTube</span>
+          <span><strong>3.5M</strong> Twitch</span>
+        </div>
+        <p class="desc">
+          Uno de los creadores salvadoreños más influyentes del mundo. Dejó YouTube en su pico,
+          volvió y se reinventó. En 2026 sigue entre los canales en español con más suscriptores
+          (48.1M).
+        </p>
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>Datos verificados a diciembre de 2026 · Fuentes: Streams Charts, Movistar eSports, Premios Ídolo, Forbes, Wikipedia.</p>
+  <p style="margin-top:8px">Los mejores streamers y creadores de nuestra historia. <span class="upd">2026</span></p>
+</footer>
+
+</body>
+</html>
