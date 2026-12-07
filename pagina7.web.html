@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leyendas JDM · Los Mejores Coches de Derrape</title>
+    <style>
+        :root {
+            --bg: #0d0f1a;
+            --bg-soft: #141826;
+            --card: #1a1f32;
+            --card-hover: #20273e;
+            --line: #2a3148;
+            --text: #f0f2f8;
+            --muted: #9aa3b8;
+            --accent: #ff4d6d;
+            /* rosa vibrante */
+            --accent-2: #ffbe0b;
+            /* amarillo brillante */
+            --accent-3: #00d4ff;
+            /* cian eléctrico */
+            --accent-4: #a855f7;
+            /* púrpura */
+            --radius: 16px;
+            --max: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent-3);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* NAV */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(13, 15, 26, .95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 22px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: -.3px
+        }
+
+        .brand span {
+            color: var(--accent)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            font-size: .85rem;
+            flex-wrap: wrap
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            transition: color .2s
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-2)
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            padding: 96px 22px 66px;
+            text-align: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--line);
+            scroll-margin-top: 76px;
+            background:
+                radial-gradient(700px 360px at 20% 20%, rgba(255, 77, 109, .16), transparent 60%),
+                radial-gradient(650px 360px at 82% 28%, rgba(0, 212, 255, .14), transparent 60%),
+                radial-gradient(500px 300px at 50% 85%, rgba(168, 85, 247, .12), transparent 65%),
+                #0d0f1a;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background-image: url("Imagnes/Nissan.jpg");
+            background-size: cover;
+            background-position: center 55%;
+            opacity: .4;
+            filter: grayscale(15%) contrast(1.08);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(180deg, rgba(13, 15, 26, .6) 0%, rgba(13, 15, 26, .88) 55%, rgba(13, 15, 26, .98) 100%),
+                radial-gradient(700px 400px at 50% 30%, rgba(255, 77, 109, .1), transparent 70%),
+                radial-gradient(500px 300px at 20% 60%, rgba(0, 212, 255, .08), transparent 60%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 920px;
+            margin: 0 auto
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .7rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--accent-2);
+            border: 1px solid rgba(255, 190, 11, .4);
+            border-radius: 999px;
+            padding: 6px 16px;
+            margin-bottom: 20px;
+            background: rgba(255, 190, 11, .08);
+            backdrop-filter: blur(4px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.6rem);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -.6px;
+            margin: 0 auto 16px;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, .5);
+        }
+
+        .hero h1 em {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-style: normal;
+        }
+
+        .hero p.sub {
+            color: #c8d0e0;
+            max-width: 720px;
+            margin: 0 auto 34px;
+            font-size: 1.05rem;
+            text-shadow: 0 2px 18px rgba(0, 0, 0, .6);
+        }
+
+        /* RESUMEN */
+        .stats-grid {
+            max-width: 860px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .stat-card {
+            background: rgba(26, 31, 50, .85);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 15px 12px;
+            transition: transform .2s, border-color .2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 212, 255, .4);
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: var(--accent-2);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: .73rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* CONTROLES */
+        .controls {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 38px 22px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            scroll-margin-top: 76px;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1 1 240px;
+            max-width: 320px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--text);
+            font: inherit;
+            font-size: .88rem;
+            transition: border-color .2s;
+        }
+
+        .search-box input::placeholder {
+            color: var(--muted)
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent-3);
+        }
+
+        .controls-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            cursor: pointer;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--bg-soft);
+            color: var(--muted);
+            font: inherit;
+            font-size: .78rem;
+            font-weight: 600;
+            transition: all .2s;
+        }
+
+        .filter-btn:hover {
+            border-color: rgba(255, 77, 109, .5);
+            color: var(--text);
+        }
+
+        .filter-btn.active {
+            background: rgba(255, 77, 109, .15);
+            border-color: var(--accent);
+            color: var(--accent-2);
+        }
+
+        .sort-select {
+            padding: 7px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--text);
+            font: inherit;
+            font-size: .8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .sort-select:focus {
+            outline: none;
+            border-color: var(--accent-3)
+        }
+
+        .results-count {
+            font-size: .8rem;
+            color: var(--muted);
+            margin-left: auto;
+        }
+
+        /* TABLA */
+        .table-wrap {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 18px 22px 40px;
+            overflow-x: auto;
+            scroll-margin-top: 76px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: var(--card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--line);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .38);
+            min-width: 1060px;
+        }
+
+        thead {
+            background: linear-gradient(90deg, rgba(255, 77, 109, .15), rgba(0, 212, 255, .1), rgba(168, 85, 247, .12));
+        }
+
+        th {
+            text-align: left;
+            padding: 16px 18px;
+            font-size: .7rem;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: var(--accent-2);
+            font-weight: 700;
+            border-bottom: 1px solid var(--line);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px 18px;
+            font-size: .88rem;
+            border-bottom: 1px solid var(--line);
+            vertical-align: middle;
+            transition: background .15s ease;
+        }
+
+        tbody tr:last-child td,
+        tbody tr.last-visible td,
+        tfoot tr:last-child td {
+            border-bottom: none
+        }
+
+        tbody tr:hover td {
+            background: var(--card-hover)
+        }
+
+        tbody tr[hidden] {
+            display: none
+        }
+
+        /* CÍRCULO + NOMBRE */
+        .car-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .car-avatar-link {
+            flex-shrink: 0;
+            display: block;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--line);
+            transition: border-color .25s, transform .25s;
+            position: relative;
+        }
+
+        .car-avatar-link:hover {
+            border-color: var(--accent-2);
+            transform: scale(1.08);
+        }
+
+        .car-avatar-link img {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .car-avatar-fallback {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: .66rem;
+            color: #fff;
+            text-align: center;
+            line-height: 1.1;
+        }
+
+        .fallback-1 {
+            background: linear-gradient(135deg, #ff4d6d, #ffbe0b)
+        }
+
+        .fallback-2 {
+            background: linear-gradient(135deg, #00d4ff, #a855f7)
+        }
+
+        .fallback-3 {
+            background: linear-gradient(135deg, #a855f7, #ff4d6d)
+        }
+
+        .fallback-4 {
+            background: linear-gradient(135deg, #ffbe0b, #00d4ff)
+        }
+
+        .car-name-wrap {
+            min-width: 0
+        }
+
+        .car-name {
+            font-weight: 800;
+            font-size: .95rem;
+            color: var(--text);
+            display: block;
+        }
+
+        .car-chassis {
+            font-size: .69rem;
+            color: var(--accent-3);
+            margin-top: 2px;
+            display: block;
+            font-family: monospace;
+        }
+
+        .year-badge {
+            display: inline-block;
+            font-weight: 700;
+            font-size: .8rem;
+            color: var(--accent);
+            background: rgba(255, 77, 109, .1);
+            border: 1px solid rgba(255, 77, 109, .25);
+            border-radius: 8px;
+            padding: 3px 10px;
+            white-space: nowrap;
+        }
+
+        .engine-text {
+            font-size: .8rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .engine-text strong {
+            color: var(--text)
+        }
+
+        .aspiration-tag {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: .65rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+        }
+
+        .asp-turbo {
+            color: var(--accent-4);
+            background: rgba(168, 85, 247, .12);
+            border: 1px solid rgba(168, 85, 247, .3);
+        }
+
+        .asp-na {
+            color: var(--accent-3);
+            background: rgba(0, 212, 255, .1);
+            border: 1px solid rgba(0, 212, 255, .25);
+        }
+
+        .hp-badge {
+            display: inline-block;
+            font-weight: 800;
+            font-size: .88rem;
+            color: var(--accent-2);
+            background: rgba(255, 190, 11, .1);
+            border: 1px solid rgba(255, 190, 11, .25);
+            border-radius: 8px;
+            padding: 3px 12px;
+            white-space: nowrap;
+        }
+
+        .spec-text {
+            font-size: .8rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .speed-text {
+            font-weight: 700;
+            font-size: .84rem;
+            color: var(--accent-3);
+            white-space: nowrap;
+        }
+
+        .empty-row td {
+            text-align: center;
+            padding: 34px 18px;
+            color: var(--muted);
+        }
+
+        .reset-btn {
+            margin-left: 10px;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 77, 109, .4);
+            background: rgba(255, 77, 109, .12);
+            color: var(--accent-2);
+            font: inherit;
+            font-size: .8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 77, 109, .22)
+        }
+
+        /* LEYENDA */
+        .legend {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 22px 50px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            scroll-margin-top: 76px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .78rem;
+            color: var(--muted);
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .dot-year {
+            background: var(--accent)
+        }
+
+        .dot-hp {
+            background: var(--accent-2)
+        }
+
+        .dot-speed {
+            background: var(--accent-3)
+        }
+
+        .dot-turbo {
+            background: var(--accent-4)
+        }
+
+        .legend-note {
+            font-size: .72rem;
+            color: var(--muted)
+        }
+
+        /* BOTÓN SUBIR */
+        .to-top {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 40;
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 77, 109, .4);
+            background: rgba(26, 31, 50, .92);
+            color: var(--accent-2);
+            font-size: 1.1rem;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity .2s, transform .2s, background .2s;
+            backdrop-filter: blur(8px);
+        }
+
+        .to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0)
+        }
+
+        .to-top:hover {
+            background: rgba(255, 77, 109, .2)
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 36px 22px;
+            text-align: center;
+            color: var(--muted);
+            font-size: .8rem;
+            border-top: 1px solid var(--line);
+        }
+
+        footer .upd {
+            color: var(--accent-2)
+        }
+
+        @media(max-width:860px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:740px) {
+            .hero {
+                padding: 68px 18px 48px
+            }
+
+            .controls {
+                padding: 28px 18px 0
+            }
+
+            .table-wrap {
+                padding: 16px 18px 28px;
+                overflow-x: visible
+            }
+
+            table {
+                min-width: 0;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            thead {
+                display: none
+            }
+
+            tbody {
+                display: grid;
+                gap: 14px
+            }
+
+            tbody tr {
+                display: block;
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: var(--radius);
+                padding: 16px;
+            }
+
+            tbody tr td {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                padding: 8px 0;
+                border-bottom: 1px solid rgba(42, 49, 72, .7);
+            }
+
+            tbody tr td:first-child {
+                padding-top: 0
+            }
+
+            tbody tr td:last-child {
+                padding-bottom: 0;
+                border-bottom: none
+            }
+
+            tbody tr td::before {
+                content: attr(data-label);
+                font-size: .66rem;
+                text-transform: uppercase;
+                letter-spacing: .1em;
+                color: var(--accent-2);
+                font-weight: 700;
+            }
+
+            tbody tr td:first-child::before {
+                display: none
+            }
+
+            tfoot,
+            tfoot tr,
+            tfoot td {
+                display: block;
+                width: 100%
+            }
+
+            tfoot tr {
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: var(--radius);
+            }
+
+            .car-avatar-link {
+                width: 44px;
+                height: 44px
+            }
+
+            .legend {
+                padding: 0 18px 40px
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            * {
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="#inicio" class="brand">Leyendas<span>JDM</span></a>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="#tabla">Los 10</a>
+                <a href="#leyenda">Leyenda</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-bg" role="img" aria-label="Nissan Silvia S15 Liberty Walk de fondo"></div>
+            <div class="hero-overlay" aria-hidden="true"></div>
+            <div class="hero-content">
+                <span class="hero-tag">JDM · Drift · Cultura Japonesa</span>
+                <h1>Leyendas JDM:<br><em>los coches que definieron el derrape</em></h1>
+                <p class="sub">
+                    Los 10 modelos japoneses más icónicos del drift y el tuning.
+                    Motores legendarios, tracción trasera y chasis que hicieron historia.
+                </p>
+
+                <div class="stats-grid" aria-label="Resumen de especificaciones">
+                    <div class="stat-card">
+                        <span class="stat-value">10</span>
+                        <span class="stat-label">Iconos del drift</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">100%</span>
+                        <span class="stat-label">Tracción trasera (RWD)</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">5 / 5</span>
+                        <span class="stat-label">Turbo / Atmosféricos</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">1983–2021</span>
+                        <span class="stat-label">Época dorada JDM</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="controls" aria-label="Filtros y orden de coches">
+            <div class="search-box">
+                <label for="buscador" class="sr-only">Buscar por modelo, chasis o motor</label>
+                <input type="search" id="buscador" placeholder="Buscar coche, chasis (S15, FD3S) o motor...">
+            </div>
+            <div class="controls-right">
+                <div class="filter-group" role="group" aria-label="Filtrar por tipo de motor">
+                    <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+                    <button type="button" class="filter-btn" data-filter="turbo">Turbo</button>
+                    <button type="button" class="filter-btn" data-filter="na">Atmosféricos</button>
+                </div>
+                <label for="ordenar" class="sr-only">Ordenar modelos</label>
+                <select id="ordenar" class="sort-select">
+                    <option value="default">Orden original</option>
+                    <option value="hp-desc">Mayor potencia (HP)</option>
+                    <option value="speed-desc">Mayor velocidad</option>
+                    <option value="year-asc">Más antiguos</option>
+                </select>
+            </div>
+            <span class="results-count" id="contador" aria-live="polite">10 de 10 modelos</span>
+        </section>
+
+        <div class="table-wrap" id="tabla">
+            <table>
+                <caption class="sr-only">10 leyendas JDM de derrape con producción, motor, potencia, especificaciones y
+                    velocidad máxima</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Coche</th>
+                        <th scope="col">Producción</th>
+                        <th scope="col">Motor</th>
+                        <th scope="col">Potencia</th>
+                        <th scope="col">Especificaciones clave</th>
+                        <th scope="col">Vel. máxima</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-jdm">
+
+                    <!-- SILVIA -->
+                    <tr data-rank="1" data-asp="turbo" data-hp="250" data-speed="250" data-year="1988">
+                        <td>
+                            <div class="car-cell">
+                                <a href="https://commons.wikimedia.org/wiki/File:2000_Nissan_Silvia_S15_2.0.jpg"
+                                    target="_blank" rel="noopener" class="car-avatar-link"
+                                    title="Ver imagen en Wikimedia Commons">
+                                    <span class="car-avatar-fallback fallback-1" aria-hidden="true">S15</span>
+                                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/2000_Nissan_Silvia_S15_2.0.jpg?width=200"
+                                        alt="Nissan Silvia S15" loading="lazy" onerror="this.remove()">
+                                </a>
+                                <div class="car-name-wrap">
+                                    <span class="car-name">Nissan Silvia / 240SX</span>
+                                    <span class="car-chassis">S13 · S14 · S15</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Producción"><span class="year-badge">1988–2002</span></td>
+                        <td data-label="Motor">
+                            <div class="engine-text"><strong>SR20DET</strong> 2.0L Turbo<br><strong>KA24DE</strong> 2.4L
+                                (USA)</div><span class="aspiration-tag asp-turbo">Turbo</span>
+                        </td>
+                        <td data-label="Potencia"><span class="hp-badge">205–250 HP</span></td>
+                        <td data-label="Especificaciones clave"><span class="spec-text">RWD · Peso ligero · Reparto
+                                equilibrado · Chasis multi-link</span></td>
+                        <td data-label="Vel. máxima"><span class="speed-text">235–250 km/h</span></td>
+                    </tr>
+
+                    <!-- 350Z -->
+                    <tr data-rank="2" data-asp="na" data-hp="306" data-speed="250" data-year="2002">
+                        <td>
+                            <div class="car-cell">
+                                <a href="https://commons.wikimedia.org/wiki/File:Nissan_350z_czarny.JPG" target="_blank"
+                                    rel="noopener" class="car-avatar-link" title="Ver imagen en Wikimedia Commons">
+                                    <span class="car-avatar-fallback fallback-2" aria-hidden="true">350Z</span>
+                                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nissan_350z_czarny.JPG?width=200"
+                                        alt="Nissan 350Z" loading="lazy" onerror="this.remove()">
+                                </a>
+                                <div class="car-name-wrap">
+                                    <span class="car-name">Nissan 350Z</span>
+                                    <span class="car-chassis">Fairlady Z · Z33</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Producción"><span class="year-badge">2002–2009</span></td>
+                        <td data-label="Motor">
+                            <div class="engine-text"><strong>VQ35DE</strong> 3.5L V6<br><strong>VQ35HR</strong>
+                                (2007–09)</div><span class="aspiration-tag asp-na">Atmosférico</span>
+                        </td>
+                        <td data-label="Potencia"><span class="hp-badge">287–306 HP</span></td>
+                        <td data-label="Especificaciones clave"><span class="spec-text">RWD · Alto torque · Chasis
+                                rígido · LSD en varias versiones</span></td>
+                        <td data-label="Vel. máxima"><span class="speed-text">250 km/h</span></td>
+                    </tr>
+
+                    <!-- S2000 -->
+                    <tr data-rank="3" data-asp="na" data-hp="250" data-speed="240" data-year="1999">
+                        <td>
+                            <div class="car-cell">
+                                <a href="https://commons.wikimedia.org/wiki/File:2007_Honda_S2000_TypeS.jpg"
+                                    target="_blank" rel="noopener" class="car-avatar-link"
+                                    title="Ver imagen en Wikimedia Commons">
+                                    <span class="car-avatar-fallback fallback-3" aria-hidden="true">S2000</span>
+                                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/2007_Honda_S2000_TypeS.jpg?width=200"
+                                        alt="Honda S2000" loading="lazy" onerror="this.remove()">
+                                </a>
+                                <div class="car-name-wrap">
+                                    <span class="car-name">Honda S2000</span>
+                                    <span class="car-chassis">AP1 · AP2</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Producción"><span class="year-badge">1999–2009</span></td>
+                        <td data-label="Motor">
+                            <div class="engine-text"><strong>F20C</strong> 2.0L VTEC<br><strong>F22C1</strong> 2.2L VTEC
+                            </div><span class="aspiration-tag asp-na">Atmosférico</span>
+                        </td>
+                        <td data-label="Potencia"><span class="hp-badge">240–250 HP</span></td>
+                        <td data-label="Especificaciones clave"><span class="spec-text">RWD · 50:50 · Hasta 9,000 RPM ·
+                                Caja 6 vel. corta</span></td>
+                        <td data-label="Vel. máxima"><span class="speed-text">240 km/h</span></td>
+                    </tr>
+
+                    <!-- AE86 -->
+                    <tr data-rank="4" data-asp="na" data-hp="130" data-speed="200" data-year="1983">
+                        <td>
+                            <div class="car-cell">
+                                <a href="https://commons.wikimedia.org/wiki/File:AE86.jpg" target="_blank"
+                                    rel="noopener" class="car-avatar-link" title="Ver imagen en Wikimedia Commons">
+                                    <span class="car-avatar-fallback fallback-4" aria-hidden="true">AE86</span>
+                                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/AE86.jpg?width=200"
+                                        alt="Toyota Corolla AE86" loading="lazy" onerror="this.remove()">
+                                </a>
+                                <div class="car-name-wrap">
+                                    <span class="car-name">Toyota Corolla AE86</span>
+                                    <span class="car-chassis">Trueno · Levin</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Producción"><span class="year-badge">1983–1987</span></td>
+                        <td data-label="Motor">
+                            <div class="engine-text"><strong>4A-GE</strong> 1.6L Atmosférico</div><span
+                                class="aspiration-tag asp-na">Atmosférico</span>
+                        </td>
+                        <td data-label="Potencia"><span class="hp-badge">130 HP</span></td>
+                        <td data-label="Especificaciones clave"><span class="spec-text">RWD · Peso pluma (940–970 kg) ·
+                                Eje trasero rígido</span></td>
+                        <td data-label="Vel. máxima"><span class="speed-text">195–200 km/h</span></td>
+                    </tr>
+
+                    <!-- RX-7 -->
+                    <tr data-rank="5" data-asp="turbo" data-hp="280" data-speed="255" data-year="1992">
+                        <td>
+                            <div class="car-cell">
+                                <a href="https://commons.wikimedia.org/wiki/File:FD_Mazda_RX-7.jpg" target="_blank"
+                                    rel="noopener" class="car-avatar-link" title="Ver imagen en Wikimedia Commons">
+                                    <span class="car-avatar-fallback fallback-1" aria-hidden="true">RX-7</span>
+                                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/FD_Mazda_RX-7.jpg?width=200"
+                                        alt="Mazda RX-7 FD" loading="lazy" onerror="this.remove()">
+                                </a>
+                                <div class="car-name-wrap">
+                                    <span class="car-name">Mazda RX-7</span>
+                                    <span class="car-chassis">FD3S</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Producción"><span class="year-badge">1992–2002</span></td>
+                        <td data-label="Motor">
+                            <div class="engine-text"><strong>13B-REW</strong> 1.3L Twin-Turbo</div><span
+                                class="aspiration-tag asp-turbo">Twin-Turbo</span>
+                        </td>
+                        <td data-label="Potencia"><span class="hp-badge">255–280 HP</span></td>
+                        <td data-label="Especificaciones clave"><span class="spec-text">RWD · Motor delantero-central ·
+                                50:50 · ~1,280 kg</span></td>
+                        <td data-label="Vel. máxima"><span class="speed-text">250–255 km/h</span></td>
+                    </tr>
+
+                    <!-- SUPRA -->
+                    <tr data-rank="6" data-asp="turbo" data-hp="320" data-speed="250" data-year="1993">
+                        <td>
+                            <div class="car-cell">
+                                <a href="https://commons.wikimedia.org/wiki/File:Toyota_Supra_A80.jpg" target="_blank"
+                                    rel="noopener" class="car-avatar-link" title="Ver imagen en Wikimedia Commons">
+                                    <span class="car-avatar-fallback fallback-2" aria-hidden="true">A80</span>
+                                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Supra_A80.jpg?width=200"
+                                        alt="Toyota Supra A80" loading="lazy" onerror="this.remove()">
+                                </a>
+                                <div class="car-name-wrap">
+                                    <span class="car-name">Toyota Supra</span>
+                                    <span class="car-chassis">A80 · MK4</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Producción"><span class="year-badge">1993–2002</span></td>
+                        <td data-label="Motor">
+                            <div class="engine-text"><strong>2JZ-GTE</strong> 3.0L Twin-Turbo</div><span
+                                class="aspiration-tag asp-turbo">Twin-Turbo</span>
+                        </td>
+                        <td data-label="Potencia"><span class="hp-badge">280–320 HP</span></td>
+                        <td data-label="Especificaciones clave"><span class="spec-text">RWD · Bloque capaz de 800–1,000+
+                                HP · Derrapes largos</span></td>
+                        <td data-label="Vel. máxima"><span class="speed-text">250 km/h (limitado)</span></td>
+                    </tr>
+
+                    <!-- CHASER -->
+                    <tr data-rank="7" data-asp="turbo" data-hp="280" data-speed="250" data-year="1996">
+                        <td>
+                            <div class="car-cell">
+                                <a href="https://commons.wikimedia.org/wiki/File:Toyota_Chaser_jzx100_tourer_v.jpg"
+                                    target="_blank" rel="noopener" class="car-avatar-link"
+                                    title="Ver imagen en Wikimedia Commons">
+                                    <span class="car-avatar-fallback fallback-3" aria-hidden="true">JZX</span>
+                                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Chaser_jzx100_tourer_v.jpg?width=200"
+                                        alt="Toyota Chaser JZX100" loading="lazy" onerror="this.remove()">
+                                </a>
+                                <div class="car-name-wrap">
+                                    <span class="car-name">Toyota Chaser / Mark II</span>
+                                    <span class="car-chassis">JZX100</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Producción"><span class="year-badge">1996–2001</span></td>
+                        <td data-label="Motor">
+                            <div class="engine-text"><strong>1JZ-GTE</strong> 2.5L Turbo VVT-i</div><span
+                                class="aspiration-tag asp-turbo">Turbo</span>
+                        </td>
+                        <td data-label="Potencia"><span class="hp-badge">280 HP</span></td>
+                        <td data-label="Especificaciones clave"><span class="spec-text">RWD · Entre ejes larga ·
+                                Derrapes suaves y estables</span></td>
+                        <td data-label="Vel. máxima"><span class="speed-text">240–250 km/h</span></td>
+                    </tr>
+
+                    <!-- SKYLINE -->
+                    <tr data-rank="8" data-asp="turbo" data-hp="280" data-speed="250" data-year="1989">
+                        <td>
+                            <div class="car-cell">
+                                <a href="https://commons.wikimedia.org/wiki/File:Nissan_Skyline_GT-R_R34,_09-21-2025.jpg"
+                                    target="_blank" rel="noopener" class="car-avatar-link"
+                                    title="Ver imagen en Wikimedia Commons">
+                                    <span class="car-avatar-fallback fallback-4" aria-hidden="true">R34</span>
+                                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nissan_Skyline_GT-R_R34,_09-21-2025.jpg?width=200"
+                                        alt="Nissan Skyline R34" loading="lazy" onerror="this.remove()">
+                                </a>
+                                <div class="car-name-wrap">
+                                    <span class="car-name">Nissan Skyline (GTS / GT-T)</span>
+                                    <span class="car-chassis">R32 · R33 · R34</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Producción"><span class="year-badge">1989–2002</span></td>
+                        <td data-label="Motor">
+                            <div class="engine-text"><strong>RB20DET</strong> 2.0L Turbo<br><strong>RB25DET</strong>
+                                2.5L Turbo</div><span class="aspiration-tag asp-turbo">Turbo</span>
+                        </td>
+                        <td data-label="Potencia"><span class="hp-badge">215–280 HP</span></td>
+                        <td data-label="Especificaciones clave"><span class="spec-text">RWD · Potencia lineal · Amplio
+                                ángulo de giro modificable</span></td>
+                        <td data-label="Vel. máxima"><span class="speed-text">240–250 km/h</span></td>
+                    </tr>
+
+                    <!-- GT86 -->
+                    <tr data-rank="9" data-asp="na" data-hp="205" data-speed="226" data-year="2012">
+                        <td>
+                            <div class="car-cell">
+                                <a href="https://commons.wikimedia.org/wiki/File:Toyota_GT86_1.jpg" target="_blank"
+                                    rel="noopener" class="car-avatar-link" title="Ver imagen en Wikimedia Commons">
+                                    <span class="car-avatar-fallback fallback-1" aria-hidden="true">GT86</span>
+                                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_GT86_1.jpg?width=200"
+                                        alt="Toyota GT86" loading="lazy" onerror="this.remove()">
+                                </a>
+                                <div class="car-name-wrap">
+                                    <span class="car-name">Toyota GT86 / Subaru BRZ</span>
+                                    <span class="car-chassis">ZN6 · ZC6</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Producción"><span class="year-badge">2012–2021</span></td>
+                        <td data-label="Motor">
+                            <div class="engine-text"><strong>FA20</strong> 2.0L Bóxer Atmosférico</div><span
+                                class="aspiration-tag asp-na">Atmosférico</span>
+                        </td>
+                        <td data-label="Potencia"><span class="hp-badge">200–205 HP</span></td>
+                        <td data-label="Especificaciones clave"><span class="spec-text">RWD · Centro de gravedad
+                                ultrabajo · ~1,240 kg · Torsen</span></td>
+                        <td data-label="Vel. máxima"><span class="speed-text">226 km/h</span></td>
+                    </tr>
+
+                    <!-- MX-5 -->
+                    <tr data-rank="10" data-asp="na" data-hp="146" data-speed="205" data-year="1989"
+                        class="last-visible">
+                        <td>
+                            <div class="car-cell">
+                                <a href="https://commons.wikimedia.org/wiki/File:Mazda_MX-5_NA.jpg" target="_blank"
+                                    rel="noopener" class="car-avatar-link" title="Ver imagen en Wikimedia Commons">
+                                    <span class="car-avatar-fallback fallback-2" aria-hidden="true">MX-5</span>
+                                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mazda_MX-5_NA.jpg?width=200"
+                                        alt="Mazda MX-5 Miata" loading="lazy" onerror="this.remove()">
+                                </a>
+                                <div class="car-name-wrap">
+                                    <span class="car-name">Mazda MX-5 Miata</span>
+                                    <span class="car-chassis">NA · NB</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Producción"><span class="year-badge">1989–2005</span></td>
+                        <td data-label="Motor">
+                            <div class="engine-text"><strong>B6ZE</strong> 1.6L Atmosférico<br><strong>BP-4W</strong>
+                                1.8L Atmosférico</div><span class="aspiration-tag asp-na">Atmosférico</span>
+                        </td>
+                        <td data-label="Potencia"><span class="hp-badge">115–146 HP</span></td>
+                        <td data-label="Especificaciones clave"><span class="spec-text">RWD · Peso muy bajo (950–1,060
+                                kg) · 50:50 · Doble horquilla</span></td>
+                        <td data-label="Vel. máxima"><span class="speed-text">195–205 km/h</span></td>
+                    </tr>
+
+                </tbody>
+                <tfoot id="sin-resultados" hidden>
+                    <tr class="empty-row">
+                        <td colspan="6">
+                            No se encontraron coches que coincidan con tu búsqueda.
+                            <button type="button" class="reset-btn" id="limpiar-filtros">Limpiar filtros</button>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="legend" id="leyenda">
+            <div class="legend-item"><span class="legend-dot dot-year"></span><span>Producción</span></div>
+            <div class="legend-item"><span class="legend-dot dot-hp"></span><span>Potencia</span></div>
+            <div class="legend-item"><span class="legend-dot dot-speed"></span><span>Velocidad</span></div>
+            <div class="legend-item"><span class="legend-dot dot-turbo"></span><span>Motor Turbo / Twin-Turbo</span>
+            </div>
+            <div class="legend-item"><span class="legend-note">* Imágenes de Wikimedia Commons (licencias libres). Haz
+                    clic en el círculo para ver la fuente.</span></div>
+        </div>
+    </main>
+
+    <button type="button" class="to-top" id="btn-subir" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+    <footer>
+        <p>Datos verificados con Wikipedia, Honda Global, MotorTrend y Hagerty · Diciembre 2026</p>
+        <p style="margin-top:8px">Los 10 coches JDM más icónicos del drift. <span class="upd">Leyendas JDM</span></p>
+    </footer>
+
+    <script>
+        (function () {
+            const tbody = document.getElementById('tabla-jdm');
+            const searchInput = document.getElementById('buscador');
+            const sortSelect = document.getElementById('ordenar');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const rows = Array.from(tbody.querySelectorAll('tr[data-asp]'));
+            const emptyRow = document.getElementById('sin-resultados');
+            const resetBtn = document.getElementById('limpiar-filtros');
+            const counter = document.getElementById('contador');
+            const toTopBtn = document.getElementById('btn-subir');
+            let activeFilter = 'all';
+
+            function sortRows() {
+                const mode = sortSelect.value;
+                const sorted = [...rows].sort((a, b) => {
+                    if (mode === 'hp-desc') return Number(b.dataset.hp) - Number(a.dataset.hp);
+                    if (mode === 'speed-desc') return Number(b.dataset.speed) - Number(a.dataset.speed);
+                    if (mode === 'year-asc') return Number(a.dataset.year) - Number(b.dataset.year);
+                    return Number(a.dataset.rank) - Number(b.dataset.rank);
+                });
+                sorted.forEach((row) => tbody.appendChild(row));
+            }
+
+            function updateTable() {
+                const query = searchInput.value.trim().toLowerCase();
+                const orderedRows = Array.from(tbody.querySelectorAll('tr[data-asp]'));
+                let visible = 0;
+                let lastVisibleRow = null;
+
+                orderedRows.forEach((row) => {
+                    row.classList.remove('last-visible');
+                    const matchesAsp = activeFilter === 'all' || row.dataset.asp === activeFilter;
+                    const text = row.textContent.toLowerCase();
+                    const matchesQuery = !query || text.includes(query);
+                    const show = matchesAsp && matchesQuery;
+
+                    row.hidden = !show;
+                    if (show) {
+                        visible += 1;
+                        lastVisibleRow = row;
+                    }
+                });
+
+                if (lastVisibleRow) {
+                    lastVisibleRow.classList.add('last-visible');
+                }
+
+                emptyRow.hidden = visible > 0;
+                counter.textContent = `${visible} de ${rows.length} modelos`;
+            }
+
+            searchInput.addEventListener('input', updateTable);
+
+            sortSelect.addEventListener('change', () => {
+                sortRows();
+                updateTable();
+            });
+
+            filterButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeFilter = btn.dataset.filter;
+                    updateTable();
+                });
+            });
+
+            resetBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                activeFilter = 'all';
+                sortSelect.value = 'default';
+                filterButtons.forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
+                sortRows();
+                updateTable();
+                searchInput.focus();
+            });
+
+            window.addEventListener('scroll', () => {
+                toTopBtn.classList.toggle('visible', window.scrollY > 360);
+            }, { passive: true });
+
+            toTopBtn.addEventListener('click', () => {
+                const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+            });
+        })();
+    </script>
+
+</body>
+
+</html>

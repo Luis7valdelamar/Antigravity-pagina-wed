@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los 15 Animales Más Peligrosos del Mundo</title>
+    <style>
+        :root {
+            --bg: #0d0f1a;
+            --bg-soft: #141826;
+            --card: #1a1f32;
+            --card-hover: #20273e;
+            --line: #2a3148;
+            --text: #f0f2f8;
+            --muted: #9aa3b8;
+            --accent: #ff4d6d;
+            /* ataque directo */
+            --accent-2: #ffbe0b;
+            /* veneno */
+            --accent-3: #00d4ff;
+            /* enfermedad */
+            --accent-4: #a855f7;
+            --radius: 16px;
+            --max: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent-3);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* NAV */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(13, 15, 26, .95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 22px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: -.3px
+        }
+
+        .brand span {
+            color: var(--accent)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            font-size: .85rem;
+            flex-wrap: wrap
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            transition: color .2s
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-2)
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            padding: 96px 22px 66px;
+            text-align: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--line);
+            scroll-margin-top: 76px;
+            background:
+                radial-gradient(700px 360px at 20% 20%, rgba(255, 77, 109, .15), transparent 60%),
+                radial-gradient(650px 360px at 82% 28%, rgba(0, 212, 255, .12), transparent 60%),
+                radial-gradient(500px 300px at 50% 85%, rgba(255, 190, 11, .1), transparent 65%),
+                #0d0f1a;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            opacity: .36;
+            filter: contrast(1.08) saturate(1.05);
+        }
+
+        .hero-bg-panel {
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .hero-bg-leon {
+            background-image: url("Imagnes/Leon.jpg");
+            background-position: center 22%;
+            -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent 100%);
+            mask-image: linear-gradient(90deg, #000 72%, transparent 100%);
+        }
+
+        .hero-bg-tiburon {
+            background-image: url("Imagnes/Tiburon.jpg");
+            background-position: center 68%;
+            -webkit-mask-image: linear-gradient(270deg, #000 72%, transparent 100%);
+            mask-image: linear-gradient(270deg, #000 72%, transparent 100%);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(180deg, rgba(13, 15, 26, .6) 0%, rgba(13, 15, 26, .88) 55%, rgba(13, 15, 26, .98) 100%),
+                radial-gradient(700px 400px at 50% 30%, rgba(255, 77, 109, .1), transparent 70%),
+                radial-gradient(500px 300px at 20% 60%, rgba(0, 212, 255, .08), transparent 60%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 920px;
+            margin: 0 auto
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .7rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--accent-2);
+            border: 1px solid rgba(255, 190, 11, .4);
+            border-radius: 999px;
+            padding: 6px 16px;
+            margin-bottom: 20px;
+            background: rgba(255, 190, 11, .08);
+            backdrop-filter: blur(4px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.6rem);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -.6px;
+            margin: 0 auto 16px;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, .5);
+        }
+
+        .hero h1 em {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-style: normal;
+        }
+
+        .hero p.sub {
+            color: #c8d0e0;
+            max-width: 720px;
+            margin: 0 auto 34px;
+            font-size: 1.05rem;
+            text-shadow: 0 2px 18px rgba(0, 0, 0, .6);
+        }
+
+        /* RESUMEN */
+        .stats-grid {
+            max-width: 860px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .stat-card {
+            background: rgba(26, 31, 50, .85);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 15px 12px;
+            transition: transform .2s, border-color .2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 77, 109, .4);
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: var(--accent-2);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: .73rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* CONTROLES */
+        .controls {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 38px 22px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            scroll-margin-top: 76px;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1 1 240px;
+            max-width: 320px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--text);
+            font: inherit;
+            font-size: .88rem;
+            transition: border-color .2s;
+        }
+
+        .search-box input::placeholder {
+            color: var(--muted)
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent-3);
+        }
+
+        .controls-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            cursor: pointer;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--bg-soft);
+            color: var(--muted);
+            font: inherit;
+            font-size: .78rem;
+            font-weight: 600;
+            transition: all .2s;
+        }
+
+        .filter-btn:hover {
+            border-color: rgba(255, 77, 109, .5);
+            color: var(--text);
+        }
+
+        .filter-btn.active {
+            background: rgba(255, 77, 109, .15);
+            border-color: var(--accent);
+            color: var(--accent-2);
+        }
+
+        .sort-select {
+            padding: 7px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--text);
+            font: inherit;
+            font-size: .8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .sort-select:focus {
+            outline: none;
+            border-color: var(--accent-3)
+        }
+
+        .results-count {
+            font-size: .8rem;
+            color: var(--muted);
+            margin-left: auto;
+        }
+
+        /* GRID ANIMALES */
+        .grid {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 22px 22px 44px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+            scroll-margin-top: 76px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: transform .28s, border-color .28s, background .28s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 77, 109, .4);
+            background: var(--card-hover);
+        }
+
+        .card[hidden] {
+            display: none
+        }
+
+        /* CABECERA TARJETA (IMAGEN + NOMBRE) */
+        .card-head {
+            position: relative;
+            height: 190px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-head img {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s ease;
+        }
+
+        .card:hover .card-head img {
+            transform: scale(1.07)
+        }
+
+        .card-head .avatar-fallback {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.35rem;
+            color: #fff;
+            text-align: center;
+            padding: 16px;
+        }
+
+        .fb-1 {
+            background: linear-gradient(135deg, #ff4d6d, #ffbe0b)
+        }
+
+        .fb-2 {
+            background: linear-gradient(135deg, #00d4ff, #a855f7)
+        }
+
+        .fb-3 {
+            background: linear-gradient(135deg, #a855f7, #ff4d6d)
+        }
+
+        .fb-4 {
+            background: linear-gradient(135deg, #ffbe0b, #00d4ff)
+        }
+
+        .fb-5 {
+            background: linear-gradient(135deg, #ff4d6d, #00d4ff)
+        }
+
+        .rank-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 3;
+            font-size: .72rem;
+            font-weight: 800;
+            color: var(--text);
+            background: rgba(13, 15, 26, .8);
+            border: 1px solid rgba(255, 255, 255, .15);
+            border-radius: 8px;
+            padding: 3px 9px;
+            backdrop-filter: blur(6px);
+        }
+
+        .deaths-pill {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 3;
+            font-size: .7rem;
+            font-weight: 700;
+            color: var(--accent-2);
+            background: rgba(13, 15, 26, .82);
+            border: 1px solid rgba(255, 190, 11, .35);
+            border-radius: 999px;
+            padding: 3px 10px;
+            backdrop-filter: blur(6px);
+        }
+
+        .card-head .animal-name-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 3;
+            padding: 26px 20px 14px;
+            background: linear-gradient(0deg, rgba(26, 31, 50, 1) 0%, rgba(26, 31, 50, .72) 60%, transparent 100%);
+        }
+
+        .animal-name-overlay h2 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -.3px;
+            line-height: 1.2;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, .5);
+        }
+
+        .animal-name-overlay .species {
+            font-size: .75rem;
+            color: var(--accent-2);
+            font-family: monospace;
+            margin-top: 2px;
+        }
+
+        /* CUERPO TARJETA */
+        .card-body {
+            padding: 18px 20px 22px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            gap: 10px;
+            font-size: .85rem;
+            color: var(--muted);
+        }
+
+        .info-row .label {
+            font-weight: 700;
+            color: var(--accent-3);
+            min-width: 70px;
+            flex-shrink: 0;
+            font-size: .78rem;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+
+        .info-row .value {
+            color: var(--text);
+            line-height: 1.45;
+        }
+
+        .danger-reason {
+            background: rgba(255, 77, 109, .06);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+            padding: 12px 14px;
+            margin-top: auto;
+        }
+
+        .danger-reason h3 {
+            font-size: .7rem;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .danger-reason p {
+            font-size: .82rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .card[data-type="venom"] .danger-reason {
+            background: rgba(255, 190, 11, .06);
+            border-left-color: var(--accent-2);
+        }
+
+        .card[data-type="venom"] .danger-reason h3 {
+            color: var(--accent-2)
+        }
+
+        .card[data-type="disease"] .danger-reason {
+            background: rgba(0, 212, 255, .06);
+            border-left-color: var(--accent-3);
+        }
+
+        .card[data-type="disease"] .danger-reason h3 {
+            color: var(--accent-3)
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 36px 20px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            color: var(--muted);
+        }
+
+        .reset-btn {
+            margin-left: 10px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 77, 109, .4);
+            background: rgba(255, 77, 109, .12);
+            color: var(--accent-2);
+            font: inherit;
+            font-size: .8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 77, 109, .22)
+        }
+
+        /* LEYENDA */
+        .legend {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 22px 50px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            scroll-margin-top: 76px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .78rem;
+            color: var(--muted);
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .dot-direct {
+            background: var(--accent)
+        }
+
+        .dot-venom {
+            background: var(--accent-2)
+        }
+
+        .dot-disease {
+            background: var(--accent-3)
+        }
+
+        .legend-note {
+            font-size: .72rem;
+            color: var(--muted)
+        }
+
+        /* BOTÓN SUBIR */
+        .to-top {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 40;
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 77, 109, .4);
+            background: rgba(26, 31, 50, .92);
+            color: var(--accent-2);
+            font-size: 1.1rem;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity .2s, transform .2s, background .2s;
+            backdrop-filter: blur(8px);
+        }
+
+        .to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0)
+        }
+
+        .to-top:hover {
+            background: rgba(255, 77, 109, .2)
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 36px 22px;
+            text-align: center;
+            color: var(--muted);
+            font-size: .8rem;
+            border-top: 1px solid var(--line);
+        }
+
+        footer .upd {
+            color: var(--accent-2)
+        }
+
+        footer .sources {
+            max-width: 800px;
+            margin: 0 auto 12px;
+            font-size: .75rem;
+            line-height: 1.6;
+        }
+
+        @media(max-width:860px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:700px) {
+            .hero {
+                padding: 70px 18px 50px
+            }
+
+            .controls {
+                padding: 28px 18px 0
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                padding: 18px 18px 26px
+            }
+
+            .card-body {
+                padding: 16px 18px 20px
+            }
+
+            .legend {
+                padding: 0 18px 40px
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            * {
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="#inicio" class="brand">Animales<span>Peligrosos</span></a>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="#animales">Los 15</a>
+                <a href="#leyenda">Leyenda</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="inicio">
+            <div class="hero-bg" role="img" aria-label="León y tiburón de fondo">
+                <div class="hero-bg-panel hero-bg-leon"></div>
+                <div class="hero-bg-panel hero-bg-tiburon"></div>
+            </div>
+            <div class="hero-overlay" aria-hidden="true"></div>
+            <div class="hero-content">
+                <span class="hero-tag">Top 15 · Peligro real para el ser humano</span>
+                <h1>Los animales más<br><em>peligrosos del mundo</em></h1>
+                <p class="sub">
+                    No siempre son los más grandes o los que tienen los dientes más afilados.
+                    Desde mosquitos hasta cocodrilos, esta es la lista de los que más vidas humanas cobran.
+                </p>
+
+                <div class="stats-grid" aria-label="Resumen de la selección">
+                    <div class="stat-card">
+                        <span class="stat-value">15</span>
+                        <span class="stat-label">Especies analizadas</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">~760,000</span>
+                        <span class="stat-label">Máximo anual (Mosquito)</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">4 / 5 / 6</span>
+                        <span class="stat-label">Enfermedad / Veneno / Ataque</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">Global</span>
+                        <span class="stat-label">Distribución mundial</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTROLES -->
+        <section class="controls" aria-label="Filtros y orden">
+            <div class="search-box">
+                <label for="buscador" class="sr-only">Buscar por animal, especie o hábitat</label>
+                <input type="search" id="buscador" placeholder="Buscar animal, hábitat o enfermedad...">
+            </div>
+            <div class="controls-right">
+                <div class="filter-group" role="group" aria-label="Filtrar por tipo de peligro">
+                    <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+                    <button type="button" class="filter-btn" data-filter="disease">Enfermedad</button>
+                    <button type="button" class="filter-btn" data-filter="venom">Veneno</button>
+                    <button type="button" class="filter-btn" data-filter="direct">Ataque directo</button>
+                </div>
+                <label for="ordenar" class="sr-only">Ordenar animales</label>
+                <select id="ordenar" class="sort-select">
+                    <option value="default">Orden original</option>
+                    <option value="deaths-desc">Mayor mortalidad anual</option>
+                    <option value="name-asc">Nombre (A–Z)</option>
+                </select>
+            </div>
+            <span class="results-count" id="contador" aria-live="polite">15 de 15 animales</span>
+        </section>
+
+        <!-- GRID ANIMALES -->
+        <div class="grid" id="animales">
+
+            <!-- 1. MOSQUITO -->
+            <article class="card" data-rank="1" data-type="disease" data-deaths="760000" data-name="Mosquito">
+                <div class="card-head">
+                    <span class="rank-badge">#01</span>
+                    <span class="deaths-pill">~760,000 / año</span>
+                    <div class="avatar-fallback fb-2" aria-hidden="true">Mosquito</div>
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aedes_aegypti.jpg?width=640"
+                        alt="Mosquito Aedes aegypti" loading="lazy" onerror="this.remove()">
+                    <div class="animal-name-overlay">
+                        <h2>Mosquito</h2>
+                        <div class="species">Familia Culicidae (varias especies)</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-row"><span class="label">Hábitat</span><span class="value">Global, especialmente
+                            zonas tropicales y subtropicales con agua estancada.</span></div>
+                    <div class="danger-reason">
+                        <h3>¿Por qué es peligroso?</h3>
+                        <p>Es el animal que más muertes causa en el mundo (~760,000 al año). No por su picadura, sino
+                            porque transmite enfermedades mortales como la malaria, el dengue y la fiebre amarilla.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. SERPIENTE -->
+            <article class="card" data-rank="2" data-type="venom" data-deaths="100000" data-name="Serpientes">
+                <div class="card-head">
+                    <span class="rank-badge">#02</span>
+                    <span class="deaths-pill">~100,000 / año</span>
+                    <div class="avatar-fallback fb-4" aria-hidden="true">Serpientes</div>
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/King-Cobra.jpg?width=640"
+                        alt="Cobra real" loading="lazy" onerror="this.remove()">
+                    <div class="animal-name-overlay">
+                        <h2>Serpientes</h2>
+                        <div class="species">Varias especies venenosas (Elapidae, Viperidae)</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-row"><span class="label">Hábitat</span><span class="value">Selvas, desiertos,
+                            sabanas y zonas rurales de África, Asia, América y Australia.</span></div>
+                    <div class="danger-reason">
+                        <h3>¿Por qué es peligroso?</h3>
+                        <p>Causan unas 100,000 muertes anuales por envenenamiento. La mayoría ocurre en zonas rurales
+                            con acceso limitado a antivenenos.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3. PERRO -->
+            <article class="card" data-rank="3" data-type="disease" data-deaths="40000" data-name="Perro">
+                <div class="card-head">
+                    <span class="rank-badge">#03</span>
+                    <span class="deaths-pill">~40,000 / año</span>
+                    <div class="avatar-fallback fb-5" aria-hidden="true">Perro asilvestrado</div>
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Feral_Dog.jpg?width=640"
+                        alt="Perro asilvestrado" loading="lazy" onerror="this.remove()">
+                    <div class="animal-name-overlay">
+                        <h2>Perro (asilvestrado)</h2>
+                        <div class="species">Canis lupus familiaris</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-row"><span class="label">Hábitat</span><span class="value">Global, especialmente en
+                            áreas urbanas y rurales con poblaciones de perros sin control.</span></div>
+                    <div class="danger-reason">
+                        <h3>¿Por qué es peligroso?</h3>
+                        <p>Transmite la rabia, causando ~40,000 muertes al año. La OMS estima que los perros son
+                            responsables del 99% de los casos de rabia humana.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 4. CARACOL DE AGUA DULCE -->
+            <article class="card" data-rank="4" data-type="disease" data-deaths="14000"
+                data-name="Caracol de agua dulce">
+                <div class="card-head">
+                    <span class="rank-badge">#04</span>
+                    <span class="deaths-pill">~14,000 / año</span>
+                    <div class="avatar-fallback fb-2" aria-hidden="true">Caracol de agua dulce</div>
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Biomphalaria_glabrata.jpg?width=640"
+                        alt="Caracol Biomphalaria glabrata" loading="lazy" onerror="this.remove()">
+                    <div class="animal-name-overlay">
+                        <h2>Caracol de agua dulce</h2>
+                        <div class="species">Varias especies (ej. Biomphalaria)</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-row"><span class="label">Hábitat</span><span class="value">Ríos, lagos y canales de
+                            agua dulce en regiones tropicales, especialmente África y Sudamérica.</span></div>
+                    <div class="danger-reason">
+                        <h3>¿Por qué es peligroso?</h3>
+                        <p>Es el huésped intermediario del parásito que causa la esquistosomiasis (bilharzia), una
+                            enfermedad que mata a ~14,000 personas al año.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 5. CHINCHE ASESINA -->
+            <article class="card" data-rank="5" data-type="disease" data-deaths="8000" data-name="Chinche asesina">
+                <div class="card-head">
+                    <span class="rank-badge">#05</span>
+                    <span class="deaths-pill">~8,000 / año</span>
+                    <div class="avatar-fallback fb-3" aria-hidden="true">Chinche asesina</div>
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rhodnius_prolixus.jpg?width=640"
+                        alt="Chinche Rhodnius prolixus" loading="lazy" onerror="this.remove()">
+                    <div class="animal-name-overlay">
+                        <h2>Chinche asesina</h2>
+                        <div class="species">Triatoma infestans y otras (Reduviidae)</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-row"><span class="label">Hábitat</span><span class="value">América Latina, en
+                            grietas de casas rurales y de adobe.</span></div>
+                    <div class="danger-reason">
+                        <h3>¿Por qué es peligroso?</h3>
+                        <p>Transmite la enfermedad de Chagas, que causa ~8,000 muertes anuales. Afecta el corazón y el
+                            sistema digestivo.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 6. ESCORPIÓN -->
+            <article class="card" data-rank="6" data-type="venom" data-deaths="3000" data-name="Escorpión">
+                <div class="card-head">
+                    <span class="rank-badge">#06</span>
+                    <span class="deaths-pill">~3,000 / año</span>
+                    <div class="avatar-fallback fb-1" aria-hidden="true">Escorpión</div>
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Androctonus_australis_02.JPG?width=640"
+                        alt="Escorpión Androctonus australis" loading="lazy" onerror="this.remove()">
+                    <div class="animal-name-overlay">
+                        <h2>Escorpión</h2>
+                        <div class="species">Varias especies (ej. Androctonus, Leiurus)</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-row"><span class="label">Hábitat</span><span class="value">Desiertos y zonas áridas
+                            de África del Norte, Oriente Medio y América.</span></div>
+                    <div class="danger-reason">
+                        <h3>¿Por qué es peligroso?</h3>
+                        <p>Su veneno neurotóxico causa ~3,000 muertes al año, especialmente en niños y ancianos. El
+                            escorpión de cola gorda es uno de los más letales.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 7. COCODRILO -->
+            <article class="card" data-rank="7" data-type="direct" data-deaths="1000" data-name="Cocodrilo del Nilo">
+                <div class="card-head">
+                    <span class="rank-badge">#07</span>
+                    <span class="deaths-pill">~150–1,000 / año</span>
+                    <div class="avatar-fallback fb-3" aria-hidden="true">Cocodrilo del Nilo</div>
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Crocodylus_niloticus-x.jpg?width=640"
+                        alt="Cocodrilo del Nilo" loading="lazy" onerror="this.remove()">
+                    <div class="animal-name-overlay">
+                        <h2>Cocodrilo del Nilo</h2>
+                        <div class="species">Crocodylus niloticus</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-row"><span class="label">Hábitat</span><span class="value">Ríos, lagos y pantanos
+                            del África subsahariana.</span></div>
+                    <div class="danger-reason">
+                        <h3>¿Por qué es peligroso?</h3>
+                        <p>Es un depredador de emboscada con una mordida extremadamente potente. Causa ~150-1,000
+                            muertes al año por ataques directos.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 8. ELEFANTE -->
+            <article class="card" data-rank="8" data-type="direct" data-deaths="800" data-name="Elefante">
+                <div class="card-head">
+                    <span class="rank-badge">#08</span>
+                    <span class="deaths-pill">~600–1,000 / año</span>
+                    <div class="avatar-fallback fb-1" aria-hidden="true">Elefante</div>
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Loxodonta_africana_-_crossing.jpg?width=640"
+                        alt="Elefante africano" loading="lazy" onerror="this.remove()">
+                    <div class="animal-name-overlay">
+                        <h2>Elefante</h2>
+                        <div class="species">Loxodonta africana (elefante africano)</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-row"><span class="label">Hábitat</span><span class="value">Sabanas y bosques del
+                            África subsahariana.</span></div>
+                    <div class="danger-reason">
+                        <h3>¿Por qué es peligroso?</h3>
+                        <p>A pesar de ser herbívoro, puede atacar cuando se siente amenazado. Causa ~600-1,000 muertes
+                            al año por pisoteo o embestidas.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 9. HIPOPÓTAMO -->
+            <article class="card" data-rank="9" data-type="direct" data-deaths="500" data-name="Hipopótamo">
+                <div class="card-head">
+                    <span class="rank-badge">#09</span>
+                    <span class="deaths-pill">~500 / año</span>
+                    <div class="avatar-fallback fb-5" aria-hidden="true">Hipopótamo</div>
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hippopotamus_amphibius.JPG?width=640"
+                        alt="Hipopótamo" loading="lazy" onerror="this.remove()">
+                    <div class="animal-name-overlay">
+                        <h2>Hipopótamo</h2>
+                        <div class="species">Hippopotamus amphibius</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-row"><span class="label">Hábitat</span><span class="value">Ríos y lagos del África
+                            subsahariana.</span></div>
+                    <div class="danger-reason">
+                        <h3>¿Por qué es peligroso?</h3>
+                        <p>Es uno de los animales más agresivos de África. A pesar de ser herbívoro, vuelca botes y
+                            ataca a personas. Causa ~500 muertes al año.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 10. LEÓN -->
+            <article class="card" data-rank="10" data-type="direct" data-deaths="200" data-name="León">
+                <div class="card-head">
+                    <span class="rank-badge">#10</span>
+                    <span class="deaths-pill">~200 / año</span>
+                    <div class="avatar-fallback fb-1" aria-hidden="true">León</div>
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lion_waiting_in_Namibia.jpg?width=640"
+                        alt="León en Namibia" loading="lazy" onerror="this.remove()">
+                    <div class="animal-name-overlay">
+                        <h2>León</h2>
+                        <div class="species">Panthera leo</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-row"><span class="label">Hábitat</span><span class="value">Sabanas y praderas del
+                            África subsahariana (y una pequeña población en India).</span></div>
+                    <div class="danger-reason">
+                        <h3>¿Por qué es peligroso?</h3>
+                        <p>Es un depredador tope. Aunque los ataques son menos frecuentes que los de otros animales,
+                            puede matar a una persona con facilidad (~200 muertes al año).</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 11. TIBURÓN BLANCO -->
+            <article class="card" data-rank="11" data-type="direct" data-deaths="6" data-name="Tiburón blanco">
+                <div class="card-head">
+                    <span class="rank-badge">#11</span>
+                    <span class="deaths-pill">~6 / año</span>
+                    <div class="avatar-fallback fb-2" aria-hidden="true">Tiburón blanco</div>
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Carcharodon_carcharias.jpg?width=640"
+                        alt="Tiburón blanco" loading="lazy" onerror="this.remove()">
+                    <div class="animal-name-overlay">
+                        <h2>Tiburón blanco</h2>
+                        <div class="species">Carcharodon carcharias</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-row"><span class="label">Hábitat</span><span class="value">Aguas costeras templadas
+                            y tropicales de casi todos los océanos.</span></div>
+                    <div class="danger-reason">
+                        <h3>¿Por qué es peligroso?</h3>
+                        <p>Es el responsable de la mayoría de los ataques mortales de tiburón a humanos. Sin embargo,
+                            las muertes anuales son muy bajas (~6 al año).</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 12. MAMBA NEGRA -->
+            <article class="card" data-rank="12" data-type="venom" data-deaths="100" data-name="Mamba negra">
+                <div class="card-head">
+                    <span class="rank-badge">#12</span>
+                    <span class="deaths-pill">Letal sin antiveneno</span>
+                    <div class="avatar-fallback fb-4" aria-hidden="true">Mamba negra</div>
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dendroaspis_polylepis_(14).jpg?width=640"
+                        alt="Mamba negra" loading="lazy" onerror="this.remove()">
+                    <div class="animal-name-overlay">
+                        <h2>Mamba negra</h2>
+                        <div class="species">Dendroaspis polylepis</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-row"><span class="label">Hábitat</span><span class="value">Sabanas y zonas rocosas
+                            del África subsahariana.</span></div>
+                    <div class="danger-reason">
+                        <h3>¿Por qué es peligroso?</h3>
+                        <p>Es una de las serpientes más rápidas y venenosas. Su veneno neurotóxico puede matar a un
+                            adulto en menos de 30 minutos sin tratamiento.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 13. PEZ PIEDRA -->
+            <article class="card" data-rank="13" data-type="venom" data-deaths="10" data-name="Pez piedra">
+                <div class="card-head">
+                    <span class="rank-badge">#13</span>
+                    <span class="deaths-pill">Veneno extremo</span>
+                    <div class="avatar-fallback fb-4" aria-hidden="true">Pez piedra</div>
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Synanceia_verrucosa.jpg?width=640"
+                        alt="Pez piedra" loading="lazy" onerror="this.remove()">
+                    <div class="animal-name-overlay">
+                        <h2>Pez piedra</h2>
+                        <div class="species">Synanceia verrucosa</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-row"><span class="label">Hábitat</span><span class="value">Arrecifes de coral y
+                            aguas poco profundas del Indo-Pacífico.</span></div>
+                    <div class="danger-reason">
+                        <h3>¿Por qué es peligroso?</h3>
+                        <p>Es el pez más venenoso del mundo. Sus espinas inyectan un veneno que causa dolor extremo,
+                            parálisis y puede ser mortal si no se trata.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 14. AVISPA ASESINA -->
+            <article class="card" data-rank="14" data-type="venom" data-deaths="40" data-name="Avispa asiática gigante">
+                <div class="card-head">
+                    <span class="rank-badge">#14</span>
+                    <span class="deaths-pill">~30–50 / año</span>
+                    <div class="avatar-fallback fb-4" aria-hidden="true">Avispa asiática</div>
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vespa_mandarinia.jpg?width=640"
+                        alt="Avispa asiática gigante" loading="lazy" onerror="this.remove()">
+                    <div class="animal-name-overlay">
+                        <h2>Avispa asiática gigante</h2>
+                        <div class="species">Vespa mandarinia</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-row"><span class="label">Hábitat</span><span class="value">Bosques de Asia Oriental
+                            (Japón, China, Corea).</span></div>
+                    <div class="danger-reason">
+                        <h3>¿Por qué es peligroso?</h3>
+                        <p>Su picadura inyecta una gran cantidad de veneno que puede causar shock anafiláctico y fallo
+                            renal. Causa ~30-50 muertes al año en Japón.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 15. OSO -->
+            <article class="card" data-rank="15" data-type="direct" data-deaths="20" data-name="Oso">
+                <div class="card-head">
+                    <span class="rank-badge">#15</span>
+                    <span class="deaths-pill">~20 / año</span>
+                    <div class="avatar-fallback fb-3" aria-hidden="true">Oso pardo</div>
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grizzlybear55.jpg?width=640"
+                        alt="Oso pardo o grizzly" loading="lazy" onerror="this.remove()">
+                    <div class="animal-name-overlay">
+                        <h2>Oso</h2>
+                        <div class="species">Ursus arctos (oso pardo/grizzly)</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-row"><span class="label">Hábitat</span><span class="value">Bosques y montañas de
+                            Norteamérica, Europa y Asia.</span></div>
+                    <div class="danger-reason">
+                        <h3>¿Por qué es peligroso?</h3>
+                        <p>Es un depredador poderoso que ataca si se siente amenazado o si protege a sus crías. Causa
+                            ~20 muertes al año, principalmente en Norteamérica y Rusia.</p>
+                    </div>
+                </div>
+            </article>
+
+            <div class="empty-state" id="sin-resultados" hidden>
+                No se encontraron animales que coincidan con tu búsqueda.
+                <button type="button" class="reset-btn" id="limpiar-filtros">Limpiar filtros</button>
+            </div>
+
+        </div>
+
+        <!-- LEYENDA -->
+        <div class="legend" id="leyenda">
+            <div class="legend-item"><span class="legend-dot dot-direct"></span><span>Peligro por ataque directo</span>
+            </div>
+            <div class="legend-item"><span class="legend-dot dot-venom"></span><span>Peligro por veneno</span></div>
+            <div class="legend-item"><span class="legend-dot dot-disease"></span><span>Peligro por enfermedad
+                    transmitida</span></div>
+            <div class="legend-item"><span class="legend-note">* Los datos de muertes anuales son estimaciones variables
+                    según la fuente.</span></div>
+        </div>
+    </main>
+
+    <button type="button" class="to-top" id="btn-subir" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+    <!-- FOOTER -->
+    <footer>
+        <p class="sources">Fuentes: Our World in Data, OMS, BBC Science Focus, Infobae y Zenodo. Las cifras de muertes
+            son estimaciones y pueden variar según la metodología.</p>
+        <p style="margin-top:8px">Los 15 animales más peligrosos del mundo. <span class="upd">Diciembre 2026</span></p>
+    </footer>
+
+    <script>
+        (function () {
+            const grid = document.getElementById('animales');
+            const searchInput = document.getElementById('buscador');
+            const sortSelect = document.getElementById('ordenar');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const cards = Array.from(grid.querySelectorAll('.card[data-type]'));
+            const emptyState = document.getElementById('sin-resultados');
+            const resetBtn = document.getElementById('limpiar-filtros');
+            const counter = document.getElementById('contador');
+            const toTopBtn = document.getElementById('btn-subir');
+            let activeFilter = 'all';
+
+            function sortCards() {
+                const mode = sortSelect.value;
+                const sorted = [...cards].sort((a, b) => {
+                    if (mode === 'deaths-desc') return Number(b.dataset.deaths) - Number(a.dataset.deaths);
+                    if (mode === 'name-asc') return a.dataset.name.localeCompare(b.dataset.name, 'es');
+                    return Number(a.dataset.rank) - Number(b.dataset.rank);
+                });
+                sorted.forEach((card) => grid.insertBefore(card, emptyState));
+            }
+
+            function updateGrid() {
+                const query = searchInput.value.trim().toLowerCase();
+                let visible = 0;
+
+                cards.forEach((card) => {
+                    const matchesType = activeFilter === 'all' || card.dataset.type === activeFilter;
+                    const text = card.textContent.toLowerCase();
+                    const matchesQuery = !query || text.includes(query);
+                    const show = matchesType && matchesQuery;
+
+                    card.hidden = !show;
+                    if (show) visible += 1;
+                });
+
+                emptyState.hidden = visible > 0;
+                counter.textContent = `${visible} de ${cards.length} animales`;
+            }
+
+            searchInput.addEventListener('input', updateGrid);
+
+            sortSelect.addEventListener('change', () => {
+                sortCards();
+                updateGrid();
+            });
+
+            filterButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeFilter = btn.dataset.filter;
+                    updateGrid();
+                });
+            });
+
+            resetBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                activeFilter = 'all';
+                sortSelect.value = 'default';
+                filterButtons.forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
+                sortCards();
+                updateGrid();
+                searchInput.focus();
+            });
+
+            window.addEventListener('scroll', () => {
+                toTopBtn.classList.toggle('visible', window.scrollY > 360);
+            }, { passive: true });
+
+            toTopBtn.addEventListener('click', () => {
+                const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
