@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Evolución de la Programación</title>
+    <style>
+        :root {
+            --bg: #0a0e1a;
+            --bg-soft: #11172a;
+            --card: #161e36;
+            --card-hover: #1c2644;
+            --line: #26304d;
+            --text: #eef1f8;
+            --muted: #8f9bb8;
+            --accent: #00d4ff;
+            --accent-2: #a855f7;
+            --accent-3: #ffbe0b;
+            --green: #00ffaa;
+            --radius: 16px;
+            --max: 1150px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        /* NAV */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(10, 14, 26, .95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 22px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: -.3px
+        }
+
+        .brand span {
+            color: var(--accent)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            font-size: .82rem;
+            flex-wrap: wrap
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            transition: color .2s
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent)
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            padding: 96px 22px 66px;
+            text-align: center;
+            overflow: hidden;
+            scroll-margin-top: 76px;
+            background:
+                radial-gradient(800px 400px at 50% 0%, rgba(0, 212, 255, .14), transparent 60%),
+                radial-gradient(600px 300px at 80% 30%, rgba(168, 85, 247, .1), transparent 50%),
+                linear-gradient(180deg, #0a0e1a 0%, #0e1322 100%);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            opacity: .32;
+            filter: grayscale(100%) contrast(1.1);
+        }
+
+        .hero-bg-panel {
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .hero-bg-old {
+            background-image: url("Imagnes/pc.jpg");
+            background-position: center 45%;
+            filter: brightness(.65) contrast(1.1);
+            -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent 100%);
+            mask-image: linear-gradient(90deg, #000 70%, transparent 100%);
+        }
+
+        .hero-bg-new {
+            background-image: url("Imagnes/pc nueva.jpg");
+            background-position: center 55%;
+            -webkit-mask-image: linear-gradient(270deg, #000 70%, transparent 100%);
+            mask-image: linear-gradient(270deg, #000 70%, transparent 100%);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(180deg, rgba(10, 14, 26, .62) 0%, rgba(10, 14, 26, .84) 55%, rgba(10, 14, 26, .97) 100%),
+                radial-gradient(700px 400px at 50% 30%, rgba(0, 212, 255, .1), transparent 70%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .7rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            border: 1px solid rgba(0, 212, 255, .35);
+            border-radius: 999px;
+            padding: 6px 16px;
+            margin-bottom: 20px;
+            background: rgba(0, 212, 255, .06);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.6rem);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -.6px;
+            max-width: 900px;
+            margin: 0 auto 16px;
+        }
+
+        .hero h1 em {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-style: normal;
+        }
+
+        .hero p.sub {
+            color: var(--muted);
+            max-width: 720px;
+            margin: 0 auto 34px;
+            font-size: 1.05rem;
+        }
+
+        /* RESUMEN HERO */
+        .stats-grid {
+            max-width: 840px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .stat-card {
+            background: rgba(22, 30, 54, .85);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 15px 12px;
+            transition: transform .2s, border-color .2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 212, 255, .4);
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: var(--accent);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: .73rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* SECCIONES */
+        section {
+            padding: 70px 22px;
+            scroll-margin-top: 76px;
+        }
+
+        .section-soft {
+            background: var(--bg-soft);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .wrap {
+            max-width: var(--max);
+            margin: 0 auto
+        }
+
+        .sec-title {
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 800;
+            letter-spacing: -.4px;
+            margin-bottom: 8px;
+        }
+
+        .sec-title span {
+            color: var(--accent)
+        }
+
+        .sec-sub {
+            color: var(--muted);
+            max-width: 780px;
+            margin-bottom: 36px;
+            font-size: .95rem
+        }
+
+        /* QUÉ ES */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 10px;
+        }
+
+        .intro-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: border-color .2s, background .2s;
+        }
+
+        .intro-card:hover {
+            border-color: rgba(0, 212, 255, .35);
+            background: var(--card-hover);
+        }
+
+        .intro-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .intro-card h3 .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .intro-card p {
+            font-size: .88rem;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .intro-card p strong {
+            color: var(--text)
+        }
+
+        /* CONCEPTOS */
+        .concepts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .concept {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 22px;
+            position: relative;
+            overflow: hidden;
+            transition: transform .2s, border-color .2s, background .2s;
+        }
+
+        .concept:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 212, 255, .35);
+            background: var(--card-hover);
+        }
+
+        .concept::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        }
+
+        .concept h3 {
+            font-size: .95rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: var(--accent);
+        }
+
+        .concept p {
+            font-size: .82rem;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        .concept p strong {
+            color: var(--text)
+        }
+
+        /* CÓMO FUNCIONA */
+        .how-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 10px;
+        }
+
+        .how-step {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+            transition: transform .2s, border-color .2s, background .2s;
+        }
+
+        .how-step:hover {
+            transform: translateY(-2px);
+            border-color: rgba(168, 85, 247, .4);
+            background: var(--card-hover);
+        }
+
+        .how-step .num {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: #fff;
+            margin: 0 auto 14px;
+        }
+
+        .how-step h3 {
+            font-size: .95rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .how-step p {
+            font-size: .82rem;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        .how-step p strong {
+            color: var(--text)
+        }
+
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+            margin-top: 20px;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 8px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent), var(--accent-2), var(--accent-3), var(--green), transparent);
+        }
+
+        .tl-item {
+            position: relative;
+            margin-bottom: 22px;
+            padding: 14px 18px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            transition: border-color .2s, background .2s;
+        }
+
+        .tl-item:last-child {
+            margin-bottom: 0
+        }
+
+        .tl-item:hover {
+            border-color: rgba(0, 212, 255, .3);
+            background: var(--card-hover);
+        }
+
+        .tl-item::before {
+            content: "";
+            position: absolute;
+            left: -28px;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--bg-soft);
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .tl-item.era-2::before {
+            background: var(--accent-2);
+            box-shadow: 0 0 0 2px var(--accent-2)
+        }
+
+        .tl-item.era-3::before {
+            background: var(--accent-3);
+            box-shadow: 0 0 0 2px var(--accent-3)
+        }
+
+        .tl-item.era-4::before {
+            background: var(--green);
+            box-shadow: 0 0 0 2px var(--green)
+        }
+
+        .tl-year {
+            font-weight: 800;
+            font-size: .85rem;
+            color: var(--accent);
+            letter-spacing: .5px;
+            margin-bottom: 2px;
+        }
+
+        .tl-item.era-2 .tl-year {
+            color: var(--accent-2)
+        }
+
+        .tl-item.era-3 .tl-year {
+            color: var(--accent-3)
+        }
+
+        .tl-item.era-4 .tl-year {
+            color: var(--green)
+        }
+
+        .tl-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .tl-desc {
+            font-size: .85rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .tl-desc strong {
+            color: var(--text)
+        }
+
+        /* LENGUAJES */
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .lang-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: transform .2s, border-color .2s, background .2s;
+        }
+
+        .lang-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 212, 255, .35);
+            background: var(--card-hover);
+        }
+
+        .lang-card .lang-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .lang-card .lang-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--bg-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: .9rem;
+            color: var(--accent);
+            border: 1px solid var(--line);
+            flex-shrink: 0;
+        }
+
+        .icon-c {
+            color: #00d4ff;
+            border-color: rgba(0, 212, 255, .32);
+            background: rgba(0, 212, 255, .08)
+        }
+
+        .icon-cpp {
+            color: #60a5fa;
+            border-color: rgba(96, 165, 250, .32);
+            background: rgba(96, 165, 250, .08)
+        }
+
+        .icon-py {
+            color: #ffbe0b;
+            border-color: rgba(255, 190, 11, .32);
+            background: rgba(255, 190, 11, .08)
+        }
+
+        .icon-js {
+            color: #f7df1e;
+            border-color: rgba(247, 223, 30, .32);
+            background: rgba(247, 223, 30, .08)
+        }
+
+        .icon-java {
+            color: #ff6b6b;
+            border-color: rgba(255, 107, 107, .32);
+            background: rgba(255, 107, 107, .08)
+        }
+
+        .icon-cs {
+            color: #a855f7;
+            border-color: rgba(168, 85, 247, .32);
+            background: rgba(168, 85, 247, .08)
+        }
+
+        .icon-rust {
+            color: #00ffaa;
+            border-color: rgba(0, 255, 170, .32);
+            background: rgba(0, 255, 170, .08)
+        }
+
+        /* COMPARADOR DE SINTAXIS */
+        .code-showcase {
+            margin-top: 28px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .code-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 14px 18px;
+            background: rgba(17, 23, 42, .75);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .code-head-title {
+            font-size: .82rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .code-head-title span {
+            color: var(--accent)
+        }
+
+        .code-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .code-tab {
+            cursor: pointer;
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--bg-soft);
+            color: var(--muted);
+            font: inherit;
+            font-size: .76rem;
+            font-weight: 600;
+            transition: all .2s;
+        }
+
+        .code-tab:hover {
+            color: var(--text);
+            border-color: rgba(0, 212, 255, .4)
+        }
+
+        .code-tab.active {
+            background: rgba(0, 212, 255, .14);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .code-panel {
+            padding: 18px 20px
+        }
+
+        .code-panel[hidden] {
+            display: none
+        }
+
+        .code-panel pre {
+            font-family: Consolas, 'Courier New', monospace;
+            font-size: .86rem;
+            line-height: 1.6;
+            color: #d8e2ff;
+            overflow-x: auto;
+        }
+
+        .code-caption {
+            margin-top: 10px;
+            font-size: .76rem;
+            color: var(--muted);
+        }
+
+        .lang-card h3 {
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .lang-card .lang-year {
+            font-size: .72rem;
+            color: var(--muted);
+            font-family: monospace;
+        }
+
+        .lang-card p {
+            font-size: .82rem;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        .lang-card p strong {
+            color: var(--text)
+        }
+
+        /* RANKING */
+        .ranking-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .rank-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            transition: border-color .2s, transform .2s, background .2s;
+        }
+
+        .rank-item:hover {
+            border-color: rgba(0, 212, 255, .38);
+            background: var(--card-hover);
+            transform: translateX(4px);
+        }
+
+        .rank-num {
+            font-weight: 900;
+            font-size: .85rem;
+            color: var(--accent);
+            min-width: 26px;
+            text-align: center;
+            font-family: monospace;
+        }
+
+        .rank-info {
+            flex-grow: 1;
+            min-width: 0
+        }
+
+        .rank-info h3 {
+            font-size: .95rem;
+            font-weight: 800;
+            margin-bottom: 1px
+        }
+
+        .rank-info .use {
+            font-size: .74rem;
+            color: var(--muted)
+        }
+
+        .rank-bar-track {
+            width: 100%;
+            max-width: 340px;
+            height: 5px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .07);
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .rank-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        }
+
+        .rank-pct {
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .ranking-footnote {
+            font-size: .75rem;
+            color: var(--muted);
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        /* BOTÓN SUBIR */
+        .to-top {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 40;
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid rgba(0, 212, 255, .38);
+            background: rgba(22, 30, 54, .92);
+            color: var(--accent);
+            font-size: 1.1rem;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity .2s, transform .2s, background .2s;
+            backdrop-filter: blur(8px);
+        }
+
+        .to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0)
+        }
+
+        .to-top:hover {
+            background: rgba(0, 212, 255, .16)
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 36px 22px;
+            text-align: center;
+            color: var(--muted);
+            font-size: .8rem;
+            border-top: 1px solid var(--line);
+        }
+
+        footer .upd {
+            color: var(--accent)
+        }
+
+        footer .sources {
+            max-width: 800px;
+            margin: 0 auto 12px;
+            font-size: .72rem;
+            line-height: 1.6
+        }
+
+        .footer-copy {
+            margin-top: 8px
+        }
+
+        @media(max-width:820px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:750px) {
+
+            .intro-grid,
+            .how-grid {
+                grid-template-columns: 1fr
+            }
+
+            section {
+                padding: 50px 18px
+            }
+
+            .hero {
+                padding: 76px 18px 54px
+            }
+
+            .rank-item {
+                flex-wrap: wrap;
+                gap: 10px
+            }
+
+            .rank-pct {
+                margin-left: auto
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            * {
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="#inicio" class="brand">Evolución<span>Programación</span></a>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="#que-es">Qué es</a>
+                <a href="#conceptos">Conceptos</a>
+                <a href="#funciona">Cómo funciona</a>
+                <a href="#historia">Historia</a>
+                <a href="#lenguajes">Lenguajes</a>
+                <a href="#ranking">Ranking 2026</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-bg" role="img"
+                aria-label="Evolución de computadora clásica a computadora moderna de fondo">
+                <div class="hero-bg-panel hero-bg-old"></div>
+                <div class="hero-bg-panel hero-bg-new"></div>
+            </div>
+            <div class="hero-overlay" aria-hidden="true"></div>
+            <div class="hero-content">
+                <span class="hero-tag">De Ada Lovelace a la IA · 1843–2026</span>
+                <h1>La evolución de la<br><em>Programación</em></h1>
+                <p class="sub">
+                    Cómo pasamos de tarjetas perforadas a lenguajes que se escriben casi en lenguaje natural.
+                    Qué es programar, cómo funciona y los hitos que transformaron la forma en que hablamos con las
+                    máquinas.
+                </p>
+
+                <div class="stats-grid" aria-label="Resumen del recorrido">
+                    <div class="stat-card">
+                        <span class="stat-value">180+ años</span>
+                        <span class="stat-label">De 1843 a hoy</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">6</span>
+                        <span class="stat-label">Conceptos esenciales</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">8</span>
+                        <span class="stat-label">Hitos históricos</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">62,0%</span>
+                        <span class="stat-label">Líder actual (JS)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUÉ ES -->
+        <section id="que-es">
+            <div class="wrap">
+                <h2 class="sec-title">¿Qué es la <span>programación</span>?</h2>
+                <p class="sec-sub">
+                    Programar es el proceso de diseñar, escribir, probar y mantener instrucciones que una computadora
+                    puede ejecutar.
+                    Es la forma en que los humanos le decimos a la máquina qué hacer.
+                </p>
+
+                <div class="intro-grid">
+                    <div class="intro-card">
+                        <h3><span class="dot" aria-hidden="true"></span>Definición clara</h3>
+                        <p>
+                            La programación es el proceso de <strong>diseñar, codificar, depurar y mantener el código
+                                fuente</strong> de programas.
+                            Ese código se escribe en un lenguaje de programación, que actúa como puente entre la mente
+                            humana y el hardware.
+                        </p>
+                    </div>
+                    <div class="intro-card">
+                        <h3><span class="dot" aria-hidden="true"></span>¿Para qué sirve?</h3>
+                        <p>
+                            Prácticamente para todo: <strong>páginas web, aplicaciones móviles, videojuegos,
+                                inteligencia artificial, sistemas operativos, robótica</strong> y más.
+                            Las computadoras están presentes en casi todas las actividades humanas, y la programación es
+                            lo que las hace funcionar.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCEPTOS -->
+        <section id="conceptos" class="section-soft">
+            <div class="wrap">
+                <h2 class="sec-title">Conceptos <span>clave</span></h2>
+                <p class="sec-sub">Los términos esenciales para entender cómo funciona la programación.</p>
+
+                <div class="concepts">
+                    <div class="concept">
+                        <h3>Algoritmo</h3>
+                        <p>Una <strong>secuencia ordenada y finita de pasos</strong> para resolver un problema. Es la
+                            receta; el programa es la implementación.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Lenguaje de programación</h3>
+                        <p>Un sistema de comunicación entre el programador y la máquina, con reglas sintácticas y
+                            semánticas propias.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Compilador</h3>
+                        <p>Programa que <strong>traduce el código fuente</strong> a lenguaje máquina (binario) para que
+                            la CPU pueda ejecutarlo.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Intérprete</h3>
+                        <p>Ejecuta el código <strong>línea por línea</strong> sin compilarlo previamente. Más lento que
+                            un compilador, pero más flexible.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Código fuente</h3>
+                        <p>Las instrucciones escritas por el programador en un lenguaje de programación, antes de ser
+                            traducidas a lenguaje máquina.</p>
+                    </div>
+                    <div class="concept">
+                        <h3>Depuración (debugging)</h3>
+                        <p>El proceso de <strong>encontrar y corregir errores</strong> (bugs) en el código para que el
+                            programa funcione correctamente.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CÓMO FUNCIONA -->
+        <section id="funciona">
+            <div class="wrap">
+                <h2 class="sec-title">¿Cómo <span>funciona</span>?</h2>
+                <p class="sec-sub">
+                    El flujo es simple: escribes código en un lenguaje legible, una herramienta lo traduce a binario y
+                    la máquina lo ejecuta.
+                </p>
+
+                <div class="how-grid">
+                    <div class="how-step">
+                        <div class="num">1</div>
+                        <h3>Escribes el código</h3>
+                        <p>Usas un lenguaje como Python, JavaScript o C. Escribes instrucciones con una sintaxis
+                            específica.</p>
+                    </div>
+                    <div class="how-step">
+                        <div class="num">2</div>
+                        <h3>Se traduce</h3>
+                        <p>Un <strong>compilador</strong> (para C, Java) o un <strong>intérprete</strong> (para Python)
+                            convierte tu código a lenguaje máquina.</p>
+                    </div>
+                    <div class="how-step">
+                        <div class="num">3</div>
+                        <h3>La máquina ejecuta</h3>
+                        <p>La CPU procesa las instrucciones binarias y el programa hace lo que pediste: mostrar algo,
+                            calcular o guardar datos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HISTORIA -->
+        <section id="historia" class="section-soft">
+            <div class="wrap">
+                <h2 class="sec-title">Línea de <span>tiempo</span></h2>
+                <p class="sec-sub">Los hitos que marcaron la evolución de la programación, desde 1843 hasta hoy.</p>
+
+                <div class="timeline">
+
+                    <div class="tl-item era-1">
+                        <div class="tl-year">1843</div>
+                        <div class="tl-title">Ada Lovelace y el primer algoritmo</div>
+                        <div class="tl-desc">Ada Lovelace escribe el <strong>primer programa publicado</strong>: un
+                            algoritmo para calcular números de Bernoulli en la Máquina Analítica de Charles Babbage. Es
+                            considerada la primera programadora de la historia.</div>
+                    </div>
+
+                    <div class="tl-item era-2">
+                        <div class="tl-year">Años 1940</div>
+                        <div class="tl-title">Lenguaje máquina y Plankalkül</div>
+                        <div class="tl-desc">Las primeras computadoras electrónicas se programan con <strong>binario
+                                puro</strong> (interruptores y tarjetas perforadas). Konrad Zuse crea Plankalkül,
+                            considerado el primer lenguaje de programación de alto nivel, aunque no se implementó en su
+                            época.</div>
+                    </div>
+
+                    <div class="tl-item era-2">
+                        <div class="tl-year">1947–1952</div>
+                        <div class="tl-title">Ensamblador (Assembly) y Autocode</div>
+                        <div class="tl-desc">Kathleen Booth diseña el <strong>primer lenguaje ensamblador</strong>
+                            (ARC), que usa mnemónicos como «ADD» y «MOV» en lugar de binario. En 1952, Autocode se
+                            convierte en uno de los primeros lenguajes compilados.</div>
+                    </div>
+
+                    <div class="tl-item era-3">
+                        <div class="tl-year">1957</div>
+                        <div class="tl-title">Nace FORTRAN</div>
+                        <div class="tl-desc">John Backus (IBM) crea <strong>FORTRAN</strong>, el primer lenguaje de alto
+                            nivel ampliamente usado. Demostró que los compiladores podían generar código tan eficiente
+                            como el ensamblador escrito a mano.</div>
+                    </div>
+
+                    <div class="tl-item era-3">
+                        <div class="tl-year">1972</div>
+                        <div class="tl-title">C: el lenguaje que cambió todo</div>
+                        <div class="tl-desc">Dennis Ritchie (Bell Labs) crea <strong>C</strong> para el sistema UNIX.
+                            Portable y eficiente, se convirtió en la base de C++, Java, JavaScript, Python y casi todos
+                            los lenguajes modernos.</div>
+                    </div>
+
+                    <div class="tl-item era-4">
+                        <div class="tl-year">1991</div>
+                        <div class="tl-title">Python y la legibilidad</div>
+                        <div class="tl-desc">Guido van Rossum lanza <strong>Python</strong>, con una sintaxis pensada
+                            para ser legible y cercana al inglés. Décadas después, se convertiría en el lenguaje
+                            dominante en IA y ciencia de datos.</div>
+                    </div>
+
+                    <div class="tl-item era-4">
+                        <div class="tl-year">1995</div>
+                        <div class="tl-title">JavaScript y la web</div>
+                        <div class="tl-desc">JavaScript nace para hacer páginas web interactivas. Hoy es el
+                            <strong>lenguaje más usado del mundo</strong>, según Stack Overflow 2026.</div>
+                    </div>
+
+                    <div class="tl-item era-4">
+                        <div class="tl-year">2010–2026</div>
+                        <div class="tl-title">Seguridad, nube e IA</div>
+                        <div class="tl-desc">Aparecen <strong>Rust</strong> (seguridad de memoria) y <strong>Go</strong>
+                            (concurrencia para la nube). TypeScript (2012) mejora JavaScript para proyectos grandes.
+                            Desde 2021, herramientas como <strong>GitHub Copilot y Cursor</strong> usan IA para
+                            escribir, refactorizar y probar código.</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- LENGUAJES -->
+        <section id="lenguajes">
+            <div class="wrap">
+                <h2 class="sec-title">Lenguajes <span>importantes</span></h2>
+                <p class="sec-sub">Los que marcaron la historia y los que dominan hoy.</p>
+
+                <div class="lang-grid">
+                    <div class="lang-card">
+                        <div class="lang-header">
+                            <div class="lang-icon icon-c">C</div>
+                            <div>
+                                <h3>C</h3>
+                                <div class="lang-year">1972 · Dennis Ritchie</div>
+                            </div>
+                        </div>
+                        <p>El lenguaje de sistemas por excelencia. Base de UNIX y antecesor de C++, Java, JavaScript y
+                            Python. Sigue siendo fundamental en sistemas operativos y software de alto rendimiento.</p>
+                    </div>
+
+                    <div class="lang-card">
+                        <div class="lang-header">
+                            <div class="lang-icon icon-cpp">C++</div>
+                            <div>
+                                <h3>C++</h3>
+                                <div class="lang-year">1985 · Bjarne Stroustrup</div>
+                            </div>
+                        </div>
+                        <p>Evolución de C con programación orientada a objetos y alto rendimiento. Es clave en
+                            <strong>motores de videojuegos (Unreal), navegadores web, sistemas gráficos y software
+                                crítico</strong>.</p>
+                    </div>
+
+                    <div class="lang-card">
+                        <div class="lang-header">
+                            <div class="lang-icon icon-py">Py</div>
+                            <div>
+                                <h3>Python</h3>
+                                <div class="lang-year">1991 · Guido van Rossum</div>
+                            </div>
+                        </div>
+                        <p>Sintaxis simple y legible. Hoy es el lenguaje líder en <strong>inteligencia artificial,
+                                aprendizaje automático (machine learning), análisis de datos y automatización</strong>.
+                            Ideal para principiantes.</p>
+                    </div>
+
+                    <div class="lang-card">
+                        <div class="lang-header">
+                            <div class="lang-icon icon-js">JS</div>
+                            <div>
+                                <h3>JavaScript</h3>
+                                <div class="lang-year">1995 · Brendan Eich</div>
+                            </div>
+                        </div>
+                        <p>El lenguaje de la web. Permite crear páginas interactivas y aplicaciones que corren en el
+                            navegador. En 2026 sigue siendo el <strong>más usado del mundo</strong> (62,0% según Stack
+                            Overflow).</p>
+                    </div>
+
+                    <div class="lang-card">
+                        <div class="lang-header">
+                            <div class="lang-icon icon-java">Jv</div>
+                            <div>
+                                <h3>Java</h3>
+                                <div class="lang-year">1995 · James Gosling</div>
+                            </div>
+                        </div>
+                        <p>«Escribe una vez, ejecuta en cualquier lugar». Dominante en <strong>aplicaciones
+                                empresariales, backend y Android</strong>. Su ecosistema es enorme y maduro.</p>
+                    </div>
+
+                    <div class="lang-card">
+                        <div class="lang-header">
+                            <div class="lang-icon icon-cs">C#</div>
+                            <div>
+                                <h3>C#</h3>
+                                <div class="lang-year">2000 · Anders Hejlsberg</div>
+                            </div>
+                        </div>
+                        <p>El lenguaje de Microsoft. Usado en <strong>aplicaciones Windows, servicios empresariales y
+                                videojuegos con Unity</strong>. Parte del ecosistema .NET.</p>
+                    </div>
+
+                    <div class="lang-card">
+                        <div class="lang-header">
+                            <div class="lang-icon icon-rust">Rs</div>
+                            <div>
+                                <h3>Rust</h3>
+                                <div class="lang-year">2010 · Graydon Hoare</div>
+                            </div>
+                        </div>
+                        <p>Diseñado para <strong>seguridad de memoria y rendimiento</strong>. Es uno de los lenguajes
+                            más admirados por los desarrolladores según encuestas recientes.</p>
+                    </div>
+                </div>
+
+                <div class="code-showcase" aria-label="Comparativa de sintaxis Hola mundo">
+                    <div class="code-head">
+                        <div class="code-head-title">Comparativa: <span>«Hola, mundo»</span> a través del tiempo</div>
+                        <div class="code-tabs" role="tablist" aria-label="Seleccionar lenguaje">
+                            <button type="button" class="code-tab active" role="tab" aria-selected="true"
+                                data-lang="c">C (1972)</button>
+                            <button type="button" class="code-tab" role="tab" aria-selected="false"
+                                data-lang="cpp">C++ (1985)</button>
+                            <button type="button" class="code-tab" role="tab" aria-selected="false"
+                                data-lang="py">Python (1991)</button>
+                            <button type="button" class="code-tab" role="tab" aria-selected="false"
+                                data-lang="js">JavaScript (1995)</button>
+                            <button type="button" class="code-tab" role="tab" aria-selected="false" data-lang="rs">Rust
+                                (2010)</button>
+                        </div>
+                    </div>
+                    <div class="code-panel" data-panel="c">
+                        <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf("Hola, mundo\n");
+    return 0;
+}</code></pre>
+                        <p class="code-caption">Control explícito de cabeceras, función principal y valor de retorno.
+                        </p>
+                    </div>
+                    <div class="code-panel" data-panel="cpp" hidden>
+                        <pre><code>#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; "Hola, mundo\n";
+    return 0;
+}</code></pre>
+                        <p class="code-caption">Combina la velocidad y control de C con flujos modernos y abstracción
+                            orientada a objetos.</p>
+                    </div>
+                    <div class="code-panel" data-panel="py" hidden>
+                        <pre><code>print("Hola, mundo")</code></pre>
+                        <p class="code-caption">Una sola línea clara y directa, muy cercana al lenguaje natural.</p>
+                    </div>
+                    <div class="code-panel" data-panel="js" hidden>
+                        <pre><code>console.log("Hola, mundo");</code></pre>
+                        <p class="code-caption">Sintaxis ágil que funciona directamente en cualquier navegador web o en
+                            Node.js.</p>
+                    </div>
+                    <div class="code-panel" data-panel="rs" hidden>
+                        <pre><code>fn main() {
+    println!("Hola, mundo");
+}</code></pre>
+                        <p class="code-caption">Sintaxis moderna con compilación segura y macro de impresión sin errores
+                            de memoria.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RANKING 2026 -->
+        <section id="ranking" class="section-soft">
+            <div class="wrap">
+                <h2 class="sec-title">Los más usados en <span>2026</span></h2>
+                <p class="sec-sub">
+                    Según la encuesta de Stack Overflow 2026 (porcentaje de desarrolladores que los usan).
+                    Nota: SQL y HTML/CSS no son lenguajes de programación tradicionales, pero aparecen en la encuesta.
+                </p>
+
+                <div class="ranking-list">
+                    <div class="rank-item">
+                        <div class="rank-num">01</div>
+                        <div class="rank-info">
+                            <h3>JavaScript</h3>
+                            <div class="use">Desarrollo web · Frontend y backend</div>
+                            <div class="rank-bar-track" aria-hidden="true">
+                                <div class="rank-bar-fill" style="width:62%"></div>
+                            </div>
+                        </div>
+                        <div class="rank-pct">62,0%</div>
+                    </div>
+                    <div class="rank-item">
+                        <div class="rank-num">02</div>
+                        <div class="rank-info">
+                            <h3>SQL</h3>
+                            <div class="use">Bases de datos · Consultas</div>
+                            <div class="rank-bar-track" aria-hidden="true">
+                                <div class="rank-bar-fill" style="width:58.4%"></div>
+                            </div>
+                        </div>
+                        <div class="rank-pct">58,4%</div>
+                    </div>
+                    <div class="rank-item">
+                        <div class="rank-num">03</div>
+                        <div class="rank-info">
+                            <h3>HTML/CSS</h3>
+                            <div class="use">Estructura y estilo web</div>
+                            <div class="rank-bar-track" aria-hidden="true">
+                                <div class="rank-bar-fill" style="width:58.2%"></div>
+                            </div>
+                        </div>
+                        <div class="rank-pct">58,2%</div>
+                    </div>
+                    <div class="rank-item">
+                        <div class="rank-num">04</div>
+                        <div class="rank-info">
+                            <h3>Python</h3>
+                            <div class="use">IA · Datos · Automatización · Web</div>
+                            <div class="rank-bar-track" aria-hidden="true">
+                                <div class="rank-bar-fill" style="width:58%"></div>
+                            </div>
+                        </div>
+                        <div class="rank-pct">58,0%</div>
+                    </div>
+                    <div class="rank-item">
+                        <div class="rank-num">05</div>
+                        <div class="rank-info">
+                            <h3>TypeScript</h3>
+                            <div class="use">JavaScript con tipos · Proyectos grandes</div>
+                            <div class="rank-bar-track" aria-hidden="true">
+                                <div class="rank-bar-fill" style="width:43.8%"></div>
+                            </div>
+                        </div>
+                        <div class="rank-pct">43,8%</div>
+                    </div>
+                    <div class="rank-item">
+                        <div class="rank-num">06</div>
+                        <div class="rank-info">
+                            <h3>Java</h3>
+                            <div class="use">Empresas · Android · Backend</div>
+                            <div class="rank-bar-track" aria-hidden="true">
+                                <div class="rank-bar-fill" style="width:27.6%"></div>
+                            </div>
+                        </div>
+                        <div class="rank-pct">27,6%</div>
+                    </div>
+                    <div class="rank-item">
+                        <div class="rank-num">07</div>
+                        <div class="rank-info">
+                            <h3>C#</h3>
+                            <div class="use">Windows · Unity · .NET</div>
+                            <div class="rank-bar-track" aria-hidden="true">
+                                <div class="rank-bar-fill" style="width:27.1%"></div>
+                            </div>
+                        </div>
+                        <div class="rank-pct">27,1%</div>
+                    </div>
+                    <div class="rank-item">
+                        <div class="rank-num">08</div>
+                        <div class="rank-info">
+                            <h3>C++</h3>
+                            <div class="use">Rendimiento · Videojuegos · Sistemas</div>
+                            <div class="rank-bar-track" aria-hidden="true">
+                                <div class="rank-bar-fill" style="width:24.3%"></div>
+                            </div>
+                        </div>
+                        <div class="rank-pct">24,3%</div>
+                    </div>
+                </div>
+
+                <p class="ranking-footnote">
+                    * Datos de Stack Overflow Developer Survey 2026. El ranking varía según la fuente: TIOBE y PYPL
+                    sitúan a Python en primer lugar;
+                    GitHub Octoverse sitúa a TypeScript primero por colaboradores.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <button type="button" class="to-top" id="btn-subir" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+    <footer>
+        <p class="sources">
+            Fuentes: CERN (CoDaS-HEP 2026), IEEE Computer Society, Stack Overflow Developer Survey 2026,
+            Microsoft Learn, Computer Hoy y Safeguard.sh.
+        </p>
+        <p class="footer-copy">La evolución de la programación · De Ada Lovelace a la IA. <span class="upd">2026</span>
+        </p>
+    </footer>
+
+    <script>
+        (function () {
+            const toTopBtn = document.getElementById('btn-subir');
+            const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+            const sections = navLinks
+                .map((link) => document.querySelector(link.getAttribute('href')))
+                .filter(Boolean);
+
+            function onScroll() {
+                toTopBtn.classList.toggle('visible', window.scrollY > 360);
+
+                const pos = window.scrollY + 140;
+                let currentId = '';
+                sections.forEach((sec) => {
+                    if (sec.offsetTop <= pos) currentId = sec.id;
+                });
+                navLinks.forEach((link) => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+                });
+            }
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            toTopBtn.addEventListener('click', () => {
+                const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+            });
+
+            const codeTabs = Array.from(document.querySelectorAll('.code-tab'));
+            const codePanels = Array.from(document.querySelectorAll('.code-panel'));
+
+            codeTabs.forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    const lang = tab.dataset.lang;
+                    codeTabs.forEach((t) => {
+                        const active = t === tab;
+                        t.classList.toggle('active', active);
+                        t.setAttribute('aria-selected', String(active));
+                    });
+                    codePanels.forEach((panel) => {
+                        panel.hidden = panel.dataset.panel !== lang;
+                    });
+                });
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
