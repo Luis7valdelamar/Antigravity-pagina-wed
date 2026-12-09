@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Mentalista · Serie de TV</title>
+    <style>
+        :root {
+            --bg: #0f1220;
+            --bg-soft: #181d30;
+            --card: #1e2440;
+            --line: #2e3655;
+            --text: #eef1f8;
+            --muted: #9aa3c0;
+            --accent: #e63946;
+            --accent-2: #f4a261;
+            --accent-3: #4cc9f0;
+            --radius: 16px;
+            --max: 1150px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--accent-2);
+            outline-offset: 2px;
+        }
+
+        /* NAV */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(15, 18, 32, .95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 22px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: -.3px
+        }
+
+        .brand span {
+            color: var(--accent)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            font-size: .82rem;
+            flex-wrap: wrap
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            transition: color .2s
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-2)
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 100px 22px 76px;
+            text-align: center;
+            background:
+                radial-gradient(700px 400px at 20% 20%, rgba(230, 57, 70, .22), transparent 60%),
+                radial-gradient(700px 400px at 80% 30%, rgba(76, 201, 240, .13), transparent 60%),
+                linear-gradient(160deg, #141830 0%, #0f1220 50%, #111428 100%);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('Imagnes/EL mentalista.jpg') center 20% / cover no-repeat;
+            opacity: .32;
+            pointer-events: none;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(15, 18, 32, .54) 0%, rgba(15, 18, 32, .76) 56%, rgba(15, 18, 32, .97) 100%),
+                radial-gradient(680px 320px at 50% 48%, rgba(15, 18, 32, .5), transparent 75%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .7rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--accent-2);
+            border: 1px solid rgba(244, 162, 97, .4);
+            border-radius: 999px;
+            padding: 6px 16px;
+            margin-bottom: 20px;
+            background: rgba(244, 162, 97, .1);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.6rem);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -.6px;
+            max-width: 900px;
+            margin: 0 auto 16px;
+        }
+
+        .hero h1 em {
+            color: var(--accent);
+            font-style: normal
+        }
+
+        .hero p.sub {
+            color: var(--muted);
+            max-width: 720px;
+            margin: 0 auto;
+            font-size: 1.05rem
+        }
+
+        section {
+            padding: 70px 22px
+        }
+
+        section[id] {
+            scroll-margin-top: 76px
+        }
+
+        .section-soft {
+            background: var(--bg-soft);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .wrap {
+            max-width: var(--max);
+            margin: 0 auto
+        }
+
+        .sec-title {
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 800;
+            letter-spacing: -.4px;
+            margin-bottom: 8px;
+        }
+
+        .sec-title span {
+            color: var(--accent)
+        }
+
+        .sec-sub {
+            color: var(--muted);
+            max-width: 780px;
+            margin-bottom: 32px;
+            font-size: .95rem
+        }
+
+        /* INFO RÁPIDA */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .info-item {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            transition: border-color .2s, transform .2s;
+        }
+
+        .info-item:hover {
+            border-color: rgba(244, 162, 97, .4);
+            transform: translateY(-2px);
+        }
+
+        .info-item .label {
+            font-size: .68rem;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .info-item .value {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--accent-2);
+        }
+
+        /* SINOPSIS */
+        .synopsis {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-top: 12px;
+        }
+
+        .synopsis p {
+            font-size: .95rem;
+            color: var(--muted);
+            line-height: 1.75
+        }
+
+        .synopsis p strong {
+            color: var(--text)
+        }
+
+        .synopsis p+p {
+            margin-top: 14px
+        }
+
+        .arcs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .arc-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 22px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .arc-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+
+        .arc-card.cbi::before {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2))
+        }
+
+        .arc-card.fbi::before {
+            background: linear-gradient(90deg, var(--accent-3), var(--accent-2))
+        }
+
+        .arc-badge {
+            display: inline-block;
+            font-size: .66rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .arc-card.cbi .arc-badge {
+            color: var(--accent);
+            background: rgba(230, 57, 70, .12);
+            border: 1px solid rgba(230, 57, 70, .3);
+        }
+
+        .arc-card.fbi .arc-badge {
+            color: var(--accent-3);
+            background: rgba(76, 201, 240, .12);
+            border: 1px solid rgba(76, 201, 240, .3);
+        }
+
+        .arc-card h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .arc-card p {
+            font-size: .84rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* REPARTO */
+        .cast-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--muted);
+            font-size: .78rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background .2s, color .2s, border-color .2s;
+        }
+
+        .filter-btn:hover {
+            color: var(--text);
+            border-color: rgba(230, 57, 70, .4)
+        }
+
+        .filter-btn.active {
+            background: rgba(230, 57, 70, .16);
+            border-color: var(--accent);
+            color: #ff7b86;
+        }
+
+        .cast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 20px;
+        }
+
+        .cast-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 24px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            transition: border-color .2s, transform .2s;
+        }
+
+        .cast-card[hidden] {
+            display: none
+        }
+
+        .cast-card:hover {
+            border-color: rgba(230, 57, 70, .4);
+            transform: translateY(-3px);
+        }
+
+        .cast-avatar {
+            position: relative;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 2px solid rgba(244, 162, 97, .35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.25rem;
+            color: #fff;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        }
+
+        .avatar-fallback {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            z-index: 1;
+        }
+
+        .cast-avatar img {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+        }
+
+        .cast-info {
+            min-width: 0;
+            flex: 1
+        }
+
+        .cast-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .cast-info h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 2px;
+        }
+
+        .spoiler-tag {
+            font-size: .63rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            padding: 2px 8px;
+            border-radius: 999px;
+            color: var(--accent);
+            background: rgba(230, 57, 70, .12);
+            border: 1px solid rgba(230, 57, 70, .3);
+        }
+
+        .cast-info .actor {
+            font-size: .76rem;
+            color: var(--accent-2);
+            font-family: monospace;
+            margin-bottom: 6px;
+        }
+
+        .cast-info .role-desc {
+            font-size: .83rem;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        .cast-info .role-desc strong {
+            color: var(--text)
+        }
+
+        /* BOTÓN SUBIR */
+        .to-top {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 40;
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid rgba(244, 162, 97, .38);
+            background: rgba(30, 36, 64, .92);
+            color: var(--accent-2);
+            font-size: 1.1rem;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity .2s, transform .2s, background .2s;
+            backdrop-filter: blur(8px);
+        }
+
+        .to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0)
+        }
+
+        .to-top:hover {
+            background: rgba(244, 162, 97, .16)
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 36px 22px;
+            text-align: center;
+            color: var(--muted);
+            font-size: .8rem;
+            border-top: 1px solid var(--line);
+        }
+
+        footer .upd {
+            color: var(--accent-2)
+        }
+
+        footer .sources {
+            max-width: 800px;
+            margin: 0 auto 12px;
+            font-size: .72rem;
+            line-height: 1.6
+        }
+
+        .footer-copy {
+            margin-top: 8px
+        }
+
+        @media(max-width:750px) {
+            section {
+                padding: 50px 18px
+            }
+
+            .hero {
+                padding: 76px 18px 54px
+            }
+
+            .arcs-grid {
+                grid-template-columns: 1fr
+            }
+
+            .cast-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center
+            }
+
+            .cast-head {
+                justify-content: center
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            * {
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="#inicio" class="brand">El <span>Mentalista</span></a>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="#info">Info</a>
+                <a href="#sinopsis">Sinopsis</a>
+                <a href="#reparto">Reparto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-bg" role="img" aria-label="Imagen promocional de El Mentalista con Patrick Jane de fondo">
+            </div>
+            <div class="hero-overlay" aria-hidden="true"></div>
+            <div class="hero-content">
+                <span class="hero-tag">CBS · 2008–2015</span>
+                <h1>El Mentalista:<br><em>el detective que lee mentes</em></h1>
+                <p class="sub">
+                    Patrick Jane no usa pistola ni placa. Usa su mente. Una serie sobre un ex falso psíquico
+                    que resuelve crímenes mientras persigue al asesino que destruyó su vida.
+                </p>
+            </div>
+        </section>
+
+        <!-- INFO RÁPIDA -->
+        <section id="info">
+            <div class="wrap">
+                <h2 class="sec-title">Datos <span>clave</span></h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="label">Temporadas</div>
+                        <div class="value">7</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Episodios</div>
+                        <div class="value">151</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Emisión</div>
+                        <div class="value">2008–2015</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Creador</div>
+                        <div class="value">Bruno Heller</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Cadena</div>
+                        <div class="value">CBS</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SINOPSIS -->
+        <section id="sinopsis" class="section-soft">
+            <div class="wrap">
+                <h2 class="sec-title">¿De qué <span>trata</span>?</h2>
+                <div class="synopsis">
+                    <p>
+                        <strong>Patrick Jane</strong> era un famoso «psíquico» de televisión. En realidad, no tenía
+                        poderes:
+                        solo una capacidad de observación extraordinaria y mucha labia. Pero un día, en un programa,
+                        se burló de un asesino en serie llamado <strong>Red John</strong>. Como venganza, Red John
+                        asesinó
+                        a la esposa y a la hija de Jane.
+                    </p>
+                    <p>
+                        Consumido por la culpa, Jane se une como <strong>consultor</strong> a la Unidad de Homicidios
+                        del
+                        Buró de Investigación de California (CBI), liderada por la agente <strong>Teresa
+                            Lisbon</strong>.
+                        Allí usa sus habilidades de observación, hipnosis y manipulación psicológica para resolver
+                        crímenes, mientras persigue obsesivamente a Red John.
+                    </p>
+                    <p>
+                        La serie combina el <strong>procedimental policial</strong> clásico (un caso por episodio) con
+                        un
+                        arco argumental de fondo: la cacería de Red John. A lo largo de 7 temporadas, Jane y Lisbon
+                        desarrollan una relación de confianza y complicidad que se convierte en el corazón emocional
+                        de la historia.
+                    </p>
+                </div>
+
+                <div class="arcs-grid" aria-label="Etapas principales de la serie">
+                    <article class="arc-card cbi">
+                        <span class="arc-badge">Temporadas 1–6</span>
+                        <h3>Etapa CBI y cacería de Red John</h3>
+                        <p>El equipo investiga homicidios en California mientras Jane descifra pistas hacia la identidad
+                            del asesino en serie, revelada en el episodio 6×08.</p>
+                    </article>
+                    <article class="arc-card fbi">
+                        <span class="arc-badge">Temporadas 6–7</span>
+                        <h3>Etapa FBI en Austin, Texas</h3>
+                        <p>Tras el cierre del CBI, Jane, Lisbon y Cho se integran a una nueva unidad del FBI, dando un
+                            giro fresco a los casos y al desenlace de la serie.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- REPARTO -->
+        <section id="reparto">
+            <div class="wrap">
+                <h2 class="sec-title">Reparto <span>principal</span></h2>
+                <p class="sec-sub">Los actores que dieron vida a los personajes más importantes de la serie.</p>
+
+                <div class="cast-controls">
+                    <div class="filter-pills" role="group" aria-label="Filtrar personajes">
+                        <button type="button" class="filter-btn active" data-role="all">Todos (6)</button>
+                        <button type="button" class="filter-btn" data-role="cbi">Equipo CBI (5)</button>
+                        <button type="button" class="filter-btn" data-role="antagonist">Antagonista (1)</button>
+                    </div>
+                </div>
+
+                <div class="cast-grid" id="lista-reparto">
+
+                    <!-- SIMON BAKER -->
+                    <article class="cast-card" data-role="cbi">
+                        <div class="cast-avatar">
+                            <span class="avatar-fallback" aria-hidden="true">SB</span>
+                            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Simon_Baker_2013_4.jpg?width=240"
+                                alt="Simon Baker (Patrick Jane)" loading="lazy" onerror="this.remove()">
+                        </div>
+                        <div class="cast-info">
+                            <h3>Patrick Jane</h3>
+                            <div class="actor">Simon Baker</div>
+                            <p class="role-desc">
+                                <strong>El mentalista.</strong> Ex falso psíquico, consultor del CBI. Irónico,
+                                encantador y
+                                profundamente herido. Resuelve casos leyendo el comportamiento humano más allá de las
+                                pruebas evidentes.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- ROBIN TUNNEY -->
+                    <article class="cast-card" data-role="cbi">
+                        <div class="cast-avatar">
+                            <span class="avatar-fallback" aria-hidden="true">RT</span>
+                            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/RobinTunneyHWOFFeb2013.jpg?width=240"
+                                alt="Robin Tunney (Teresa Lisbon)" loading="lazy" onerror="this.remove()">
+                        </div>
+                        <div class="cast-info">
+                            <h3>Teresa Lisbon</h3>
+                            <div class="actor">Robin Tunney</div>
+                            <p class="role-desc">
+                                <strong>La jefa.</strong> Agente del CBI, estricta con las reglas pero con un lado
+                                vulnerable.
+                                Es el ancla emocional de Jane y su principal aliada.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- TIM KANG -->
+                    <article class="cast-card" data-role="cbi">
+                        <div class="cast-avatar">
+                            <span class="avatar-fallback" aria-hidden="true">TK</span>
+                            <img src="https://static.wikia.nocookie.net/thementalist/images/e/e8/Tim_Kang.jpg"
+                                alt="Tim Kang (Kimball Cho)" loading="lazy" referrerpolicy="no-referrer"
+                                onerror="this.remove()">
+                        </div>
+                        <div class="cast-info">
+                            <h3>Kimball Cho</h3>
+                            <div class="actor">Tim Kang</div>
+                            <p class="role-desc">
+                                <strong>El pragmático.</strong> Agente del CBI, impasible y directo. Experto en
+                                interrogatorios
+                                gracias a su carácter frío y su capacidad de decir las cosas sin rodeos.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- OWAIN YEOMAN -->
+                    <article class="cast-card" data-role="cbi">
+                        <div class="cast-avatar">
+                            <span class="avatar-fallback" aria-hidden="true">OY</span>
+                            <img src="https://static.wikia.nocookie.net/thementalist/images/d/d0/OwainYeoman.jpg"
+                                data-fb="https://image.tmdb.org/t/p/w300/ubPMiDbNwgNhhAlDa4mIzuVZmXJ.jpg"
+                                alt="Owain Yeoman (Wayne Rigsby)" loading="lazy" referrerpolicy="no-referrer"
+                                onerror="if(this.dataset.fb){this.src=this.dataset.fb;delete this.dataset.fb;}else{this.remove();}">
+                        </div>
+                        <div class="cast-info">
+                            <h3>Wayne Rigsby</h3>
+                            <div class="actor">Owain Yeoman</div>
+                            <p class="role-desc">
+                                <strong>El corazón.</strong> Agente del CBI, grande y de buen corazón. Leal a Lisbon,
+                                pero siempre dispuesto a seguir los planes poco ortodoxos de Jane.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- AMANDA RIGHETTI -->
+                    <article class="cast-card" data-role="cbi">
+                        <div class="cast-avatar">
+                            <span class="avatar-fallback" aria-hidden="true">AR</span>
+                            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Amanda_Righetti_at_Camp_Conival_(cropped).jpg?width=240"
+                                alt="Amanda Righetti (Grace Van Pelt)" loading="lazy" onerror="this.remove()">
+                        </div>
+                        <div class="cast-info">
+                            <h3>Grace Van Pelt</h3>
+                            <div class="actor">Amanda Righetti</div>
+                            <p class="role-desc">
+                                <strong>La novata.</strong> Agente del CBI, experta en informática. Religiosa y creyente
+                                en lo paranormal, lo que genera constantes debates con el escéptico Jane.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- XANDER BERKELEY -->
+                    <article class="cast-card" data-role="antagonist">
+                        <div class="cast-avatar">
+                            <span class="avatar-fallback" aria-hidden="true">XB</span>
+                            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Xander_Berkeley_2016.jpg?width=240"
+                                alt="Xander Berkeley (Thomas McAllister / Red John)" loading="lazy"
+                                onerror="this.remove()">
+                        </div>
+                        <div class="cast-info">
+                            <div class="cast-head">
+                                <h3>Red John / Thomas McAllister</h3>
+                                <span class="spoiler-tag">Spoiler T6</span>
+                            </div>
+                            <div class="actor">Xander Berkeley</div>
+                            <p class="role-desc">
+                                <strong>El antagonista.</strong> El asesino en serie que destruyó la vida de Jane.
+                                Su identidad se revela en la sexta temporada. Frío, calculador y obsesivo.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <button type="button" class="to-top" id="btn-subir" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+    <!-- FOOTER -->
+    <footer>
+        <p class="sources">
+            Fuentes: Wikipedia (El Mentalista), El Norte, Screen Rant, C5N.
+            Datos verificados a diciembre de 2026.
+        </p>
+        <p class="footer-copy">El Mentalista · Serie de TV (2008–2015). <span class="upd">2026</span></p>
+    </footer>
+
+    <script>
+        (function () {
+            const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+            const castCards = Array.from(document.querySelectorAll('#lista-reparto .cast-card'));
+
+            filterButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const role = btn.dataset.role;
+                    filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+                    castCards.forEach((card) => {
+                        card.hidden = role !== 'all' && card.dataset.role !== role;
+                    });
+                });
+            });
+
+            const toTopBtn = document.getElementById('btn-subir');
+            const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+            const sections = navLinks
+                .map((link) => document.querySelector(link.getAttribute('href')))
+                .filter(Boolean);
+
+            function onScroll() {
+                toTopBtn.classList.toggle('visible', window.scrollY > 320);
+
+                const pos = window.scrollY + 140;
+                let currentId = '';
+                sections.forEach((sec) => {
+                    if (sec.offsetTop <= pos) currentId = sec.id;
+                });
+                navLinks.forEach((link) => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+                });
+            }
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            toTopBtn.addEventListener('click', () => {
+                const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+            });
+        })();
+    </script>
+
+</body>
+
+</html>

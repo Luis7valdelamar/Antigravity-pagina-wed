@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBA · 20 Leyendas de la Historia</title>
+    <style>
+        :root {
+            --bg: #0a0e1a;
+            --bg-soft: #11172a;
+            --card: #161e36;
+            --line: #26304d;
+            --text: #eef1f8;
+            --muted: #8f9bb8;
+            --accent: #00d4ff;
+            --accent-2: #a855f7;
+            --accent-3: #ffbe0b;
+            --nba-red: #c8102e;
+            --nba-blue: #1d428a;
+            --green: #00ffaa;
+            --radius: 16px;
+            --max: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* NAV */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(10, 14, 26, .95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 22px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: -.3px
+        }
+
+        .brand span {
+            color: var(--nba-red)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            font-size: .82rem;
+            flex-wrap: wrap
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            transition: color .2s
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent)
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 78px 22px 58px;
+            text-align: center;
+            background:
+                radial-gradient(620px 360px at 50% 42%, rgba(29, 66, 138, .22), transparent 68%),
+                radial-gradient(520px 300px at 52% 20%, rgba(200, 16, 46, .18), transparent 65%),
+                linear-gradient(180deg, #0a0e1a 0%, #0e1322 100%);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('Imagnes/NBA.jpg') center center / contain no-repeat;
+            opacity: .42;
+            -webkit-mask-image: radial-gradient(ellipse 36% 94% at 50% 50%, #000 45%, transparent 100%);
+            mask-image: radial-gradient(ellipse 36% 94% at 50% 50%, #000 45%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(10, 14, 26, .42) 0%, rgba(10, 14, 26, .66) 56%, rgba(10, 14, 26, .95) 100%),
+                radial-gradient(720px 380px at 50% 45%, transparent 10%, rgba(10, 14, 26, .75) 85%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .7rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--accent-3);
+            border: 1px solid rgba(255, 190, 11, .35);
+            border-radius: 999px;
+            padding: 6px 16px;
+            margin-bottom: 20px;
+            background: rgba(255, 190, 11, .06);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.6rem);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -.6px;
+            max-width: 900px;
+            margin: 0 auto 16px;
+        }
+
+        .hero h1 em {
+            background: linear-gradient(90deg, var(--nba-red), var(--accent-3), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-style: normal;
+        }
+
+        .hero p.sub {
+            color: var(--muted);
+            max-width: 720px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        .stats-grid {
+            max-width: 920px;
+            margin: 36px auto 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .stat-card {
+            background: rgba(22, 30, 54, .84);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px 12px;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--accent-3);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: .73rem;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        section {
+            padding: 70px 22px
+        }
+
+        section[id] {
+            scroll-margin-top: 76px
+        }
+
+        .wrap {
+            max-width: var(--max);
+            margin: 0 auto
+        }
+
+        .sec-title {
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 800;
+            letter-spacing: -.4px;
+            margin-bottom: 8px;
+        }
+
+        .sec-title span {
+            color: var(--nba-red)
+        }
+
+        .sec-sub {
+            color: var(--muted);
+            max-width: 780px;
+            margin-bottom: 28px;
+            font-size: .95rem
+        }
+
+        /* CONTROLES */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .controls-left {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            flex: 1 1 320px;
+        }
+
+        .search-input {
+            flex: 1 1 240px;
+            max-width: 340px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--text);
+            font-size: .86rem;
+            font-family: inherit;
+            transition: border-color .2s;
+        }
+
+        .search-input::placeholder {
+            color: var(--muted)
+        }
+
+        .search-input:focus {
+            border-color: var(--accent)
+        }
+
+        .sort-select {
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--text);
+            font-size: .82rem;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--muted);
+            font-size: .78rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background .2s, color .2s, border-color .2s;
+        }
+
+        .filter-btn:hover {
+            color: var(--text);
+            border-color: rgba(255, 190, 11, .4)
+        }
+
+        .filter-btn.active {
+            background: rgba(200, 16, 46, .18);
+            border-color: var(--nba-red);
+            color: #ff7b8e;
+        }
+
+        .results-count {
+            font-size: .78rem;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .results-count strong {
+            color: var(--text)
+        }
+
+        /* GRID JUGADORES */
+        .players {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+        }
+
+        .player-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform .25s, border-color .25s;
+        }
+
+        .player-card[hidden] {
+            display: none
+        }
+
+        .player-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(200, 16, 46, .45);
+        }
+
+        .player-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--nba-red), var(--nba-blue));
+        }
+
+        .player-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .player-avatar {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 2px solid rgba(255, 190, 11, .35);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.05rem;
+            color: #fff;
+            background: linear-gradient(135deg, var(--nba-red), var(--nba-blue));
+        }
+
+        .avatar-fallback {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            z-index: 1;
+        }
+
+        .player-avatar img {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+        }
+
+        .player-name-wrap {
+            min-width: 0;
+            flex: 1
+        }
+
+        .player-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .player-name {
+            font-size: 1.05rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .player-rank {
+            font-family: monospace;
+            font-size: .74rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid var(--line);
+            color: var(--muted);
+            flex-shrink: 0;
+        }
+
+        .player-team {
+            font-size: .73rem;
+            color: var(--muted);
+            font-family: monospace;
+            margin-top: 2px;
+        }
+
+        .status-active {
+            display: inline-block;
+            font-size: .63rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--green);
+            margin-top: 4px;
+        }
+
+        .player-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .player-stats .stat {
+            font-size: .72rem;
+            padding: 3px 10px;
+            border-radius: 6px;
+            background: var(--bg-soft);
+            border: 1px solid var(--line);
+            color: var(--muted);
+        }
+
+        .player-stats .stat strong {
+            color: var(--accent-3)
+        }
+
+        .player-records {
+            font-size: .83rem;
+            color: var(--muted);
+            line-height: 1.58;
+        }
+
+        .player-records strong {
+            color: var(--text)
+        }
+
+        .player-trophies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: auto;
+            padding-top: 14px;
+        }
+
+        .player-trophies span {
+            font-size: .66rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(255, 190, 11, .08);
+            border: 1px solid rgba(255, 190, 11, .22);
+            color: var(--accent-3);
+        }
+
+        .empty-state {
+            background: var(--card);
+            border: 1px dashed var(--line);
+            border-radius: var(--radius);
+            padding: 34px 22px;
+            text-align: center;
+            color: var(--muted);
+            margin-top: 12px;
+        }
+
+        .empty-state p {
+            margin-bottom: 14px;
+            font-size: .9rem
+        }
+
+        .reset-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 190, 11, .4);
+            background: rgba(255, 190, 11, .1);
+            color: var(--accent-3);
+            font-size: .8rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 190, 11, .18)
+        }
+
+        /* BOTÓN SUBIR */
+        .to-top {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 40;
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 190, 11, .38);
+            background: rgba(22, 30, 54, .92);
+            color: var(--accent-3);
+            font-size: 1.1rem;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity .2s, transform .2s, background .2s;
+            backdrop-filter: blur(8px);
+        }
+
+        .to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0)
+        }
+
+        .to-top:hover {
+            background: rgba(255, 190, 11, .16)
+        }
+
+        footer {
+            padding: 36px 22px;
+            text-align: center;
+            color: var(--muted);
+            font-size: .8rem;
+            border-top: 1px solid var(--line);
+        }
+
+        footer .upd {
+            color: var(--accent-3)
+        }
+
+        footer .sources {
+            max-width: 820px;
+            margin: 0 auto 12px;
+            font-size: .72rem;
+            line-height: 1.6
+        }
+
+        .footer-copy {
+            margin-top: 8px
+        }
+
+        @media(max-width:820px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:750px) {
+            section {
+                padding: 50px 18px
+            }
+
+            .hero {
+                padding: 76px 18px 54px
+            }
+
+            .player-card {
+                padding: 20px
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            * {
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="#inicio" class="brand">NBA<span>Leyendas</span></a>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="#jugadores">20 Jugadores</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-bg" role="img" aria-label="Fondo con silueta y logotipo de la NBA sobre duela"></div>
+            <div class="hero-overlay" aria-hidden="true"></div>
+            <div class="hero-content">
+                <span class="hero-tag">Historia de la NBA · Rankings 2026</span>
+                <h1>20 leyendas de la NBA:<br><em>récords, trofeos y legado</em></h1>
+                <p class="sub">
+                    Los jugadores que definieron el baloncesto profesional.
+                    Estadísticas verificadas, títulos y el impacto que dejaron en la liga.
+                </p>
+
+                <div class="stats-grid" aria-label="Cifras destacadas">
+                    <div class="stat-card">
+                        <span class="stat-value">20</span>
+                        <span class="stat-label">Leyendas inmortales</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">43,580+</span>
+                        <span class="stat-label">Récord de puntos (LeBron)</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">11</span>
+                        <span class="stat-label">Máximo de anillos (Russell)</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">100 pts</span>
+                        <span class="stat-label">Récord en un partido (Wilt)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="jugadores">
+            <div class="wrap">
+                <h2 class="sec-title">Los <span>20 inmortales</span></h2>
+                <p class="sec-sub">
+                    Ordenados según el ranking histórico de HoopsHype 2026 y estadísticas oficiales de la NBA.
+                    Cada tarjeta reúne sus récords principales, franquicias y trofeos.
+                </p>
+
+                <div class="controls">
+                    <div class="controls-left">
+                        <input type="search" id="buscar-jugador" class="search-input"
+                            placeholder="Buscar jugador, equipo o logro (ej. Lakers, triples)..."
+                            aria-label="Buscar jugador, equipo o logro">
+                        <select id="ordenar-jugadores" class="sort-select" aria-label="Ordenar jugadores">
+                            <option value="rank">Ordenar: Ranking (1–20)</option>
+                            <option value="rings">Ordenar: Más anillos</option>
+                            <option value="mvp">Ordenar: Más MVP</option>
+                        </select>
+                    </div>
+                    <div class="filter-pills" role="group" aria-label="Filtrar leyendas">
+                        <button type="button" class="filter-btn active" data-filter="all">Todos (20)</button>
+                        <button type="button" class="filter-btn" data-filter="rings4">4+ anillos</button>
+                        <button type="button" class="filter-btn" data-filter="mvp">Con MVP</button>
+                        <button type="button" class="filter-btn" data-filter="active">En activo (2026)</button>
+                    </div>
+                </div>
+
+                <div class="results-count" id="contador-jugadores" aria-live="polite">
+                    Mostrando <strong>20</strong> de 20 leyendas
+                </div>
+
+                <div class="players" id="lista-jugadores">
+
+                    <!-- 1. LEBRON JAMES -->
+                    <article class="player-card" data-rank="1" data-rings="4" data-mvp="4" data-active="true">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">LJ</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/LeBron_James_(51959977144)_(cropped2).jpg?width=240"
+                                    alt="Foto de LeBron James" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">LeBron James</h3>
+                                    <span class="player-rank">#01</span>
+                                </div>
+                                <div class="player-team">Lakers · Cavs · Heat</div>
+                                <span class="status-active">En activo · 2026</span>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>43,580+</strong> puntos</span>
+                            <span class="stat"><strong>4</strong> anillos</span>
+                            <span class="stat"><strong>4</strong> MVP</span>
+                        </div>
+                        <p class="player-records">
+                            Máximo anotador histórico de la NBA tanto en temporada regular (43,580+) como en el
+                            acumulado con playoffs.
+                            22 selecciones al All-Star. Récord histórico de minutos jugados y partidos de playoffs.
+                        </p>
+                        <div class="player-trophies">
+                            <span>4× Campeón</span>
+                            <span>4× MVP</span>
+                            <span>4× MVP Finales</span>
+                            <span>22× All-Star</span>
+                        </div>
+                    </article>
+
+                    <!-- 2. MICHAEL JORDAN -->
+                    <article class="player-card" data-rank="2" data-rings="6" data-mvp="5" data-active="false">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">MJ</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Jordan_in_2014.jpg?width=240"
+                                    alt="Foto de Michael Jordan" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Michael Jordan</h3>
+                                    <span class="player-rank">#02</span>
+                                </div>
+                                <div class="player-team">Chicago Bulls · Wizards</div>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>30.1</strong> PPG</span>
+                            <span class="stat"><strong>6</strong> anillos</span>
+                            <span class="stat"><strong>6</strong> MVP Finales</span>
+                        </div>
+                        <p class="player-records">
+                            Récord histórico de promedio anotador en carrera (30.1 PPG). Invicto 6-0 en Finales de la
+                            NBA.
+                            Primer jugador en lograr un triple-doble en un All-Star Game (1997).
+                        </p>
+                        <div class="player-trophies">
+                            <span>6× Campeón</span>
+                            <span>5× MVP</span>
+                            <span>6× MVP Finales</span>
+                            <span>14× All-Star</span>
+                            <span>DPOY 1988</span>
+                        </div>
+                    </article>
+
+                    <!-- 3. KAREEM ABDUL-JABBAR -->
+                    <article class="player-card" data-rank="3" data-rings="6" data-mvp="6" data-active="false">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">KA</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kareem_Abdul-Jabbar_May_2014.jpg?width=240"
+                                    alt="Foto de Kareem Abdul-Jabbar" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Kareem Abdul-Jabbar</h3>
+                                    <span class="player-rank">#03</span>
+                                </div>
+                                <div class="player-team">Lakers · Bucks</div>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>38,387</strong> puntos</span>
+                            <span class="stat"><strong>6</strong> anillos</span>
+                            <span class="stat"><strong>6</strong> MVP</span>
+                        </div>
+                        <p class="player-records">
+                            Máximo anotador histórico hasta 2023 (superado por LeBron James) y récord de más premios MVP
+                            (6).
+                            19 selecciones al All-Star. Maestro del legendario tiro «sky hook».
+                        </p>
+                        <div class="player-trophies">
+                            <span>6× Campeón</span>
+                            <span>6× MVP</span>
+                            <span>19× All-Star</span>
+                            <span>2× MVP Finales</span>
+                        </div>
+                    </article>
+
+                    <!-- 4. MAGIC JOHNSON -->
+                    <article class="player-card" data-rank="4" data-rings="5" data-mvp="3" data-active="false">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">MJ</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Magic_Johnson_at_SXSW_2022_(51958828669)_(cropped).jpg?width=240"
+                                    alt="Foto de Magic Johnson" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Magic Johnson</h3>
+                                    <span class="player-rank">#04</span>
+                                </div>
+                                <div class="player-team">Los Angeles Lakers</div>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>5</strong> anillos</span>
+                            <span class="stat"><strong>3</strong> MVP</span>
+                            <span class="stat"><strong>11.2</strong> APG</span>
+                        </div>
+                        <p class="player-records">
+                            Revolucionó la posición de base con su visión de juego y su estatura (2.06 m).
+                            Promedió 19.5 puntos, 11.2 asistencias y 7.2 rebotes en 13 temporadas.
+                        </p>
+                        <div class="player-trophies">
+                            <span>5× Campeón</span>
+                            <span>3× MVP</span>
+                            <span>3× MVP Finales</span>
+                            <span>12× All-Star</span>
+                        </div>
+                    </article>
+
+                    <!-- 5. BILL RUSSELL -->
+                    <article class="player-card" data-rank="5" data-rings="11" data-mvp="5" data-active="false">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">BR</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bill_Russell_in_the_Green_Room.jpg?width=240"
+                                    alt="Foto de Bill Russell" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Bill Russell</h3>
+                                    <span class="player-rank">#05</span>
+                                </div>
+                                <div class="player-team">Boston Celtics</div>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>11</strong> anillos</span>
+                            <span class="stat"><strong>5</strong> MVP</span>
+                            <span class="stat"><strong>12</strong> All-Star</span>
+                        </div>
+                        <p class="player-records">
+                            El jugador más laureado de la historia de la NBA: 11 campeonatos en 13 temporadas.
+                            Primer entrenador afroamericano en ganar un título en el deporte profesional de EE. UU.
+                        </p>
+                        <div class="player-trophies">
+                            <span>11× Campeón</span>
+                            <span>5× MVP</span>
+                            <span>12× All-Star</span>
+                            <span>Salón de la Fama 1975</span>
+                        </div>
+                    </article>
+
+                    <!-- 6. WILT CHAMBERLAIN -->
+                    <article class="player-card" data-rank="6" data-rings="2" data-mvp="4" data-active="false">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">WC</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wilt_Chamberlain3.jpg?width=240"
+                                    alt="Foto de Wilt Chamberlain" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Wilt Chamberlain</h3>
+                                    <span class="player-rank">#06</span>
+                                </div>
+                                <div class="player-team">Lakers · 76ers · Warriors</div>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>100</strong> pts (récord)</span>
+                            <span class="stat"><strong>2</strong> anillos</span>
+                            <span class="stat"><strong>4</strong> MVP</span>
+                        </div>
+                        <p class="player-records">
+                            Único jugador en anotar 100 puntos en un partido oficial.
+                            Promedió 30.1 PPG y 22.9 RPG en su carrera, estableciendo récords estadísticos sin
+                            precedentes en los años 60.
+                        </p>
+                        <div class="player-trophies">
+                            <span>2× Campeón</span>
+                            <span>4× MVP</span>
+                            <span>13× All-Star</span>
+                            <span>MVP Finales 1972</span>
+                        </div>
+                    </article>
+
+                    <!-- 7. LARRY BIRD -->
+                    <article class="player-card" data-rank="7" data-rings="3" data-mvp="3" data-active="false">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">LB</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Larrybird.jpg?width=240"
+                                    alt="Foto de Larry Bird" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Larry Bird</h3>
+                                    <span class="player-rank">#07</span>
+                                </div>
+                                <div class="player-team">Boston Celtics</div>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>3</strong> anillos</span>
+                            <span class="stat"><strong>3</strong> MVP</span>
+                            <span class="stat"><strong>24.3</strong> PPG</span>
+                        </div>
+                        <p class="player-records">
+                            Ícono de los Celtics y rival histórico de Magic Johnson.
+                            Ganó los tres primeros concursos de triples de la NBA y promedió 10.0 rebotes y 6.3
+                            asistencias.
+                        </p>
+                        <div class="player-trophies">
+                            <span>3× Campeón</span>
+                            <span>3× MVP</span>
+                            <span>2× MVP Finales</span>
+                            <span>12× All-Star</span>
+                        </div>
+                    </article>
+
+                    <!-- 8. KOBE BRYANT -->
+                    <article class="player-card" data-rank="8" data-rings="5" data-mvp="1" data-active="false">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">KB</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kobe_Bryant_8.jpg?width=240"
+                                    alt="Foto de Kobe Bryant" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Kobe Bryant</h3>
+                                    <span class="player-rank">#08</span>
+                                </div>
+                                <div class="player-team">Los Angeles Lakers</div>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>5</strong> anillos</span>
+                            <span class="stat"><strong>1</strong> MVP</span>
+                            <span class="stat"><strong>81</strong> pts (récord personal)</span>
+                        </div>
+                        <p class="player-records">
+                            Tercer máximo anotador histórico en el momento de su retiro (33,643 puntos).
+                            18 selecciones al All-Star, 5 campeonatos con los Lakers y 81 puntos en un partido (2006).
+                        </p>
+                        <div class="player-trophies">
+                            <span>5× Campeón</span>
+                            <span>1× MVP</span>
+                            <span>2× MVP Finales</span>
+                            <span>18× All-Star</span>
+                        </div>
+                    </article>
+
+                    <!-- 9. SHAQUILLE O'NEAL -->
+                    <article class="player-card" data-rank="9" data-rings="4" data-mvp="1" data-active="false">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">SO</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shaquille_O%27Neal1.jpg?width=240"
+                                    alt="Foto de Shaquille O'Neal" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Shaquille O'Neal</h3>
+                                    <span class="player-rank">#09</span>
+                                </div>
+                                <div class="player-team">Lakers · Heat · Magic</div>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>4</strong> anillos</span>
+                            <span class="stat"><strong>1</strong> MVP</span>
+                            <span class="stat"><strong>28,596</strong> puntos</span>
+                        </div>
+                        <p class="player-records">
+                            El pívot más dominante físicamente de la historia (2.16 m, 147 kg).
+                            5.º máximo anotador de la NBA al retirarse y tricampeón consecutivo con los Lakers
+                            (2000–2002).
+                        </p>
+                        <div class="player-trophies">
+                            <span>4× Campeón</span>
+                            <span>1× MVP</span>
+                            <span>3× MVP Finales</span>
+                            <span>15× All-Star</span>
+                        </div>
+                    </article>
+
+                    <!-- 10. TIM DUNCAN -->
+                    <article class="player-card" data-rank="10" data-rings="5" data-mvp="2" data-active="false">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">TD</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tim_Duncan.jpg?width=240"
+                                    alt="Foto de Tim Duncan" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Tim Duncan</h3>
+                                    <span class="player-rank">#10</span>
+                                </div>
+                                <div class="player-team">San Antonio Spurs</div>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>5</strong> anillos</span>
+                            <span class="stat"><strong>2</strong> MVP</span>
+                            <span class="stat"><strong>15</strong> All-Star</span>
+                        </div>
+                        <p class="player-records">
+                            Conocido como «The Big Fundamental». Sumó 5 campeonatos con los Spurs en 19 temporadas,
+                            3 MVP de Finales y 15 selecciones All-Defensive. Referente absoluto entre los ala-pívots.
+                        </p>
+                        <div class="player-trophies">
+                            <span>5× Campeón</span>
+                            <span>2× MVP</span>
+                            <span>3× MVP Finales</span>
+                            <span>15× All-Star</span>
+                        </div>
+                    </article>
+
+                    <!-- 11. STEPHEN CURRY -->
+                    <article class="player-card" data-rank="11" data-rings="4" data-mvp="2" data-active="true">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">SC</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Stephen_Curry,_Olympic_Games_2024_(cropped).jpg?width=240"
+                                    alt="Foto de Stephen Curry" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Stephen Curry</h3>
+                                    <span class="player-rank">#11</span>
+                                </div>
+                                <div class="player-team">Golden State Warriors</div>
+                                <span class="status-active">En activo · 2026</span>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>4</strong> anillos</span>
+                            <span class="stat"><strong>2</strong> MVP</span>
+                            <span class="stat"><strong>4,300+</strong> triples</span>
+                        </div>
+                        <p class="player-records">
+                            El mejor tirador en la historia de la NBA y líder absoluto en triples anotados (más de 4,300
+                            en temporada regular).
+                            Revolucionó el baloncesto moderno con 4 títulos junto a los Warriors.
+                        </p>
+                        <div class="player-trophies">
+                            <span>4× Campeón</span>
+                            <span>2× MVP</span>
+                            <span>1× MVP Finales</span>
+                            <span>12× All-Star</span>
+                        </div>
+                    </article>
+
+                    <!-- 12. KEVIN DURANT -->
+                    <article class="player-card" data-rank="12" data-rings="2" data-mvp="1" data-active="true">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">KD</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kevin_Durant,_Paris_2024_(cropped).jpg?width=240"
+                                    alt="Foto de Kevin Durant" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Kevin Durant</h3>
+                                    <span class="player-rank">#12</span>
+                                </div>
+                                <div class="player-team">Thunder · Warriors · Nets · Suns · Rockets</div>
+                                <span class="status-active">En activo · 2026</span>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>2</strong> anillos</span>
+                            <span class="stat"><strong>1</strong> MVP</span>
+                            <span class="stat"><strong>4</strong> títulos anotación</span>
+                        </div>
+                        <p class="player-records">
+                            Uno de los anotadores más letales de la historia, con más de 30,000 puntos en la NBA.
+                            Logró 2 MVP de Finales con los Warriors (2017 y 2018) y suma 16 selecciones al All-Star.
+                        </p>
+                        <div class="player-trophies">
+                            <span>2× Campeón</span>
+                            <span>1× MVP</span>
+                            <span>2× MVP Finales</span>
+                            <span>16× All-Star</span>
+                        </div>
+                    </article>
+
+                    <!-- 13. HAKEEM OLAJUWON -->
+                    <article class="player-card" data-rank="13" data-rings="2" data-mvp="1" data-active="false">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">HO</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nigerian_President_Buhari_Stands_With_Secretary_Kerry,_U.S._Delegation_After_They_Attended_His_Inauguration_Ceremony_(cropped).jpg?width=240"
+                                    alt="Foto de Hakeem Olajuwon" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Hakeem Olajuwon</h3>
+                                    <span class="player-rank">#13</span>
+                                </div>
+                                <div class="player-team">Houston Rockets · Raptors</div>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>2</strong> anillos</span>
+                            <span class="stat"><strong>1</strong> MVP</span>
+                            <span class="stat"><strong>3,830</strong> tapones</span>
+                        </div>
+                        <p class="player-records">
+                            El mejor pívot defensivo de su era y líder histórico de la NBA en tapones (3,830).
+                            Ganó 2 campeonatos con los Rockets (1994 y 1995) con el icónico movimiento «Dream Shake».
+                        </p>
+                        <div class="player-trophies">
+                            <span>2× Campeón</span>
+                            <span>1× MVP</span>
+                            <span>2× MVP Finales</span>
+                            <span>2× DPOY</span>
+                        </div>
+                    </article>
+
+                    <!-- 14. KEVIN GARNETT -->
+                    <article class="player-card" data-rank="14" data-rings="1" data-mvp="1" data-active="false">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">KG</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kevin_Garnett_2008-01-13.jpg?width=240"
+                                    alt="Foto de Kevin Garnett" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Kevin Garnett</h3>
+                                    <span class="player-rank">#14</span>
+                                </div>
+                                <div class="player-team">Timberwolves · Celtics · Nets</div>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>1</strong> anillo</span>
+                            <span class="stat"><strong>1</strong> MVP</span>
+                            <span class="stat"><strong>1</strong> DPOY</span>
+                        </div>
+                        <p class="player-records">
+                            Uno de los ala-pívots más versátiles e intensos de la historia.
+                            Fue MVP en 2004, campeón y Defensor del Año con los Celtics en 2008, y 15 veces All-Star.
+                        </p>
+                        <div class="player-trophies">
+                            <span>1× Campeón</span>
+                            <span>1× MVP</span>
+                            <span>1× DPOY</span>
+                            <span>15× All-Star</span>
+                        </div>
+                    </article>
+
+                    <!-- 15. DIRK NOWITZKI -->
+                    <article class="player-card" data-rank="15" data-rings="1" data-mvp="1" data-active="false">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">DN</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dirk_Nowitzki_2.jpg?width=240"
+                                    alt="Foto de Dirk Nowitzki" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Dirk Nowitzki</h3>
+                                    <span class="player-rank">#15</span>
+                                </div>
+                                <div class="player-team">Dallas Mavericks</div>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>1</strong> anillo</span>
+                            <span class="stat"><strong>1</strong> MVP</span>
+                            <span class="stat"><strong>31,560</strong> puntos</span>
+                        </div>
+                        <p class="player-records">
+                            Leyenda europea que disputó 21 temporadas en Dallas.
+                            Conquistó el anillo y el MVP de Finales en 2011, sumó 14 All-Star y está en el top 10
+                            histórico en puntos.
+                        </p>
+                        <div class="player-trophies">
+                            <span>1× Campeón</span>
+                            <span>1× MVP</span>
+                            <span>1× MVP Finales</span>
+                            <span>14× All-Star</span>
+                            <span>Salón de la Fama 2023</span>
+                        </div>
+                    </article>
+
+                    <!-- 16. GIANNIS ANTETOKOUNMPO -->
+                    <article class="player-card" data-rank="16" data-rings="1" data-mvp="2" data-active="true">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">GA</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Giannis_Antetokounmpo_(51915153421)_(cropped).jpg?width=240"
+                                    alt="Foto de Giannis Antetokounmpo" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Giannis Antetokounmpo</h3>
+                                    <span class="player-rank">#16</span>
+                                </div>
+                                <div class="player-team">Milwaukee Bucks · Miami Heat</div>
+                                <span class="status-active">En activo · 2026</span>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>1</strong> anillo</span>
+                            <span class="stat"><strong>2</strong> MVP</span>
+                            <span class="stat"><strong>1</strong> DPOY</span>
+                        </div>
+                        <p class="player-records">
+                            Apodado «Greek Freak». Ganó 2 MVP consecutivos (2019 y 2020) y guió a los Bucks al título y
+                            MVP de Finales en 2021.
+                            Acumula 10 selecciones al All-Star.
+                        </p>
+                        <div class="player-trophies">
+                            <span>1× Campeón</span>
+                            <span>2× MVP</span>
+                            <span>1× MVP Finales</span>
+                            <span>1× DPOY</span>
+                            <span>10× All-Star</span>
+                        </div>
+                    </article>
+
+                    <!-- 17. ALLEN IVERSON -->
+                    <article class="player-card" data-rank="17" data-rings="0" data-mvp="1" data-active="false">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">AI</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Allen_Iverson_08_B.jpg?width=240"
+                                    alt="Foto de Allen Iverson" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Allen Iverson</h3>
+                                    <span class="player-rank">#17</span>
+                                </div>
+                                <div class="player-team">Philadelphia 76ers · Nuggets</div>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>1</strong> MVP</span>
+                            <span class="stat"><strong>4</strong> títulos anotación</span>
+                            <span class="stat"><strong>11</strong> All-Star</span>
+                        </div>
+                        <p class="player-records">
+                            El jugador de menor estatura en ganar un MVP de la NBA (1.83 m, 2001).
+                            Conquistó 4 títulos de máximo anotador y dejó una huella imborrable en la cultura de la
+                            liga.
+                        </p>
+                        <div class="player-trophies">
+                            <span>1× MVP</span>
+                            <span>4× Máximo anotador</span>
+                            <span>11× All-Star</span>
+                            <span>Salón de la Fama 2016</span>
+                        </div>
+                    </article>
+
+                    <!-- 18. DWYANE WADE -->
+                    <article class="player-card" data-rank="18" data-rings="3" data-mvp="0" data-active="false">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">DW</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dwyane_Wade_e1.jpg?width=240"
+                                    alt="Foto de Dwyane Wade" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Dwyane Wade</h3>
+                                    <span class="player-rank">#18</span>
+                                </div>
+                                <div class="player-team">Miami Heat · Bulls · Cavs</div>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>3</strong> anillos</span>
+                            <span class="stat"><strong>1</strong> MVP Finales</span>
+                            <span class="stat"><strong>13</strong> All-Star</span>
+                        </div>
+                        <p class="player-records">
+                            El mayor referente histórico del Miami Heat.
+                            Ganó 3 campeonatos (2006, 2012 y 2013), fue MVP de las Finales en 2006 y destacó como uno de
+                            los escoltas más completos de su era.
+                        </p>
+                        <div class="player-trophies">
+                            <span>3× Campeón</span>
+                            <span>1× MVP Finales</span>
+                            <span>13× All-Star</span>
+                            <span>Salón de la Fama 2023</span>
+                        </div>
+                    </article>
+
+                    <!-- 19. CHARLES BARKLEY -->
+                    <article class="player-card" data-rank="19" data-rings="0" data-mvp="1" data-active="false">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">CB</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Charles_Barkley_in_2026.jpg?width=240"
+                                    alt="Foto de Charles Barkley" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Charles Barkley</h3>
+                                    <span class="player-rank">#19</span>
+                                </div>
+                                <div class="player-team">76ers · Suns · Rockets</div>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>1</strong> MVP</span>
+                            <span class="stat"><strong>11</strong> All-Star</span>
+                            <span class="stat"><strong>23,757</strong> puntos</span>
+                        </div>
+                        <p class="player-records">
+                            Uno de los ala-pívots más dominantes y reboteadores de la historia pese a su estatura (1.98
+                            m).
+                            MVP en 1993, 11 veces All-Star y figura del mítico Dream Team de 1992.
+                        </p>
+                        <div class="player-trophies">
+                            <span>1× MVP</span>
+                            <span>11× All-Star</span>
+                            <span>Oro Olímpico 1992</span>
+                            <span>Salón de la Fama 2006</span>
+                        </div>
+                    </article>
+
+                    <!-- 20. KAWHI LEONARD -->
+                    <article class="player-card" data-rank="20" data-rings="2" data-mvp="0" data-active="true">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">KL</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kawhi_Leonard_(7440607)_(cropped).jpg?width=240"
+                                    alt="Foto de Kawhi Leonard" loading="lazy" onerror="this.remove()">
+                            </div>
+                            <div class="player-name-wrap">
+                                <div class="player-top-row">
+                                    <h3 class="player-name">Kawhi Leonard</h3>
+                                    <span class="player-rank">#20</span>
+                                </div>
+                                <div class="player-team">Spurs · Raptors · Clippers</div>
+                                <span class="status-active">En activo · 2026</span>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <span class="stat"><strong>2</strong> anillos</span>
+                            <span class="stat"><strong>2</strong> MVP Finales</span>
+                            <span class="stat"><strong>2</strong> DPOY</span>
+                        </div>
+                        <p class="player-records">
+                            Uno de los jugadores bidireccionales más determinantes de su generación.
+                            Ganó 2 campeonatos y 2 MVP de Finales (2014 con San Antonio y 2019 con Toronto), además de 2
+                            premios al Defensor del Año y 7 selecciones al All-Star.
+                        </p>
+                        <div class="player-trophies">
+                            <span>2× Campeón</span>
+                            <span>2× MVP Finales</span>
+                            <span>2× DPOY</span>
+                            <span>7× All-Star</span>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="empty-state" id="sin-jugadores" hidden>
+                    <p>No se encontraron leyendas con ese criterio de búsqueda o filtro.</p>
+                    <button type="button" class="reset-btn" id="limpiar-filtros">Mostrar las 20 leyendas</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <button type="button" class="to-top" id="btn-subir" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+    <footer>
+        <p class="sources">
+            Fuentes: NBA.com Stats, Basketball-Reference, HoopsHype Historical Ranking 2026 y Naismith Memorial
+            Basketball Hall of Fame.
+        </p>
+        <p class="footer-copy">NBA · 20 Leyendas de la Historia. <span class="upd">2026</span></p>
+    </footer>
+
+    <script>
+        (function () {
+            const grid = document.getElementById('lista-jugadores');
+            const cards = Array.from(grid.querySelectorAll('.player-card'));
+            const searchInput = document.getElementById('buscar-jugador');
+            const sortSelect = document.getElementById('ordenar-jugadores');
+            const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+            const counter = document.getElementById('contador-jugadores');
+            const emptyState = document.getElementById('sin-jugadores');
+            const resetBtn = document.getElementById('limpiar-filtros');
+
+            const toTopBtn = document.getElementById('btn-subir');
+            const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+            const sections = navLinks
+                .map((link) => document.querySelector(link.getAttribute('href')))
+                .filter(Boolean);
+
+            let activeFilter = 'all';
+
+            function normalize(str) {
+                return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            }
+
+            function updateList() {
+                const q = normalize(searchInput.value.trim());
+                const sortBy = sortSelect.value;
+
+                const sorted = [...cards].sort((a, b) => {
+                    if (sortBy === 'rings') {
+                        return Number(b.dataset.rings) - Number(a.dataset.rings) || Number(a.dataset.rank) - Number(b.dataset.rank);
+                    }
+                    if (sortBy === 'mvp') {
+                        return Number(b.dataset.mvp) - Number(a.dataset.mvp) || Number(b.dataset.rings) - Number(a.dataset.rings) || Number(a.dataset.rank) - Number(b.dataset.rank);
+                    }
+                    return Number(a.dataset.rank) - Number(b.dataset.rank);
+                });
+
+                let visible = 0;
+                sorted.forEach((card) => {
+                    grid.appendChild(card);
+
+                    let matchesFilter = true;
+                    if (activeFilter === 'rings4') matchesFilter = Number(card.dataset.rings) >= 4;
+                    else if (activeFilter === 'mvp') matchesFilter = Number(card.dataset.mvp) >= 1;
+                    else if (activeFilter === 'active') matchesFilter = card.dataset.active === 'true';
+
+                    const matchesQuery = !q || normalize(card.textContent || '').includes(q);
+                    const show = matchesFilter && matchesQuery;
+                    card.hidden = !show;
+                    if (show) visible += 1;
+                });
+
+                counter.innerHTML = `Mostrando <strong>${visible}</strong> de ${cards.length} leyendas`;
+                emptyState.hidden = visible > 0;
+            }
+
+            searchInput.addEventListener('input', updateList);
+            sortSelect.addEventListener('change', updateList);
+
+            filterButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    activeFilter = btn.dataset.filter;
+                    filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+                    updateList();
+                });
+            });
+
+            resetBtn.addEventListener('click', () => {
+                activeFilter = 'all';
+                searchInput.value = '';
+                sortSelect.value = 'rank';
+                filterButtons.forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
+                updateList();
+            });
+
+            function onScroll() {
+                toTopBtn.classList.toggle('visible', window.scrollY > 360);
+
+                const pos = window.scrollY + 140;
+                let currentId = '';
+                sections.forEach((sec) => {
+                    if (sec.offsetTop <= pos) currentId = sec.id;
+                });
+                navLinks.forEach((link) => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+                });
+            }
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            toTopBtn.addEventListener('click', () => {
+                const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
