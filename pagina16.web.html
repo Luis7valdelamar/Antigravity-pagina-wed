@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real Madrid CF · Historia, Leyendas y Palmarés</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f5f5;
+      --card: #ffffff;
+      --line: #e0e0e0;
+      --text: #1a1a1a;
+      --muted: #5c5c5c;
+      --gold: #c9a227;
+      --gold-dark: #967206;
+      --blue: #00529f;
+      --radius: 16px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    img {
+      max-width: 100%;
+      display: block
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* NAV */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, .95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: -.3px;
+      color: var(--blue)
+    }
+
+    .brand span {
+      color: var(--gold-dark)
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: .82rem;
+      flex-wrap: wrap
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: color .2s
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--blue);
+      font-weight: 600
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 96px 22px 72px;
+      text-align: center;
+      background:
+        radial-gradient(800px 400px at 50% 0%, rgba(201, 162, 39, .18), transparent 60%),
+        radial-gradient(600px 300px at 80% 30%, rgba(0, 82, 159, .24), transparent 55%),
+        linear-gradient(180deg, #0c1724 0%, #142336 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('Imagnes/Real madrid.jpg') center 46% / cover no-repeat;
+      opacity: .48;
+      pointer-events: none;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(12, 23, 36, .56) 0%, rgba(12, 23, 36, .74) 58%, rgba(12, 23, 36, .9) 100%),
+        radial-gradient(680px 300px at 50% 42%, rgba(12, 23, 36, .35), transparent 72%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .7rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #f4d26b;
+      border: 1px solid rgba(244, 210, 107, .42);
+      border-radius: 999px;
+      padding: 6px 16px;
+      margin-bottom: 20px;
+      background: rgba(12, 23, 36, .55);
+      backdrop-filter: blur(4px);
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -.6px;
+      max-width: 900px;
+      margin: 0 auto 16px;
+      color: #ffffff;
+    }
+
+    .hero h1 em {
+      color: #e8bf3d;
+      font-style: normal
+    }
+
+    .hero p.sub {
+      color: #dce4f0;
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 1.05rem
+    }
+
+    .stats-grid {
+      max-width: 860px;
+      margin: 34px auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, .92);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .03);
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: .74rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    section {
+      padding: 70px 22px
+    }
+
+    section[id] {
+      scroll-margin-top: 76px
+    }
+
+    .section-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto
+    }
+
+    .sec-title {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -.4px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .sec-title span {
+      color: var(--gold-dark)
+    }
+
+    .sec-sub {
+      color: var(--muted);
+      max-width: 780px;
+      margin-bottom: 32px;
+      font-size: .95rem
+    }
+
+    /* HISTORIA */
+    .history-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      margin-top: 10px;
+    }
+
+    .history-text p {
+      font-size: .93rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .history-text p strong {
+      color: var(--text)
+    }
+
+    .history-facts {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fact-item {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .fact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(201, 162, 39, .14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: .82rem;
+      color: var(--gold-dark);
+      border: 1px solid rgba(201, 162, 39, .3);
+      flex-shrink: 0;
+    }
+
+    .fact-info h3 {
+      font-size: .92rem;
+      font-weight: 800;
+      margin-bottom: 1px;
+      color: var(--text)
+    }
+
+    .fact-info p {
+      font-size: .78rem;
+      color: var(--muted)
+    }
+
+    /* CONTROLES PLANTILLA */
+    .squad-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      max-width: 340px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      font-size: .86rem;
+      font-family: inherit;
+      transition: border-color .2s;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted)
+    }
+
+    .search-input:focus {
+      border-color: var(--blue)
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+
+    .filter-btn:hover {
+      color: var(--blue);
+      border-color: rgba(0, 82, 159, .4)
+    }
+
+    .filter-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    .results-count {
+      font-size: .78rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .results-count strong {
+      color: var(--text)
+    }
+
+    /* PLANTILLA */
+    .squad-section {
+      margin-bottom: 38px
+    }
+
+    .squad-section[hidden] {
+      display: none
+    }
+
+    .squad-section h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .squad-section h3 .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%
+    }
+
+    .dot-titular {
+      background: var(--blue)
+    }
+
+    .dot-suplente {
+      background: var(--gold)
+    }
+
+    .squad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .player-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+
+    .player-card[hidden] {
+      display: none
+    }
+
+    .player-card:hover {
+      border-color: rgba(0, 82, 159, .4);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 82, 159, .07);
+    }
+
+    .player-card.suplente {
+      background: #fcfcfc
+    }
+
+    .player-avatar {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      background: linear-gradient(135deg, var(--blue), #003366);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: #fff;
+      overflow: hidden;
+      border: 2px solid var(--line);
+    }
+
+    .player-card.suplente .player-avatar {
+      background: linear-gradient(135deg, var(--gold), #a8841f);
+    }
+
+    .avatar-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      z-index: 1;
+    }
+
+    .player-avatar img,
+    .legend-avatar img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .player-card h4 {
+      font-size: .95rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+      color: var(--text)
+    }
+
+    .player-card .pos {
+      font-size: .72rem;
+      color: var(--muted);
+      font-family: monospace
+    }
+
+    .player-card .num {
+      font-size: .72rem;
+      color: var(--blue);
+      margin-top: 4px;
+      font-weight: 800
+    }
+
+    .empty-state {
+      background: var(--card);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      padding: 30px 20px;
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .empty-state p {
+      margin-bottom: 12px;
+      font-size: .9rem
+    }
+
+    .reset-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--blue);
+      background: rgba(0, 82, 159, .08);
+      color: var(--blue);
+      font-size: .8rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: rgba(0, 82, 159, .14)
+    }
+
+    .squad-note {
+      font-size: .74rem;
+      color: var(--muted);
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+
+    /* LEYENDAS */
+    .legends-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+      margin-top: 10px;
+    }
+
+    .legend-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s, border-color .25s;
+    }
+
+    .legend-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201, 162, 39, .5);
+    }
+
+    .legend-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--blue));
+    }
+
+    .legend-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px
+    }
+
+    .legend-avatar {
+      position: relative;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--line);
+      background: linear-gradient(135deg, var(--gold), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .legend-name h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text)
+    }
+
+    .legend-name .era {
+      font-size: .74rem;
+      color: var(--gold-dark);
+      font-family: monospace;
+      font-weight: 700
+    }
+
+    .legend-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px
+    }
+
+    .legend-stats .stat {
+      font-size: .72rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .legend-stats .stat strong {
+      color: var(--gold-dark)
+    }
+
+    .legend-desc {
+      font-size: .85rem;
+      color: var(--muted);
+      line-height: 1.6
+    }
+
+    .legend-desc strong {
+      color: var(--text)
+    }
+
+    /* TROFEOS */
+    .trophies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .trophy-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .trophy-item::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), #a8841f);
+    }
+
+    .trophy-count {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--gold-dark);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .trophy-label {
+      font-size: .84rem;
+      color: var(--text);
+      font-weight: 700
+    }
+
+    .trophy-note {
+      font-size: .7rem;
+      color: var(--muted);
+      margin-top: 2px
+    }
+
+    /* BOTÓN SUBIR */
+    .to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 40;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 82, 159, .35);
+      background: rgba(255, 255, 255, .95);
+      color: var(--blue);
+      font-size: 1.1rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .1);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .2s, transform .2s, background .2s;
+    }
+
+    .to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0)
+    }
+
+    .to-top:hover {
+      background: #eef4fb
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 36px 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .8rem;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    footer .upd {
+      color: var(--gold-dark);
+      font-weight: 700
+    }
+
+    footer .sources {
+      max-width: 800px;
+      margin: 0 auto 12px;
+      font-size: .72rem;
+      line-height: 1.6
+    }
+
+    .footer-copy {
+      margin-top: 8px
+    }
+
+    @media(max-width:820px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:750px) {
+      .history-grid {
+        grid-template-columns: 1fr
+      }
+
+      section {
+        padding: 50px 18px
+      }
+
+      .hero {
+        padding: 76px 18px 54px
+      }
+
+      .squad-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      * {
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#inicio" class="brand">Real <span>Madrid</span></a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#historia">Historia</a>
+        <a href="#plantilla">Plantilla</a>
+        <a href="#leyendas">Leyendas</a>
+        <a href="#trofeos">Trofeos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-bg" role="img" aria-label="Escudo y trofeos del Real Madrid CF de fondo"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <span class="hero-tag">Fundado en 1902 · Mejor Club del Siglo XX</span>
+        <h1>Real Madrid:<br><em>la leyenda del fútbol mundial</em></h1>
+        <p class="sub">
+          Más de un siglo de historia, 15 Copas de Europa y una plantilla llena de estrellas.
+          El club más laureado del fútbol europeo.
+        </p>
+
+        <div class="stats-grid" aria-label="Cifras destacadas del club">
+          <div class="stat-card">
+            <span class="stat-value">1902</span>
+            <span class="stat-label">Año de fundación</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">15</span>
+            <span class="stat-label">Copas de Europa</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">36</span>
+            <span class="stat-label">Ligas de España</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">101</span>
+            <span class="stat-label">Títulos oficiales</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORIA -->
+    <section id="historia">
+      <div class="wrap">
+        <h2 class="sec-title">Una <span>historia</span> de leyenda</h2>
+        <p class="sec-sub">Del Madrid Football Club de 1902 al club más exitoso del planeta.</p>
+
+        <div class="history-grid">
+          <div class="history-text">
+            <p>El <strong>6 de marzo de 1902</strong>, Juan Padrós constituyó oficialmente el <strong>Madrid Football
+                Club</strong>, aunque la semilla la había plantado Julián Palacios dos años antes. Desde sus primeros
+              años, el club mostró una vocación ganadora: conquistó cuatro de las seis primeras ediciones de la Copa de
+              España.</p>
+            <p>La verdadera transformación llegó con <strong>Santiago Bernabéu</strong>, quien construyó un club a la
+              altura de las grandes potencias europeas. Bajo su presidencia, el Madrid encadenó <strong>las cinco
+                primeras Copas de Europa de forma consecutiva (1956–1960)</strong>, con leyendas como Di Stéfano, Puskás
+              y Gento.</p>
+            <p>En el siglo XXI, el club ha vivido otra era dorada: <strong>6 Copas de Europa en los últimos 15
+                años</strong> y un palmarés que no tiene rival. La FIFA lo eligió como el <strong>Mejor Club del Siglo
+                XX</strong>.</p>
+          </div>
+          <div class="history-facts">
+            <div class="fact-item">
+              <div class="fact-icon">1902</div>
+              <div class="fact-info">
+                <h3>Fundación oficial</h3>
+                <p>6 de marzo, por Juan Padrós</p>
+              </div>
+            </div>
+            <div class="fact-item">
+              <div class="fact-icon">15</div>
+              <div class="fact-info">
+                <h3>Copas de Europa</h3>
+                <p>Récord absoluto del fútbol europeo</p>
+              </div>
+            </div>
+            <div class="fact-item">
+              <div class="fact-icon">36</div>
+              <div class="fact-info">
+                <h3>Ligas</h3>
+                <p>El club con más títulos de LaLiga</p>
+              </div>
+            </div>
+            <div class="fact-item">
+              <div class="fact-icon">FIFA</div>
+              <div class="fact-info">
+                <h3>Mejor Club del Siglo XX</h3>
+                <p>Reconocimiento oficial de la FIFA</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANTILLA -->
+    <section id="plantilla" class="section-soft">
+      <div class="wrap">
+        <h2 class="sec-title">Plantilla <span>2025/26</span></h2>
+        <p class="sec-sub">Organizada en titulares y suplentes según las alineaciones de la temporada.</p>
+
+        <div class="squad-controls">
+          <input type="search" id="buscar-plantilla" class="search-input"
+            placeholder="Buscar jugador, posición o dorsal (ej. #10, Portero)..."
+            aria-label="Buscar jugador en la plantilla">
+          <div class="filter-pills" role="group" aria-label="Filtrar plantilla">
+            <button type="button" class="filter-btn active" data-filter="all">Todos (25)</button>
+            <button type="button" class="filter-btn" data-filter="titular">Titulares (11)</button>
+            <button type="button" class="filter-btn" data-filter="suplente">Suplentes (14)</button>
+            <button type="button" class="filter-btn" data-filter="portero">Porteros</button>
+            <button type="button" class="filter-btn" data-filter="defensa">Defensas</button>
+            <button type="button" class="filter-btn" data-filter="medio">Centrocampistas</button>
+            <button type="button" class="filter-btn" data-filter="delantero">Delanteros</button>
+          </div>
+        </div>
+
+        <div class="results-count" id="contador-plantilla" aria-live="polite">
+          Mostrando <strong>25</strong> de 25 jugadores
+        </div>
+
+        <!-- TITULARES -->
+        <div class="squad-section" id="grupo-titulares">
+          <h3><span class="dot dot-titular"></span>Titulares habituales</h3>
+          <div class="squad-grid">
+
+            <article class="player-card" data-status="titular" data-role="portero">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">TC</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Thibaut_Courtois_Belgium_v_USA_6_July_2026-076_(cropped).jpg?width=240"
+                  alt="Thibaut Courtois" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Thibaut Courtois</h4>
+              <div class="pos">Portero</div>
+              <div class="num">#1</div>
+            </article>
+
+            <article class="player-card" data-status="titular" data-role="defensa">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">TA</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Trent_Alexander-Arnold_2018_(cropped).jpg?width=240"
+                  alt="Trent Alexander-Arnold" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Trent Alexander-Arnold</h4>
+              <div class="pos">Lateral derecho</div>
+              <div class="num">#12</div>
+            </article>
+
+            <article class="player-card" data-status="titular" data-role="defensa">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">RA</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Raul-Asencio-Real-Madrid-2025.jpg?width=240"
+                  alt="Raúl Asencio" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Raúl Asencio</h4>
+              <div class="pos">Defensa central</div>
+              <div class="num">#17</div>
+            </article>
+
+            <article class="player-card" data-status="titular" data-role="defensa">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">DH</span>
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dean_Huijsen_2024.jpg?width=240"
+                  alt="Dean Huijsen" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Dean Huijsen</h4>
+              <div class="pos">Defensa central</div>
+              <div class="num">#24</div>
+            </article>
+
+            <article class="player-card" data-status="titular" data-role="defensa">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">AC</span>
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/%C3%81lvaroCarreras.jpg?width=240"
+                  alt="Álvaro Carreras" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Álvaro Carreras</h4>
+              <div class="pos">Lateral izquierdo</div>
+              <div class="num">#18</div>
+            </article>
+
+            <article class="player-card" data-status="titular" data-role="medio">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">FV</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Federico_Valverde_2021_(cropped).jpg?width=240"
+                  alt="Federico Valverde" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Federico Valverde</h4>
+              <div class="pos">Mediocentro</div>
+              <div class="num">#8</div>
+            </article>
+
+            <article class="player-card" data-status="titular" data-role="medio">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">AT</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Aurelien_Tchouameni_France_v_Senegal_16_June_2026-447_(cropped).jpg?width=240"
+                  alt="Aurélien Tchouaméni" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Aurélien Tchouaméni</h4>
+              <div class="pos">Mediocentro defensivo</div>
+              <div class="num">#14</div>
+            </article>
+
+            <article class="player-card" data-status="titular" data-role="medio">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">AG</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Arda_G%C3%BCler_2025_(cropped).jpg?width=240"
+                  alt="Arda Güler" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Arda Güler</h4>
+              <div class="pos">Mediocentro ofensivo</div>
+              <div class="num">#15</div>
+            </article>
+
+            <article class="player-card" data-status="titular" data-role="medio">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">JB</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Jude_Bellingham_England_v_Panama_27_June_26-160_(cropped).jpg?width=240"
+                  alt="Jude Bellingham" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Jude Bellingham</h4>
+              <div class="pos">Mediocentro ofensivo</div>
+              <div class="num">#5</div>
+            </article>
+
+            <article class="player-card" data-status="titular" data-role="delantero">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">VJ</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_(cropped).jpg?width=240"
+                  alt="Vinicius Jr." loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Vinicius Jr.</h4>
+              <div class="pos">Extremo izquierdo</div>
+              <div class="num">#7</div>
+            </article>
+
+            <article class="player-card" data-status="titular" data-role="delantero">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">KM</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Kylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg?width=240"
+                  alt="Kylian Mbappé" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Kylian Mbappé</h4>
+              <div class="pos">Delantero centro</div>
+              <div class="num">#10</div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- SUPLENTES -->
+        <div class="squad-section" id="grupo-suplentes">
+          <h3><span class="dot dot-suplente"></span>Suplentes y rotación</h3>
+          <div class="squad-grid">
+
+            <article class="player-card suplente" data-status="suplente" data-role="portero">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">AL</span>
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Andriy_Lunin.jpg?width=240"
+                  alt="Andriy Lunin" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Andriy Lunin</h4>
+              <div class="pos">Portero</div>
+              <div class="num">#13</div>
+            </article>
+
+            <article class="player-card suplente" data-status="suplente" data-role="defensa">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">DC</span>
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Daniel_Carvajal_2015.jpg?width=240"
+                  alt="Dani Carvajal" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Dani Carvajal</h4>
+              <div class="pos">Lateral derecho</div>
+              <div class="num">#2</div>
+            </article>
+
+            <article class="player-card suplente" data-status="suplente" data-role="defensa">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">EM</span>
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Eder_Militao_2021.jpg?width=240"
+                  alt="Éder Militão" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Éder Militão</h4>
+              <div class="pos">Defensa central</div>
+              <div class="num">#3</div>
+            </article>
+
+            <article class="player-card suplente" data-status="suplente" data-role="defensa">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">DA</span>
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/David_Alaba_2013.JPG?width=240"
+                  alt="David Alaba" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>David Alaba</h4>
+              <div class="pos">Defensa central</div>
+              <div class="num">#4</div>
+            </article>
+
+            <article class="player-card suplente" data-status="suplente" data-role="defensa">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">AR</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Antonio_Rudiger_Ecuador_v_Germany_25_June_2026-055_(cropped).jpg?width=240"
+                  alt="Antonio Rüdiger" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Antonio Rüdiger</h4>
+              <div class="pos">Defensa central</div>
+              <div class="num">#22</div>
+            </article>
+
+            <article class="player-card suplente" data-status="suplente" data-role="defensa">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">FG</span>
+              </div>
+              <h4>Fran García</h4>
+              <div class="pos">Lateral izquierdo</div>
+              <div class="num">#20</div>
+            </article>
+
+            <article class="player-card suplente" data-status="suplente" data-role="defensa">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">FM</span>
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ferland_Mendy,_June_2019.jpg?width=240"
+                  alt="Ferland Mendy" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Ferland Mendy</h4>
+              <div class="pos">Lateral izquierdo</div>
+              <div class="num">#23</div>
+            </article>
+
+            <article class="player-card suplente" data-status="suplente" data-role="medio">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">EC</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Ofrenda_de_la_Liga_y_la_Champions-13-L.Mill%C3%A1n_(52109790215)_(cropped).jpg?width=240"
+                  alt="Eduardo Camavinga" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Eduardo Camavinga</h4>
+              <div class="pos">Mediocentro</div>
+              <div class="num">#6</div>
+            </article>
+
+            <article class="player-card suplente" data-status="suplente" data-role="medio">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">DC</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Dani_Ceballos,_Real_Madrid,_2022.jpg?width=240"
+                  alt="Dani Ceballos" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Dani Ceballos</h4>
+              <div class="pos">Mediocentro</div>
+              <div class="num">#19</div>
+            </article>
+
+            <article class="player-card suplente" data-status="suplente" data-role="delantero">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">BD</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Brahim_Diaz_Morocco_v_Norway_7_June_2026-36.jpg?width=240"
+                  alt="Brahim Díaz" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Brahim Díaz</h4>
+              <div class="pos">Extremo derecho</div>
+              <div class="num">#21</div>
+            </article>
+
+            <article class="player-card suplente" data-status="suplente" data-role="delantero">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">FM</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Franco_Mastantuono_in_2025_(cropped).jpg?width=240"
+                  alt="Franco Mastantuono" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Franco Mastantuono</h4>
+              <div class="pos">Extremo derecho</div>
+              <div class="num">#30</div>
+            </article>
+
+            <article class="player-card suplente" data-status="suplente" data-role="delantero">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">RO</span>
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rodrygo_2023_(cropped).jpg?width=240"
+                  alt="Rodrygo" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Rodrygo</h4>
+              <div class="pos">Extremo derecho</div>
+              <div class="num">#11</div>
+            </article>
+
+            <article class="player-card suplente" data-status="suplente" data-role="delantero">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">GG</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Gonzalo_Garc%C3%ADa_17102026_(2).jpg?width=240"
+                  alt="Gonzalo García" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Gonzalo García</h4>
+              <div class="pos">Delantero centro</div>
+              <div class="num">#16</div>
+            </article>
+
+            <article class="player-card suplente" data-status="suplente" data-role="delantero">
+              <div class="player-avatar">
+                <span class="avatar-fallback" aria-hidden="true">EN</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Endrick_sele%C3%A7%C3%A3o_vs_inglaterra.jpg?width=240"
+                  alt="Endrick" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <h4>Endrick</h4>
+              <div class="pos">Delantero centro</div>
+              <div class="num">#9</div>
+            </article>
+
+          </div>
+        </div>
+
+        <div class="empty-state" id="sin-jugadores" hidden>
+          <p>No se encontraron jugadores que coincidan con ese filtro o búsqueda.</p>
+          <button type="button" class="reset-btn" id="limpiar-filtros">Mostrar los 25 jugadores</button>
+        </div>
+
+        <p class="squad-note">
+          * Alineaciones basadas en las fichas oficiales de LaLiga 2025/26 de la RFEF y convocatorias del Real Madrid.
+          Las alineaciones varían según el partido. Las imágenes proceden de Wikimedia Commons; si alguna no carga,
+          se muestra la inicial del jugador como respaldo.
+        </p>
+      </div>
+    </section>
+
+    <!-- LEYENDAS -->
+    <section id="leyendas">
+      <div class="wrap">
+        <h2 class="sec-title">5 <span>leyendas</span> del Real Madrid</h2>
+        <p class="sec-sub">Los jugadores que marcaron una era y construyeron la historia del club.</p>
+
+        <div class="legends-grid">
+
+          <article class="legend-card">
+            <div class="legend-header">
+              <div class="legend-avatar">
+                <span class="avatar-fallback" aria-hidden="true">AD</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Alfredo_Di_St%C3%A9fano_1962.jpg?width=240"
+                  alt="Alfredo Di Stéfano" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <div class="legend-name">
+                <h3>Alfredo Di Stéfano</h3>
+                <div class="era">1953–1964 · Delantero</div>
+              </div>
+            </div>
+            <div class="legend-stats">
+              <span class="stat"><strong>308</strong> goles</span>
+              <span class="stat"><strong>5</strong> Copas de Europa</span>
+              <span class="stat"><strong>2</strong> Balones de Oro</span>
+            </div>
+            <p class="legend-desc">
+              <strong>El hombre que cambió la historia del club.</strong> Fue el alma del Real Madrid de las cinco
+              primeras
+              Copas de Europa. Primer madridista en ganar el Balón de Oro (1957 y 1959).
+            </p>
+          </article>
+
+          <article class="legend-card">
+            <div class="legend-header">
+              <div class="legend-avatar">
+                <span class="avatar-fallback" aria-hidden="true">RG</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/25th_Laureus_World_Sports_Awards_-_Ra%C3%BAl_-_240422_132916-2_(cropped).jpg?width=240"
+                  alt="Raúl González" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <div class="legend-name">
+                <h3>Raúl González</h3>
+                <div class="era">1994–2010 · Delantero</div>
+              </div>
+            </div>
+            <div class="legend-stats">
+              <span class="stat"><strong>323</strong> goles</span>
+              <span class="stat"><strong>3</strong> Champions</span>
+              <span class="stat"><strong>741</strong> partidos</span>
+            </div>
+            <p class="legend-desc">
+              <strong>El capitán eterno.</strong> Máximo goleador histórico del club hasta la llegada de Cristiano,
+              y el jugador con más partidos disputados (741).
+            </p>
+          </article>
+
+          <article class="legend-card">
+            <div class="legend-header">
+              <div class="legend-avatar">
+                <span class="avatar-fallback" aria-hidden="true">CR</span>
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg?width=240"
+                  alt="Cristiano Ronaldo" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <div class="legend-name">
+                <h3>Cristiano Ronaldo</h3>
+                <div class="era">2009–2018 · Delantero</div>
+              </div>
+            </div>
+            <div class="legend-stats">
+              <span class="stat"><strong>450</strong> goles</span>
+              <span class="stat"><strong>4</strong> Champions</span>
+              <span class="stat"><strong>4</strong> Balones de Oro</span>
+            </div>
+            <p class="legend-desc">
+              <strong>El máximo goleador de la historia.</strong> Superó a Raúl y a Di Stéfano hasta alcanzar 450 goles
+              oficiales como madridista, etapa en la que ganó 4 de sus 5 Balones de Oro.
+            </p>
+          </article>
+
+          <article class="legend-card">
+            <div class="legend-header">
+              <div class="legend-avatar">
+                <span class="avatar-fallback" aria-hidden="true">PG</span>
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gento_(cropped).jpg?width=240"
+                  alt="Paco Gento" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <div class="legend-name">
+                <h3>Paco Gento</h3>
+                <div class="era">1953–1971 · Extremo</div>
+              </div>
+            </div>
+            <div class="legend-stats">
+              <span class="stat"><strong>6</strong> Copas de Europa</span>
+              <span class="stat"><strong>12</strong> Ligas</span>
+              <span class="stat"><strong>600</strong> partidos</span>
+            </div>
+            <p class="legend-desc">
+              <strong>El único con 6 Copas de Europa.</strong> El extremo izquierdo más laureado de la historia
+              del club: ganó 6 Copas de Europa y 12 Ligas, un récord histórico.
+            </p>
+          </article>
+
+          <article class="legend-card">
+            <div class="legend-header">
+              <div class="legend-avatar">
+                <span class="avatar-fallback" aria-hidden="true">IC</span>
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Iker_Casillas.jpg?width=240"
+                  alt="Iker Casillas" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+              </div>
+              <div class="legend-name">
+                <h3>Iker Casillas</h3>
+                <div class="era">1999–2015 · Portero</div>
+              </div>
+            </div>
+            <div class="legend-stats">
+              <span class="stat"><strong>725</strong> partidos</span>
+              <span class="stat"><strong>3</strong> Champions</span>
+              <span class="stat"><strong>5</strong> Ligas</span>
+            </div>
+            <p class="legend-desc">
+              <strong>El portero de las paradas imposibles.</strong> Segundo jugador con más partidos en la historia
+              del club (725). Fue capitán del Madrid y de la España campeona del mundo en 2010.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TROFEOS -->
+    <section id="trofeos" class="section-soft">
+      <div class="wrap">
+        <h2 class="sec-title">Palmarés <span>histórico</span></h2>
+        <p class="sec-sub">Los títulos que convierten al Real Madrid en el club más laureado del fútbol europeo.</p>
+
+        <div class="trophies-grid">
+          <div class="trophy-item">
+            <div class="trophy-count">15</div>
+            <div class="trophy-label">Copas de Europa</div>
+            <div class="trophy-note">Récord absoluto</div>
+          </div>
+          <div class="trophy-item">
+            <div class="trophy-count">36</div>
+            <div class="trophy-label">Ligas</div>
+            <div class="trophy-note">LaLiga EA Sports</div>
+          </div>
+          <div class="trophy-item">
+            <div class="trophy-count">20</div>
+            <div class="trophy-label">Copas del Rey</div>
+            <div class="trophy-note">Torneo nacional</div>
+          </div>
+          <div class="trophy-item">
+            <div class="trophy-count">13</div>
+            <div class="trophy-label">Supercopas de España</div>
+            <div class="trophy-note">Título nacional</div>
+          </div>
+          <div class="trophy-item">
+            <div class="trophy-count">9</div>
+            <div class="trophy-label">Mundiales de Clubes</div>
+            <div class="trophy-note">Incluye Intercontinentales</div>
+          </div>
+          <div class="trophy-item">
+            <div class="trophy-count">6</div>
+            <div class="trophy-label">Supercopas de Europa</div>
+            <div class="trophy-note">Título continental</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="to-top" id="btn-subir" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+  <footer>
+    <p class="sources">
+      Fuentes: Real Madrid CF (web oficial), RFEF (fichas de partidos 2025/26), Transfermarkt y Wikimedia Commons.
+      Datos verificados a diciembre de 2026.
+    </p>
+    <p class="footer-copy">Real Madrid CF · Historia, leyendas y palmarés. <span class="upd">2026</span></p>
+  </footer>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('buscar-plantilla');
+      const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+      const playerCards = Array.from(document.querySelectorAll('#plantilla .player-card'));
+      const titularesGroup = document.getElementById('grupo-titulares');
+      const suplentesGroup = document.getElementById('grupo-suplentes');
+      const counter = document.getElementById('contador-plantilla');
+      const emptyState = document.getElementById('sin-jugadores');
+      const resetBtn = document.getElementById('limpiar-filtros');
+
+      const toTopBtn = document.getElementById('btn-subir');
+      const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+      const sections = navLinks
+        .map((link) => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+      let activeFilter = 'all';
+
+      function normalize(str) {
+        return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function applyFilters() {
+        const q = normalize(searchInput.value.trim());
+        let visibleTotal = 0;
+        let visibleTitulares = 0;
+        let visibleSuplentes = 0;
+
+        playerCards.forEach((card) => {
+          const status = card.dataset.status;
+          const role = card.dataset.role;
+
+          let matchesFilter = true;
+          if (activeFilter === 'titular' || activeFilter === 'suplente') {
+            matchesFilter = status === activeFilter;
+          } else if (activeFilter !== 'all') {
+            matchesFilter = role === activeFilter;
+          }
+
+          const matchesQuery = !q || normalize(card.textContent || '').includes(q);
+          const show = matchesFilter && matchesQuery;
+          card.hidden = !show;
+
+          if (show) {
+            visibleTotal += 1;
+            if (status === 'titular') visibleTitulares += 1;
+            else visibleSuplentes += 1;
+          }
+        });
+
+        titularesGroup.hidden = visibleTitulares === 0;
+        suplentesGroup.hidden = visibleSuplentes === 0;
+        counter.innerHTML = `Mostrando <strong>${visibleTotal}</strong> de ${playerCards.length} jugadores`;
+        emptyState.hidden = visibleTotal > 0;
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+          applyFilters();
+        });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        activeFilter = 'all';
+        searchInput.value = '';
+        filterButtons.forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
+        applyFilters();
+      });
+
+      function onScroll() {
+        toTopBtn.classList.toggle('visible', window.scrollY > 360);
+
+        const pos = window.scrollY + 140;
+        let currentId = '';
+        sections.forEach((sec) => {
+          if (sec.offsetTop <= pos) currentId = sec.id;
+        });
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      toTopBtn.addEventListener('click', () => {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      });
+    })();
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manchester United · Historia, Leyendas y Palmarés</title>
+    <style>
+        :root {
+            --bg: #0d0b14;
+            --bg-soft: #141020;
+            --card: #1c1628;
+            --card-hover: #241c33;
+            --line: #3a2a4a;
+            --text: #f5f0f8;
+            --muted: #b8a8c8;
+            --gold: #fbe122;
+            --gold-soft: #ffd966;
+            --red: #da291c;
+            --red-dark: #8b1109;
+            --red-soft: #ff4757;
+            --radius: 18px;
+            --max: 1180px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        /* FONDO DECORATIVO GLOBAL */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(ellipse 800px 600px at 15% 10%, rgba(218, 41, 28, .12), transparent 60%),
+                radial-gradient(ellipse 700px 500px at 85% 20%, rgba(251, 225, 34, .05), transparent 55%),
+                radial-gradient(ellipse 600px 500px at 50% 80%, rgba(120, 50, 180, .08), transparent 60%);
+            pointer-events: none;
+        }
+
+        /* NAV */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(13, 11, 20, .92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 22px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-weight: 900;
+            font-size: 1.05rem;
+            letter-spacing: -.3px;
+            color: var(--gold)
+        }
+
+        .brand span {
+            color: var(--text)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            font-size: .82rem;
+            flex-wrap: wrap
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            transition: color .2s
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold-soft)
+        }
+
+        /* HERO CON IMAGEN DE FONDO */
+        .hero {
+            position: relative;
+            padding: 106px 22px 76px;
+            text-align: center;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse 900px 500px at 50% 0%, rgba(218, 41, 28, .25), transparent 60%),
+                linear-gradient(180deg, #160d14 0%, #0d0b14 100%);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('Imagnes/Manchester United.jpg') center center / cover no-repeat;
+            opacity: .44;
+            pointer-events: none;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(13, 11, 20, .56) 0%, rgba(13, 11, 20, .78) 56%, rgba(13, 11, 20, .97) 100%),
+                radial-gradient(ellipse 760px 360px at 50% 34%, rgba(218, 41, 28, .22), transparent 72%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .7rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid rgba(251, 225, 34, .35);
+            border-radius: 999px;
+            padding: 6px 16px;
+            margin-bottom: 20px;
+            background: rgba(251, 225, 34, .08);
+            backdrop-filter: blur(4px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.8rem);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -.6px;
+            max-width: 900px;
+            margin: 0 auto 16px;
+            color: var(--text);
+            text-shadow: 0 4px 40px rgba(0, 0, 0, .8);
+        }
+
+        .hero h1 em {
+            background: linear-gradient(90deg, var(--red-soft), var(--gold), var(--gold-soft));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-style: normal;
+        }
+
+        .hero p.sub {
+            color: #e0d8e8;
+            max-width: 720px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, .8);
+        }
+
+        .stats-grid {
+            max-width: 860px;
+            margin: 34px auto 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .stat-card {
+            background: rgba(28, 22, 40, .84);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px 12px;
+            backdrop-filter: blur(6px);
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.28rem;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: .73rem;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        section {
+            padding: 70px 22px;
+            position: relative
+        }
+
+        section[id] {
+            scroll-margin-top: 76px
+        }
+
+        .section-soft {
+            background: var(--bg-soft);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .wrap {
+            max-width: var(--max);
+            margin: 0 auto;
+            position: relative;
+            z-index: 1
+        }
+
+        .sec-title {
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 800;
+            letter-spacing: -.4px;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .sec-title span {
+            background: linear-gradient(90deg, var(--red-soft), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sec-sub {
+            color: var(--muted);
+            max-width: 780px;
+            margin-bottom: 32px;
+            font-size: .95rem
+        }
+
+        /* HISTORIA */
+        .history-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 28px;
+            margin-top: 10px;
+        }
+
+        .history-text p {
+            font-size: .92rem;
+            color: var(--muted);
+            line-height: 1.75;
+            margin-bottom: 14px;
+        }
+
+        .history-text p strong {
+            color: var(--text)
+        }
+
+        .history-facts {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .fact-item {
+            background: linear-gradient(135deg, var(--card), var(--bg-soft));
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: border-color .2s, transform .2s;
+        }
+
+        .fact-item:hover {
+            border-color: rgba(251, 225, 34, .35);
+            transform: translateX(4px);
+        }
+
+        .fact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(218, 41, 28, .22), rgba(251, 225, 34, .12));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: .82rem;
+            color: var(--gold);
+            border: 1px solid rgba(251, 225, 34, .22);
+            flex-shrink: 0;
+        }
+
+        .fact-info h3 {
+            font-size: .92rem;
+            font-weight: 800;
+            margin-bottom: 1px;
+            color: var(--text)
+        }
+
+        .fact-info p {
+            font-size: .76rem;
+            color: var(--muted)
+        }
+
+        /* CONTROLES PLANTILLA */
+        .squad-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .search-input {
+            flex: 1 1 240px;
+            max-width: 340px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--text);
+            font-size: .86rem;
+            font-family: inherit;
+            transition: border-color .2s;
+        }
+
+        .search-input::placeholder {
+            color: var(--muted)
+        }
+
+        .search-input:focus {
+            border-color: var(--gold)
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--muted);
+            font-size: .78rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background .2s, color .2s, border-color .2s;
+        }
+
+        .filter-btn:hover {
+            color: var(--gold-soft);
+            border-color: rgba(251, 225, 34, .38)
+        }
+
+        .filter-btn.active {
+            background: rgba(218, 41, 28, .24);
+            border-color: var(--red-soft);
+            color: #ff8f99;
+        }
+
+        .results-count {
+            font-size: .78rem;
+            color: var(--muted);
+            margin-bottom: 22px;
+        }
+
+        .results-count strong {
+            color: var(--text)
+        }
+
+        /* PLANTILLA */
+        .squad-section {
+            margin-bottom: 40px
+        }
+
+        .squad-section[hidden] {
+            display: none
+        }
+
+        .squad-section h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+        }
+
+        .squad-section h3 .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            box-shadow: 0 0 12px currentColor
+        }
+
+        .dot-titular {
+            background: var(--red-soft);
+            color: var(--red-soft)
+        }
+
+        .dot-suplente {
+            background: var(--gold);
+            color: var(--gold)
+        }
+
+        .squad-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .player-card {
+            background: linear-gradient(160deg, var(--card), var(--bg-soft));
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 22px 20px;
+            text-align: center;
+            transition: border-color .25s, transform .25s, box-shadow .25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .player-card[hidden] {
+            display: none
+        }
+
+        .player-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--red-soft), transparent);
+            opacity: 0;
+            transition: opacity .25s;
+        }
+
+        .player-card:hover {
+            border-color: rgba(251, 225, 34, .4);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(218, 41, 28, .18);
+        }
+
+        .player-card:hover::after {
+            opacity: 1
+        }
+
+        .player-card.suplente {
+            background: linear-gradient(160deg, var(--bg-soft), #100c18)
+        }
+
+        .player-avatar {
+            position: relative;
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: #fff;
+            overflow: hidden;
+            border: 2px solid var(--line);
+            box-shadow: 0 0 20px rgba(218, 41, 28, .2);
+        }
+
+        .player-card.suplente .player-avatar {
+            background: linear-gradient(135deg, #3d1f1f, #1a0a0a);
+            color: var(--gold);
+            box-shadow: none;
+        }
+
+        .avatar-fallback {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            z-index: 1;
+        }
+
+        .player-avatar img,
+        .legend-avatar img {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+        }
+
+        .player-card h4 {
+            font-size: .95rem;
+            font-weight: 800;
+            margin-bottom: 2px;
+            color: var(--text)
+        }
+
+        .player-card .pos {
+            font-size: .72rem;
+            color: var(--muted);
+            font-family: monospace
+        }
+
+        .player-card .num {
+            font-size: .7rem;
+            color: var(--gold);
+            margin-top: 4px;
+            font-weight: 800
+        }
+
+        .empty-state {
+            background: var(--card);
+            border: 1px dashed var(--line);
+            border-radius: var(--radius);
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .empty-state p {
+            margin-bottom: 12px;
+            font-size: .9rem
+        }
+
+        .reset-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(251, 225, 34, .45);
+            background: rgba(251, 225, 34, .1);
+            color: var(--gold);
+            font-size: .8rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .reset-btn:hover {
+            background: rgba(251, 225, 34, .18)
+        }
+
+        .note-text {
+            font-size: .74rem;
+            color: var(--muted);
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        /* LEYENDAS */
+        .legends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+            margin-top: 10px;
+        }
+
+        .legend-card {
+            background: linear-gradient(160deg, var(--card), var(--bg-soft));
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 26px;
+            position: relative;
+            overflow: hidden;
+            transition: transform .25s, border-color .25s, box-shadow .25s;
+        }
+
+        .legend-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(251, 225, 34, .45);
+            box-shadow: 0 10px 40px rgba(218, 41, 28, .2);
+        }
+
+        .legend-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--red-soft), var(--gold), var(--gold-soft));
+        }
+
+        .legend-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px
+        }
+
+        .legend-avatar {
+            position: relative;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 2px solid var(--line);
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(218, 41, 28, .25);
+        }
+
+        .legend-name h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text)
+        }
+
+        .legend-name .era {
+            font-size: .74rem;
+            color: var(--gold);
+            font-family: monospace
+        }
+
+        .legend-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px
+        }
+
+        .legend-stats .stat {
+            font-size: .72rem;
+            padding: 3px 10px;
+            border-radius: 6px;
+            background: rgba(218, 41, 28, .1);
+            border: 1px solid rgba(218, 41, 28, .25);
+            color: var(--muted);
+        }
+
+        .legend-stats .stat strong {
+            color: var(--gold)
+        }
+
+        .legend-desc {
+            font-size: .85rem;
+            color: var(--muted);
+            line-height: 1.6
+        }
+
+        .legend-desc strong {
+            color: var(--text)
+        }
+
+        /* TROFEOS */
+        .trophies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .trophy-item {
+            background: linear-gradient(160deg, var(--card), var(--bg-soft));
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform .25s, border-color .25s;
+        }
+
+        .trophy-item:hover {
+            transform: translateY(-3px);
+            border-color: rgba(251, 225, 34, .35);
+        }
+
+        .trophy-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--red-soft), var(--gold));
+        }
+
+        .trophy-count {
+            font-size: 2.4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .trophy-label {
+            font-size: .82rem;
+            color: var(--text);
+            font-weight: 700
+        }
+
+        .trophy-note {
+            font-size: .68rem;
+            color: var(--muted);
+            margin-top: 2px
+        }
+
+        /* BOTÓN SUBIR */
+        .to-top {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 40;
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid rgba(251, 225, 34, .4);
+            background: rgba(28, 22, 40, .92);
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity .2s, transform .2s, background .2s;
+            backdrop-filter: blur(8px);
+        }
+
+        .to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0)
+        }
+
+        .to-top:hover {
+            background: rgba(218, 41, 28, .28)
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 36px 22px;
+            text-align: center;
+            color: var(--muted);
+            font-size: .8rem;
+            border-top: 1px solid var(--line);
+            background: var(--bg);
+        }
+
+        footer .upd {
+            color: var(--gold)
+        }
+
+        footer .sources {
+            max-width: 800px;
+            margin: 0 auto 12px;
+            font-size: .72rem;
+            line-height: 1.6
+        }
+
+        .footer-copy {
+            margin-top: 8px
+        }
+
+        @media(max-width:820px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:750px) {
+            .history-grid {
+                grid-template-columns: 1fr
+            }
+
+            section {
+                padding: 50px 18px
+            }
+
+            .hero {
+                padding: 82px 18px 60px
+            }
+
+            .squad-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            * {
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="#inicio" class="brand">Man <span>United</span></a>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="#historia">Historia</a>
+                <a href="#plantilla">Plantilla</a>
+                <a href="#leyendas">Leyendas</a>
+                <a href="#trofeos">Trofeos</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-bg" role="img" aria-label="Imagen del Manchester United y sus trofeos de fondo"></div>
+            <div class="hero-overlay" aria-hidden="true"></div>
+            <div class="hero-content">
+                <span class="hero-tag">Fundado en 1878 · 20 Ligas · 3 Champions</span>
+                <h1>Manchester United:<br><em>los Diablos Rojos</em></h1>
+                <p class="sub">
+                    Más de 140 años de historia. Una tragedia que marcó al club y una era dorada bajo Sir Alex Ferguson.
+                    El equipo más laureado del fútbol inglés junto al Liverpool.
+                </p>
+
+                <div class="stats-grid" aria-label="Cifras históricas del club">
+                    <div class="stat-card">
+                        <span class="stat-value">1878</span>
+                        <span class="stat-label">Año de fundación</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">20</span>
+                        <span class="stat-label">Ligas inglesas</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">13</span>
+                        <span class="stat-label">FA Cups</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">3</span>
+                        <span class="stat-label">Champions League</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HISTORIA -->
+        <section id="historia">
+            <div class="wrap">
+                <h2 class="sec-title">Una <span>historia</span> de gloria y tragedia</h2>
+                <p class="sec-sub">De equipo ferroviario a potencia mundial.</p>
+
+                <div class="history-grid">
+                    <div class="history-text">
+                        <p>El club nació en <strong>1878</strong> como <strong>Newton Heath LYR Football Club</strong>,
+                            formado por trabajadores del depósito ferroviario de Lancashire y Yorkshire. En 1902, al
+                            borde de la bancarrota, J. H. Davies lo salvó y lo renombró <strong>Manchester
+                                United</strong>.</p>
+                        <p>La era dorada llegó con <strong>Matt Busby</strong> y los <strong>«Busby Babes»</strong>, un
+                            equipo de jóvenes prodigios que dominó la liga a mediados de los años 50. Pero el <strong>6
+                                de febrero de 1958</strong>, el avión que regresaba de Belgrado se estrelló en Múnich.
+                            Murieron 23 personas, incluidos 8 futbolistas.</p>
+                        <p>En <strong>1968</strong>, con <strong>Sir Bobby Charlton</strong> como capitán, el United se
+                            convirtió en el <strong>primer club inglés en ganar la Copa de Europa</strong>. Y en
+                            <strong>1999</strong>, bajo <strong>Sir Alex Ferguson</strong>, logró el
+                            <strong>Triplete</strong> (Premier, FA Cup y Champions) con una remontada épica ante el
+                            Bayern.
+                        </p>
+                    </div>
+                    <div class="history-facts">
+                        <div class="fact-item">
+                            <div class="fact-icon">1878</div>
+                            <div class="fact-info">
+                                <h3>Fundación</h3>
+                                <p>Como Newton Heath LYR</p>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <div class="fact-icon">20</div>
+                            <div class="fact-info">
+                                <h3>Ligas inglesas</h3>
+                                <p>Récord compartido con el Liverpool</p>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <div class="fact-icon">3</div>
+                            <div class="fact-info">
+                                <h3>Copas de Europa</h3>
+                                <p>1968, 1999 y 2008</p>
+                            </div>
+                        </div>
+                        <div class="fact-item">
+                            <div class="fact-icon">1958</div>
+                            <div class="fact-info">
+                                <h3>Desastre de Múnich</h3>
+                                <p>23 fallecidos, 8 futbolistas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PLANTILLA -->
+        <section id="plantilla" class="section-soft">
+            <div class="wrap">
+                <h2 class="sec-title">Plantilla <span>2026/27</span></h2>
+                <p class="sec-sub">Alineación basada en los partidos recientes de la temporada 2026-27. El equipo
+                    atraviesa un tramo complicado en la liga, por lo que las alineaciones varían.</p>
+
+                <div class="squad-controls">
+                    <input type="search" id="buscar-plantilla" class="search-input"
+                        placeholder="Buscar jugador, posición o dorsal (ej. #8, Portero)..."
+                        aria-label="Buscar jugador en la plantilla">
+                    <div class="filter-pills" role="group" aria-label="Filtrar plantilla">
+                        <button type="button" class="filter-btn active" data-filter="all">Todos (19)</button>
+                        <button type="button" class="filter-btn" data-filter="titular">Titulares (11)</button>
+                        <button type="button" class="filter-btn" data-filter="suplente">Suplentes (8)</button>
+                        <button type="button" class="filter-btn" data-filter="portero">Porteros</button>
+                        <button type="button" class="filter-btn" data-filter="defensa">Defensas</button>
+                        <button type="button" class="filter-btn" data-filter="medio">Centrocampistas</button>
+                        <button type="button" class="filter-btn" data-filter="delantero">Delanteros</button>
+                    </div>
+                </div>
+
+                <div class="results-count" id="contador-plantilla" aria-live="polite">
+                    Mostrando <strong>19</strong> de 19 jugadores
+                </div>
+
+                <!-- TITULARES -->
+                <div class="squad-section" id="grupo-titulares">
+                    <h3><span class="dot dot-titular"></span>Titulares habituales</h3>
+                    <div class="squad-grid">
+
+                        <article class="player-card" data-status="titular" data-role="portero">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">SL</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Senne_Lammens_USMNT_v_Belgium_Mar_28_2026-98_(cropped).jpg?width=240"
+                                    alt="Senne Lammens" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <h4>Senne Lammens</h4>
+                            <div class="pos">Portero</div>
+                            <div class="num">#1</div>
+                        </article>
+
+                        <article class="player-card" data-status="titular" data-role="defensa">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">LY</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/RC_Lens_-_Lille_OSC_(08-10-2023)_12_(cropped1).jpg?width=240"
+                                    alt="Leny Yoro" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+                            </div>
+                            <h4>Leny Yoro</h4>
+                            <div class="pos">Defensa central</div>
+                            <div class="num">#15</div>
+                        </article>
+
+                        <article class="player-card" data-status="titular" data-role="defensa">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">MD</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Matthijs_de_Ligt.jpg?width=240"
+                                    alt="Matthijs de Ligt" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <h4>Matthijs de Ligt</h4>
+                            <div class="pos">Defensa central</div>
+                            <div class="num">#4</div>
+                        </article>
+
+                        <article class="player-card" data-status="titular" data-role="defensa">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">LM</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lisandro_Martinez_Argentina_v_Egypt_7_July_2026-343_(cropped).jpg?width=240"
+                                    alt="Lisandro Martínez" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <h4>Lisandro Martínez</h4>
+                            <div class="pos">Defensa central</div>
+                            <div class="num">#6</div>
+                        </article>
+
+                        <article class="player-card" data-status="titular" data-role="defensa">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">DD</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Diogo_Dalot_USMNT_v_Portugal_Mar_31_2026-12.jpg?width=240"
+                                    alt="Diogo Dalot" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <h4>Diogo Dalot</h4>
+                            <div class="pos">Lateral derecho</div>
+                            <div class="num">#2</div>
+                        </article>
+
+                        <article class="player-card" data-status="titular" data-role="medio">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">KM</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kobbie_Mainoo_England_v_Ghana_23_June_2026-042.jpg?width=240"
+                                    alt="Kobbie Mainoo" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <h4>Kobbie Mainoo</h4>
+                            <div class="pos">Mediocentro</div>
+                            <div class="num">#37</div>
+                        </article>
+
+                        <article class="player-card" data-status="titular" data-role="medio">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">YT</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Youri_Tielemans_USMNT_v_Belgium_Mar_28_2026-20_(cropped).jpg?width=240"
+                                    alt="Youri Tielemans" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <h4>Youri Tielemans</h4>
+                            <div class="pos">Mediocentro</div>
+                            <div class="num">#18</div>
+                        </article>
+
+                        <article class="player-card" data-status="titular" data-role="defensa">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">PD</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Patrick_Dorgu_Como-Lecce_30_Dec_2024.jpg?width=240"
+                                    alt="Patrick Dorgu" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <h4>Patrick Dorgu</h4>
+                            <div class="pos">Carrilero izquierdo</div>
+                            <div class="num">#13</div>
+                        </article>
+
+                        <article class="player-card" data-status="titular" data-role="medio">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">BF</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bruno_Fernandes_2018_(cropped).jpg?width=240"
+                                    alt="Bruno Fernandes" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <h4>Bruno Fernandes</h4>
+                            <div class="pos">Mediocentro ofensivo</div>
+                            <div class="num">#8</div>
+                        </article>
+
+                        <article class="player-card" data-status="titular" data-role="delantero">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">MC</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Matheus_Cunha_Brazil_V_Morocco_13_June_2026-178_(cropped).jpg?width=240"
+                                    alt="Matheus Cunha" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <h4>Matheus Cunha</h4>
+                            <div class="pos">Delantero</div>
+                            <div class="num">#10</div>
+                        </article>
+
+                        <article class="player-card" data-status="titular" data-role="delantero">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">BM</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bryan_Mbeumo_00-02-31.18.png?width=240"
+                                    alt="Bryan Mbeumo" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <h4>Bryan Mbeumo</h4>
+                            <div class="pos">Delantero centro</div>
+                            <div class="num">#19</div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <!-- SUPLENTES -->
+                <div class="squad-section" id="grupo-suplentes">
+                    <h3><span class="dot dot-suplente"></span>Suplentes habituales</h3>
+                    <div class="squad-grid">
+
+                        <article class="player-card suplente" data-status="suplente" data-role="portero">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">TH</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tom_Heaton_playing_for_Burnley_(cropped).jpg?width=240"
+                                    alt="Tom Heaton" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <h4>Tom Heaton</h4>
+                            <div class="pos">Portero</div>
+                            <div class="num">#22</div>
+                        </article>
+
+                        <article class="player-card suplente" data-status="suplente" data-role="defensa">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">HM</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Harry_Maguire_2023_(cropped).jpg?width=240"
+                                    alt="Harry Maguire" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <h4>Harry Maguire</h4>
+                            <div class="pos">Defensa central</div>
+                            <div class="num">#5</div>
+                        </article>
+
+                        <article class="player-card suplente" data-status="suplente" data-role="defensa">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">NM</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Noussair_Mazraoui_France_v_Morocco_9_July_2026-125_(cropped).jpg?width=240"
+                                    alt="Noussair Mazraoui" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <h4>Noussair Mazraoui</h4>
+                            <div class="pos">Lateral derecho</div>
+                            <div class="num">#3</div>
+                        </article>
+
+                        <article class="player-card suplente" data-status="suplente" data-role="defensa">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">AH</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ayden_Heaven_2025.png?width=240"
+                                    alt="Ayden Heaven" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <h4>Ayden Heaven</h4>
+                            <div class="pos">Defensa central</div>
+                            <div class="num">#26</div>
+                        </article>
+
+                        <article class="player-card suplente" data-status="suplente" data-role="delantero">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">AD</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Amad_Diallo_Cote_D%27Ivoire_v_Ecuador_14_June_2026-256_(cropped_2).jpg?width=240"
+                                    alt="Amad Diallo" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <h4>Amad Diallo</h4>
+                            <div class="pos">Extremo derecho</div>
+                            <div class="num">#16</div>
+                        </article>
+
+                        <article class="player-card suplente" data-status="suplente" data-role="medio">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">MM</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/2022_FIFA_World_Cup_England_6%E2%80%932_Iran_-_(38)_(cropped).jpg?width=240"
+                                    alt="Mason Mount" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <h4>Mason Mount</h4>
+                            <div class="pos">Mediocentro ofensivo</div>
+                            <div class="num">#7</div>
+                        </article>
+
+                        <article class="player-card suplente" data-status="suplente" data-role="medio">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">AS</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Santos_asse_rcsa_2425.jpg?width=240"
+                                    alt="Andrey Santos" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <h4>Andrey Santos</h4>
+                            <div class="pos">Mediocentro</div>
+                            <div class="num">#17</div>
+                        </article>
+
+                        <article class="player-card suplente" data-status="suplente" data-role="delantero">
+                            <div class="player-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">JZ</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Joshua_Zirkzee_2019.jpg?width=240"
+                                    alt="Joshua Zirkzee" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <h4>Joshua Zirkzee</h4>
+                            <div class="pos">Delantero</div>
+                            <div class="num">#11</div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <div class="empty-state" id="sin-jugadores" hidden>
+                    <p>No se encontraron jugadores que coincidan con ese filtro o búsqueda.</p>
+                    <button type="button" class="reset-btn" id="limpiar-filtros">Mostrar los 19 jugadores</button>
+                </div>
+
+                <p class="note-text">
+                    * Alineación basada en las fichas de partidos de la BBC y Sky Sports de noviembre/diciembre de 2026.
+                    El equipo está en una situación crítica en la Premier League, por lo que las alineaciones cambian
+                    con frecuencia.
+                    Las imágenes proceden de Wikimedia Commons; si alguna no carga, se muestra la inicial del jugador
+                    como respaldo.
+                </p>
+            </div>
+        </section>
+
+        <!-- LEYENDAS -->
+        <section id="leyendas">
+            <div class="wrap">
+                <h2 class="sec-title">5 <span>leyendas</span> del Manchester United</h2>
+                <p class="sec-sub">Los jugadores que marcaron una era y construyeron la historia del club.</p>
+
+                <div class="legends-grid">
+
+                    <article class="legend-card">
+                        <div class="legend-header">
+                            <div class="legend-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">BC</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bobby_Charlton_Portrait.jpg?width=240"
+                                    alt="Sir Bobby Charlton" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <div class="legend-name">
+                                <h3>Sir Bobby Charlton</h3>
+                                <div class="era">1956–1973 · Mediocentro</div>
+                            </div>
+                        </div>
+                        <div class="legend-stats">
+                            <span class="stat"><strong>249</strong> goles</span>
+                            <span class="stat"><strong>758</strong> partidos</span>
+                            <span class="stat"><strong>1</strong> Champions</span>
+                        </div>
+                        <p class="legend-desc">
+                            <strong>El superviviente de Múnich que hizo historia.</strong> Sobrevivió al desastre aéreo
+                            de 1958
+                            y una década después capitaneó al United en la primera Copa de Europa inglesa (1968).
+                            Máximo goleador histórico del club hasta 2017.
+                        </p>
+                    </article>
+
+                    <article class="legend-card">
+                        <div class="legend-header">
+                            <div class="legend-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">GB</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/George_best_1976.jpg?width=240"
+                                    alt="George Best" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <div class="legend-name">
+                                <h3>George Best</h3>
+                                <div class="era">1963–1974 · Extremo</div>
+                            </div>
+                        </div>
+                        <div class="legend-stats">
+                            <span class="stat"><strong>179</strong> goles</span>
+                            <span class="stat"><strong>1</strong> Balón de Oro</span>
+                            <span class="stat"><strong>1</strong> Champions</span>
+                        </div>
+                        <p class="legend-desc">
+                            <strong>El primer gran ídolo mediático del fútbol.</strong> El extremo norirlandés deslumbró
+                            con su habilidad y carisma. Ganó el Balón de Oro en 1968 y fue clave en la Copa de Europa
+                            de ese mismo año.
+                        </p>
+                    </article>
+
+                    <article class="legend-card">
+                        <div class="legend-header">
+                            <div class="legend-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">EC</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cantona.jpg?width=240"
+                                    alt="Eric Cantona" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <div class="legend-name">
+                                <h3>Eric Cantona</h3>
+                                <div class="era">1992–1997 · Delantero</div>
+                            </div>
+                        </div>
+                        <div class="legend-stats">
+                            <span class="stat"><strong>4</strong> Premier</span>
+                            <span class="stat"><strong>2</strong> FA Cup</span>
+                            <span class="stat"><strong>82</strong> goles</span>
+                        </div>
+                        <p class="legend-desc">
+                            <strong>El hombre que cambió la mentalidad del club.</strong> Su llegada en 1992 transformó
+                            al United en un equipo ganador. Fue el catalizador de la era dorada de Ferguson y un
+                            ícono cultural del fútbol de los 90.
+                        </p>
+                    </article>
+
+                    <article class="legend-card">
+                        <div class="legend-header">
+                            <div class="legend-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">RK</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Roy_Keane_cropped.jpg?width=240"
+                                    alt="Roy Keane" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+                            </div>
+                            <div class="legend-name">
+                                <h3>Roy Keane</h3>
+                                <div class="era">1993–2005 · Mediocentro</div>
+                            </div>
+                        </div>
+                        <div class="legend-stats">
+                            <span class="stat"><strong>7</strong> Premier</span>
+                            <span class="stat"><strong>4</strong> FA Cup</span>
+                            <span class="stat"><strong>1</strong> Champions</span>
+                        </div>
+                        <p class="legend-desc">
+                            <strong>El capitán de hierro.</strong> Lideró al United con una intensidad y una exigencia
+                            que definieron la mentalidad ganadora de la era Ferguson. Fue el motor del Triplete de 1999.
+                        </p>
+                    </article>
+
+                    <article class="legend-card">
+                        <div class="legend-header">
+                            <div class="legend-avatar">
+                                <span class="avatar-fallback" aria-hidden="true">WR</span>
+                                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wayne_Rooney.jpg?width=240"
+                                    alt="Wayne Rooney" loading="lazy" referrerpolicy="no-referrer"
+                                    onerror="this.remove()">
+                            </div>
+                            <div class="legend-name">
+                                <h3>Wayne Rooney</h3>
+                                <div class="era">2004–2017 · Delantero</div>
+                            </div>
+                        </div>
+                        <div class="legend-stats">
+                            <span class="stat"><strong>253</strong> goles</span>
+                            <span class="stat"><strong>5</strong> Premier</span>
+                            <span class="stat"><strong>1</strong> Champions</span>
+                        </div>
+                        <p class="legend-desc">
+                            <strong>El máximo goleador histórico del club.</strong> Superó a Bobby Charlton en 2017.
+                            Ganó 5 Premier Leagues y la Champions de 2008. Su entrega y su calidad lo convirtieron
+                            en uno de los grandes ídolos de Old Trafford.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- TROFEOS -->
+        <section id="trofeos" class="section-soft">
+            <div class="wrap">
+                <h2 class="sec-title">Palmarés <span>histórico</span></h2>
+                <p class="sec-sub">Los títulos que convierten al Manchester United en uno de los clubes más laureados de
+                    Inglaterra.</p>
+
+                <div class="trophies-grid">
+                    <div class="trophy-item">
+                        <div class="trophy-count">20</div>
+                        <div class="trophy-label">Ligas inglesas</div>
+                        <div class="trophy-note">Récord compartido</div>
+                    </div>
+                    <div class="trophy-item">
+                        <div class="trophy-count">13</div>
+                        <div class="trophy-label">FA Cups</div>
+                        <div class="trophy-note">Última: 2024</div>
+                    </div>
+                    <div class="trophy-item">
+                        <div class="trophy-count">6</div>
+                        <div class="trophy-label">Carabao Cups</div>
+                        <div class="trophy-note">Copa de la Liga</div>
+                    </div>
+                    <div class="trophy-item">
+                        <div class="trophy-count">3</div>
+                        <div class="trophy-label">Champions League</div>
+                        <div class="trophy-note">1968, 1999, 2008</div>
+                    </div>
+                    <div class="trophy-item">
+                        <div class="trophy-count">1</div>
+                        <div class="trophy-label">Europa League</div>
+                        <div class="trophy-note">2017</div>
+                    </div>
+                    <div class="trophy-item">
+                        <div class="trophy-count">1</div>
+                        <div class="trophy-label">Mundial de Clubes</div>
+                        <div class="trophy-note">2008</div>
+                    </div>
+                </div>
+                <p class="note-text">
+                    * Datos actualizados a diciembre de 2026.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <button type="button" class="to-top" id="btn-subir" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+    <footer>
+        <p class="sources">
+            Fuentes: Manchester United (web oficial), Premier League, BBC Sport, Sky Sports, FBref y Wikimedia Commons.
+            Datos verificados a diciembre de 2026.
+        </p>
+        <p class="footer-copy">Manchester United · Historia, leyendas y palmarés. <span class="upd">2026</span></p>
+    </footer>
+
+    <script>
+        (function () {
+            const searchInput = document.getElementById('buscar-plantilla');
+            const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+            const playerCards = Array.from(document.querySelectorAll('#plantilla .player-card'));
+            const titularesGroup = document.getElementById('grupo-titulares');
+            const suplentesGroup = document.getElementById('grupo-suplentes');
+            const counter = document.getElementById('contador-plantilla');
+            const emptyState = document.getElementById('sin-jugadores');
+            const resetBtn = document.getElementById('limpiar-filtros');
+
+            const toTopBtn = document.getElementById('btn-subir');
+            const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+            const sections = navLinks
+                .map((link) => document.querySelector(link.getAttribute('href')))
+                .filter(Boolean);
+
+            let activeFilter = 'all';
+
+            function normalize(str) {
+                return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            }
+
+            function applyFilters() {
+                const q = normalize(searchInput.value.trim());
+                let visibleTotal = 0;
+                let visibleTitulares = 0;
+                let visibleSuplentes = 0;
+
+                playerCards.forEach((card) => {
+                    const status = card.dataset.status;
+                    const role = card.dataset.role;
+
+                    let matchesFilter = true;
+                    if (activeFilter === 'titular' || activeFilter === 'suplente') {
+                        matchesFilter = status === activeFilter;
+                    } else if (activeFilter !== 'all') {
+                        matchesFilter = role === activeFilter;
+                    }
+
+                    const matchesQuery = !q || normalize(card.textContent || '').includes(q);
+                    const show = matchesFilter && matchesQuery;
+                    card.hidden = !show;
+
+                    if (show) {
+                        visibleTotal += 1;
+                        if (status === 'titular') visibleTitulares += 1;
+                        else visibleSuplentes += 1;
+                    }
+                });
+
+                titularesGroup.hidden = visibleTitulares === 0;
+                suplentesGroup.hidden = visibleSuplentes === 0;
+                counter.innerHTML = `Mostrando <strong>${visibleTotal}</strong> de ${playerCards.length} jugadores`;
+                emptyState.hidden = visibleTotal > 0;
+            }
+
+            searchInput.addEventListener('input', applyFilters);
+
+            filterButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    activeFilter = btn.dataset.filter;
+                    filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+                    applyFilters();
+                });
+            });
+
+            resetBtn.addEventListener('click', () => {
+                activeFilter = 'all';
+                searchInput.value = '';
+                filterButtons.forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
+                applyFilters();
+            });
+
+            function onScroll() {
+                toTopBtn.classList.toggle('visible', window.scrollY > 360);
+
+                const pos = window.scrollY + 140;
+                let currentId = '';
+                sections.forEach((sec) => {
+                    if (sec.offsetTop <= pos) currentId = sec.id;
+                });
+                navLinks.forEach((link) => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+                });
+            }
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            toTopBtn.addEventListener('click', () => {
+                const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
